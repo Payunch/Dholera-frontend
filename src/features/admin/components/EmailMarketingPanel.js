@@ -5,7 +5,6 @@ import {
   Mail,
   Send,
   Users,
-  MessageSquare,
   Smartphone,
   Ban,
   CheckCircle2,
@@ -25,7 +24,7 @@ const DEFAULT_TEMPLATE = `<h2>Dholera SIR Monthly Infrastructure &amp; TP Update
 
 export const EmailMarketingPanel = () => {
   const [audience, setAudience] = useState({
-    counts: { all: 0, leads: 0, comments: 0, app_users: 0, unsubscribed: 0 },
+    counts: { all: 0, leads: 0, app_users: 0, unsubscribed: 0 },
     preview: [],
   });
   const [campaigns, setCampaigns] = useState([]);
@@ -154,11 +153,10 @@ export const EmailMarketingPanel = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* Audience Breakdown */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { key: 'all', label: 'All Subscribed', value: audience.counts.all, icon: Mail, color: 'text-orange-600' },
           { key: 'leads', label: 'Lead / Contact DB', value: audience.counts.leads, icon: Users, color: 'text-blue-600' },
-          { key: 'comments', label: 'Blog Commenters', value: audience.counts.comments, icon: MessageSquare, color: 'text-emerald-600' },
           { key: 'app_users', label: 'App Users', value: audience.counts.app_users, icon: Smartphone, color: 'text-purple-600' },
           { key: 'unsubscribed', label: 'Unsubscribed', value: audience.counts.unsubscribed, icon: Ban, color: 'text-slate-500' },
         ].map((item) => (
@@ -183,7 +181,7 @@ export const EmailMarketingPanel = () => {
               <Send className="h-5 w-5 text-orange-600" /> Mail Automation Composer
             </h3>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
-              Auto-deduplicates emails from Leads, Blog Comments, and App Users, injects UTM tags + click/open tracking, and includes one-click Unsubscribe.
+              Auto-deduplicates emails from Leads and App Users, injects UTM tags + click/open tracking, and includes one-click Unsubscribe.
             </p>
           </div>
           <button
@@ -221,7 +219,6 @@ export const EmailMarketingPanel = () => {
               >
                 <option value="all">All Subscribed ({audience.counts.all})</option>
                 <option value="leads">Lead / Contact DB ({audience.counts.leads})</option>
-                <option value="comments">Blog Commenters ({audience.counts.comments})</option>
                 <option value="app_users">App Users ({audience.counts.app_users})</option>
               </select>
             </div>
