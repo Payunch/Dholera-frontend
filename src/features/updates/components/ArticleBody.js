@@ -102,6 +102,29 @@ function expandShortcodes(html) {
     .replace(/<p>\s*\{\{\s*cta_whatsapp\s*\}\}\s*<\/p>|\{\{\s*cta_whatsapp\s*\}\}/gi, whatsappCtaHtml);
 }
 
+function transformFaqAccordions(html) {
+  if (!html) return html;
+
+  let faqIndex = 0;
+  // Convert rounded-xl FAQ card blocks into native interactive <details> accordions
+  return html.replace(
+    /<div[^>]*class="[^"]*bg-slate-50[^"]*rounded-xl[^"]*"[^>]*>\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*([\s\S]*?)\s*<\/div>/gi,
+    (_match, questionHtml, answerHtml) => {
+      faqIndex += 1;
+      const cleanQuestion = questionHtml.replace(/<[^>]+>/g, "").replace(/^Q\d*[:.\s]+/i, "").trim();
+      const openAttr = faqIndex === 1 ? " open" : "";
+      return `<details class="faq-accordion-item not-prose"${openAttr}>
+  <summary class="faq-accordion-summary">
+    <span class="faq-q-badge">Q${faqIndex}</span>
+    <span class="faq-q-text">${cleanQuestion}</span>
+    <span class="faq-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-accordion-body">${answerHtml.trim()}</div>
+</details>`;
+    }
+  );
+}
+
 export function ArticleBody({ content }) {
   if (!content) return null;
 
@@ -127,6 +150,9 @@ export function ArticleBody({ content }) {
 
   // Make tables responsive with stacked-card labels for mobile viewports
   parsedContent = makeTablesResponsive(parsedContent);
+
+  // Convert FAQ boxes into clean interactive Q&A accordions
+  parsedContent = transformFaqAccordions(parsedContent);
 
   return (
     <div
