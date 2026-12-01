@@ -18,6 +18,7 @@ export default function adminLayout({ children }) {
     { name: 'Updates', path: '/admin/blogs', icon: '📝' },
     { name: 'Comments', path: '/admin/comments', icon: '💬' },
     { name: 'Insights', path: '/admin/insights', icon: '📈' },
+    { name: 'Mail', path: '/admin/mail', icon: '✉️' },
     { name: 'Database', path: '/admin/database', icon: '🗄️' },
     { name: 'System', path: '/admin/settings', icon: '⚙️' }
   ];

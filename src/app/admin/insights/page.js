@@ -2,6 +2,7 @@
 import React from 'react';
 import { PlatformInsights } from '@/features/admin/components/PlatformInsights';
 import { CampaignAnalytics } from '@/features/admin/components/CampaignAnalytics';
+import { AbTestingInsights } from '@/features/admin/components/AbTestingInsights';
 
 export default function adminInsightsPage() {
   return (
@@ -11,6 +12,7 @@ export default function adminInsightsPage() {
       </div>
       <PlatformInsights />
       <CampaignAnalytics />
+      <AbTestingInsights />
     </div>
   );
 }
