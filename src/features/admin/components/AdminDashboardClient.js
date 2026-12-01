@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import { useRouter } from"next/navigation";
@@ -13,6 +13,7 @@ import {
  Database,
  Loader2
 } from"lucide-react";
+import { Mail } from "lucide-react";
 import { Lead, WhatsAppStats } from"@/types/admin";
 import { LeadsStats } from"./LeadsStats";
 import { LeadsTable } from"./LeadsTable";
@@ -21,6 +22,7 @@ import { DatabaseExplorer } from "./DatabaseExplorer";
 import { PlatformInsights } from "./PlatformInsights";
 import { CampaignAnalytics } from "./CampaignAnalytics";
 import { AbTestingInsights } from "./AbTestingInsights";
+import { EmailMarketingPanel } from "./EmailMarketingPanel";
 import { SystemManagement } from "./SystemManagement";
 import { cn } from"@/lib/utils";
 import { apiClient, API_BASE_URL } from"@/lib/api";
@@ -42,6 +44,7 @@ export function adminDashboardClient({ initialLeads, initialWaStats }) {
  { label:"Leads", icon: Users },
  { label:"Updates", icon: CheckSquare },
  { label:"Insights", icon: Activity },
+ { label:"Mail", icon: Mail },
  { label:"Database", icon: Database },
  { label:"Management", icon: Globe },
  { label:"System", icon: Settings },
@@ -135,11 +138,13 @@ export function adminDashboardClient({ initialLeads, initialWaStats }) {
     </div>
   )}
 
- {activeTab === 3 && <DatabaseExplorer />}
+ {activeTab === 3 && <EmailMarketingPanel />}
 
- {activeTab === 4 && <AccountManagement />}
+ {activeTab === 4 && <DatabaseExplorer />}
 
- {activeTab === 5 && <SystemManagement />}
+ {activeTab === 5 && <AccountManagement />}
+
+ {activeTab === 6 && <SystemManagement />}
  </div>
  </main>
 
