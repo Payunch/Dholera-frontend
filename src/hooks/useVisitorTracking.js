@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { API_BASE_URL } from '@/lib/api';
 import { setCookie, getCookie } from '@/utils/cookies';
+import { shouldTrackAnalytics } from '@/lib/webAnalytics';
 
 // Global singletons to prevent multiple component mounts from spamming APIs
 let globalHasCheckedVisitor = false;
@@ -56,7 +57,7 @@ export const useVisitorTracking = () => {
 
   // Initialize fingerprint and session once
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath) return;
+    if (typeof window === 'undefined' || isadminPath || !shouldTrackAnalytics()) return;
 
     let nextSessionId = getCookie('visitorSessionId');
     let nextFingerprint = getCookie('visitorFingerprint');
@@ -78,7 +79,7 @@ export const useVisitorTracking = () => {
 
   // Check visitor status once per fingerprint
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath || !fingerprint) return;
+    if (typeof window === 'undefined' || isadminPath || !fingerprint || !shouldTrackAnalytics()) return;
     if (globalHasCheckedVisitor) return;
 
     const checkReturning = async () => {
@@ -113,7 +114,7 @@ export const useVisitorTracking = () => {
 
   // Handle active page tracking and interval polling
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath) return;
+    if (typeof window === 'undefined' || isadminPath || !shouldTrackAnalytics()) return;
     if (globalHasStartedTracker) return; // Only run one global interval
 
     globalHasStartedTracker = true;

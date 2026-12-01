@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import { Search } from"lucide-react";
@@ -6,6 +6,7 @@ import { Update, UpdateCategory } from"@/types/update";
 import { UpdateCard } from"./UpdateCard";
 import { cn } from"@/lib/utils";
 import { useLanguage } from"@/providers/LanguageProvider";
+import { trackSearchIntent } from"@/lib/webAnalytics";
 
 
 
@@ -31,6 +32,18 @@ export function UpdatesListing({ initialUpdates }) {
  const matchesLang = getUpdateLang(u) === lang;
  return matchesCat && matchesSearch && matchesLang;
  });
+
+ React.useEffect(() => {
+  const trimmed = search.trim();
+  if (trimmed.length < 2) return;
+  const timer = setTimeout(() => {
+   trackSearchIntent(trimmed, {
+    category: activeCategory,
+    resultsCount: filteredUpdates.length,
+   });
+  }, 600);
+  return () => clearTimeout(timer);
+ }, [search, activeCategory, filteredUpdates.length]);
 
  return (
  <div className="space-y-12">

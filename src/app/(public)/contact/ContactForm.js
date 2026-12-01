@@ -8,6 +8,7 @@ import { apiClient } from"@/lib/api";
 import { useLead } from"@/providers/LeadProvider";
 import { useLanguage } from"@/providers/LanguageProvider";
 import { trackFormSubmission } from "@/lib/conversionTracking";
+import { getLeadAttributionPayload } from "@/lib/webAnalytics";
 
 export function ContactForm() {
   const router = useRouter();
@@ -63,9 +64,7 @@ export function ContactForm() {
     const submittedNotes = formData.notes || "";
 
     try {
-      const utmSource = typeof window !== 'undefined' 
-        ? new URLSearchParams(window.location.search).get('utm_source') || sessionStorage.getItem('dholera_utm_source') || 'organic' 
-        : 'organic';
+      const attribution = getLeadAttributionPayload("organic");
 
       await apiClient.post("/leads", { 
         name: submittedName,
@@ -73,14 +72,14 @@ export function ContactForm() {
         email: submittedEmail,
         notes: submittedNotes,
         source: "Contact Page",
-        utm_source: utmSource,
+        ...attribution,
         preferred_language: typeof window !== 'undefined' ? window.localStorage.getItem('preferred_lang') || 'en' : 'en'
-      }, { timeout: 4000 });
+      }, { timeout: 6000 });
 
       setStatus("success");
       setErrorMessage("");
 
-      // Track single standard generate_lead with Enhanced Conversions user_data & Meta Pixel
+      // Track conversion ONLY after confirmed backend persistence
       trackFormSubmission({
         name: submittedName,
         phone: submittedPhone,
@@ -96,20 +95,11 @@ export function ContactForm() {
       router.push(targetUrl);
     } catch (err) {
       console.error("Submission error:", err);
-
-      // Fallback conversion tracking and immediate routing
-      trackFormSubmission({
-        name: submittedName,
-        phone: submittedPhone,
-        email: submittedEmail,
-        source: "contact_page_fallback",
-        value: 200,
-        currency: "INR"
-      });
-
-      setFormData({ name: "", phone: "", email: "", notes: "" });
-      const targetUrl = `/thank-you/contact?name=${encodeURIComponent(submittedName)}`;
-      router.push(targetUrl);
+      setStatus("error");
+      setErrorMessage(
+        err?.response?.data?.error ||
+        "We could not save your inquiry right now. Please retry or call/WhatsApp +91 82004 48270."
+      );
     }
   };
 
@@ -224,6 +214,12 @@ export function ContactForm() {
  </>
  )}
  </button>
+ <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-2">
+ Protected by TLS/SSL. Your contact details are used solely for Dholera advisory.{" "}
+ <Link href="/privacy-policy" className="underline hover:text-[#FF7A00]">
+ Privacy Policy
+ </Link>
+ </p>
  </form>
  </div>
  );

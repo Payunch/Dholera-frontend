@@ -10,7 +10,9 @@ import {
   saveUserPreferences,
   getABTestVariant,
   trackABConversion,
-  trackSearchIntent
+  trackSearchIntent,
+  shouldTrackAnalytics,
+  isInternalTrackingExcluded
 } from "@/lib/webAnalytics";
 
 const AnalyticsContext = createContext(null);
@@ -23,6 +25,11 @@ export function AnalyticsProvider({ children }) {
   const scrollMilestonesRef = useRef(new Set());
 
   useEffect(() => {
+    if (isInternalTrackingExcluded() && window.dataLayer) {
+      window.dataLayer.push({ event: "internal_traffic_excluded", traffic_type: "internal" });
+    }
+    if (!shouldTrackAnalytics()) return;
+
     // 1. Capture traffic attribution & referrer (Exp 7)
     captureTrafficAttribution();
 
@@ -45,6 +52,7 @@ export function AnalyticsProvider({ children }) {
 
   // Track active dwell time & scroll depth per page view (Exp 1)
   useEffect(() => {
+    if (!shouldTrackAnalytics()) return;
     scrollMilestonesRef.current.clear();
     activeTimeRef.current = 0;
 

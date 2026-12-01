@@ -26,6 +26,7 @@ import { useLanguage } from "@/providers/LanguageProvider";
 import { useLead } from "@/providers/LeadProvider";
 import { apiClient } from "@/lib/api";
 import { trackFormSubmission } from "@/lib/conversionTracking";
+import { getLeadAttributionPayload } from "@/lib/webAnalytics";
 import { HomeBlogsList } from "@/components/home/HomeBlogsList";
 
 export function HomeClient({ recentUpdates }) {
@@ -99,18 +100,16 @@ export function HomeClient({ recentUpdates }) {
     setVisitFormStatus("loading");
 
     try {
-      const utmSource = typeof window !== 'undefined' 
-        ? new URLSearchParams(window.location.search).get('utm_source') || sessionStorage.getItem('dholera_utm_source') || 'organic' 
-        : 'organic';
+      const attribution = getLeadAttributionPayload("organic");
       await apiClient.post("/leads", {
         ...visitForm,
         source: "Website Site Visit Request",
-        utm_source: utmSource,
+        ...attribution,
         notes: `Requested site visit for: ${visitForm.date}`
       });
       setVisitFormStatus("success");
       
-      // Track conversion across Google Ads, GTM, Meta Pixel
+      // Track conversion ONLY after confirmed backend persistence
       trackFormSubmission({
         name: visitForm.name,
         phone: visitForm.phone,
@@ -120,21 +119,15 @@ export function HomeClient({ recentUpdates }) {
       });
 
       const targetUrl = `/thank-you/home?name=${encodeURIComponent(visitForm.name)}&date=${encodeURIComponent(visitForm.date)}`;
+      setVisitForm({ name: "", phone: "", date: tomorrow });
       router.push(targetUrl);
     } catch (err) {
       console.error("Site visit submission error:", err);
-      // Fallback conversion tracking and routing
-      trackFormSubmission({
-        name: visitForm.name,
-        phone: visitForm.phone,
-        source: "home_page_site_visit_fallback",
-        property_name: "Site Visit Request",
-        investor_type: "Physical Visit Request",
-      });
-      const targetUrl = `/thank-you/home?name=${encodeURIComponent(visitForm.name)}&date=${encodeURIComponent(visitForm.date)}`;
-      router.push(targetUrl);
-    } finally {
-      setVisitForm({ name: "", phone: "", date: tomorrow });
+      setVisitFormStatus("error");
+      setVisitError(
+        err?.response?.data?.error ||
+        "Unable to schedule right now. Please retry or call/WhatsApp +91 82004 48270."
+      );
     }
   };
 
@@ -557,6 +550,12 @@ export function HomeClient({ recentUpdates }) {
                         t('establish_conn')
                       )}
                     </button>
+                    <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-1">
+                      Protected by TLS/SSL &bull; Zero spam &bull;{" "}
+                      <Link href="/privacy-policy" className="underline hover:text-[#FF7A00]">
+                        Privacy Policy
+                      </Link>
+                    </p>
                   </form>
                 </>
               )}

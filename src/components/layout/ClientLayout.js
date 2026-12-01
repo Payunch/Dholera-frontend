@@ -5,14 +5,20 @@ import * as React from "react";
 import { usePathname, useSearchParams } from"next/navigation";
 import { Navbar } from"@/components/layout/Navbar";
 
+import { captureTrafficAttribution } from "@/lib/webAnalytics";
+
 function UtmTracker() {
   const searchParams = useSearchParams();
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const utm = searchParams?.get("utm_source");
-      if (utm) {
-        sessionStorage.setItem("dholera_utm_source", utm);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"];
+      for (const key of keys) {
+        const val = searchParams?.get(key);
+        if (val) {
+          try { sessionStorage.setItem(`dholera_${key}`, val); } catch (_) {}
+        }
       }
+      captureTrafficAttribution();
     }
   }, [searchParams]);
   return null;
@@ -32,10 +38,11 @@ export default function ClientLayout({
 }) {
  const pathname = usePathname();
 
- // Robust admin check-based + Cookie-based
- const isadminPath = pathname?.startsWith('/admin');
- const hasadminCookie = typeof window !=="undefined" && (getCookie('admin_access_token') || getCookie('admin_refresh_token'));
- const isActuallyadmin = isadminPath || hasadminCookie;
+  // Robust admin check-based + Cookie-based
+  const isadminPath = pathname?.startsWith('/admin');
+  const isLandingPath = pathname === '/landing' || pathname?.startsWith('/landing/');
+  const hasadminCookie = typeof window !=="undefined" && (getCookie('admin_access_token') || getCookie('admin_refresh_token'));
+  const isActuallyadmin = isadminPath || hasadminCookie;
 
  useEffect(() => {
   import("bootstrap/dist/js/bootstrap.bundle.min.js");
@@ -60,13 +67,15 @@ export default function ClientLayout({
  );
  }
 
- // Return full layout for Public
+ // Return full layout for Public (hide distracting top navbar on /landing)
  return (
  <ClientProviders>
  <div className="flex min-h-screen flex-col">
+ {!isLandingPath && (
  <React.Suspense fallback={<div className="h-20 bg-slate-950/80" />}>
  <Navbar />
  </React.Suspense>
+ )}
  <main className="flex-1">
  {children}
  </main>
@@ -81,7 +90,7 @@ export default function ClientLayout({
  <ConsentBanner />
  <LanguageGate />
  <FloatingActions />
- <LeadCaptureModal />
+ {!isLandingPath && <LeadCaptureModal />}
  </ClientProviders>
  );
 }

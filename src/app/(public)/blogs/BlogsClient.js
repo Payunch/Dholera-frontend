@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from "next/link";
 import { ArrowRight, TrendingUp, Search, Lock } from "lucide-react";
 import Image from "next/image";
@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import { useLanguage } from '@/providers/LanguageProvider';
 import { cn } from "@/lib/utils";
 import { getBlogPath } from "@/lib/blogSlug";
+import { trackSearchIntent } from "@/lib/webAnalytics";
 
 function sanitizeExcerpt(content) {
   if (!content) return "";
@@ -81,6 +82,18 @@ export default function BlogsClient({ initialUpdates, hasError }) {
 
     return matchesCategory && matchesSearch;
   });
+
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < 2) return;
+    const timer = setTimeout(() => {
+      trackSearchIntent(trimmed, {
+        category: selectedCategory,
+        resultsCount: filteredBlogs.length,
+      });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [searchQuery, selectedCategory, filteredBlogs.length]);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans">

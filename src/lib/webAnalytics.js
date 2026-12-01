@@ -15,6 +15,42 @@
 const ATTRIBUTION_COOKIE = "dholera_attribution";
 const PREFERENCES_COOKIE = "dholera_user_prefs";
 const AB_TEST_PREFIX = "dholera_ab_";
+const INTERNAL_EXCLUDE_KEY = "dholera_internal_exclude";
+
+const BOT_UA_PATTERN = /bot|crawler|spider|slurp|mediapartners|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|curl|wget|python-requests/i;
+
+/**
+ * Detects automated crawlers/headless browsers to keep clickstream metrics clean.
+ */
+export function isAutomatedTraffic() {
+  if (typeof window === "undefined") return true;
+  if (navigator.webdriver) return true;
+  const ua = navigator.userAgent || "";
+  return BOT_UA_PATTERN.test(ua);
+}
+
+/**
+ * Checks/persists internal team exclusion flag (?internal_exclude=true|false).
+ */
+export function isInternalTrackingExcluded() {
+  if (typeof window === "undefined") return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const toggle = params.get("internal_exclude");
+    if (toggle === "true" || toggle === "1") {
+      localStorage.setItem(INTERNAL_EXCLUDE_KEY, "1");
+    } else if (toggle === "false" || toggle === "0") {
+      localStorage.removeItem(INTERNAL_EXCLUDE_KEY);
+    }
+    return localStorage.getItem(INTERNAL_EXCLUDE_KEY) === "1";
+  } catch (_) {
+    return false;
+  }
+}
+
+export function shouldTrackAnalytics() {
+  return !isAutomatedTraffic() && !isInternalTrackingExcluded();
+}
 
 /**
  * Cookie Helper functions (Exp 4)
@@ -104,14 +140,16 @@ export function captureTrafficAttribution() {
   const utmMedium = urlParams.get("utm_medium");
   const utmCampaign = urlParams.get("utm_campaign");
   const utmContent = urlParams.get("utm_content");
+  const utmTerm = urlParams.get("utm_term");
+  const gclid = urlParams.get("gclid");
   const referrer = document.referrer || "";
 
   // Only update if there is fresh campaign info or no prior attribution stored
-  if (!existing || utmSource || referrer) {
-    let source = utmSource || "direct";
-    let medium = utmMedium || "none";
+  if (!existing || utmSource || gclid || referrer) {
+    let source = utmSource || (gclid ? "google" : "direct");
+    let medium = utmMedium || (gclid ? "cpc" : "none");
 
-    if (!utmSource && referrer) {
+    if (!utmSource && !gclid && referrer) {
       try {
         const refUrl = new URL(referrer);
         if (refUrl.hostname.includes("google")) {
@@ -135,6 +173,9 @@ export function captureTrafficAttribution() {
       medium,
       campaign: utmCampaign || existing?.campaign || "",
       content: utmContent || existing?.content || "",
+      term: utmTerm || existing?.term || "",
+      gclid: gclid || existing?.gclid || "",
+      firstTouchSource: existing?.firstTouchSource || source,
       referrer: referrer || existing?.referrer || "",
       landingPage: existing?.landingPage || window.location.pathname,
       firstTouchTimestamp: existing?.firstTouchTimestamp || new Date().toISOString(),
@@ -146,6 +187,30 @@ export function captureTrafficAttribution() {
   }
 
   return existing || {};
+}
+
+/**
+ * Returns normalized UTM & multi-touch attribution fields for backend lead payloads.
+ */
+export function getLeadAttributionPayload(defaultSource = "organic") {
+  if (typeof window === "undefined") {
+    return { utm_source: defaultSource };
+  }
+  const attr = captureTrafficAttribution() || {};
+  const urlParams = new URLSearchParams(window.location.search);
+  const ssSource = (() => {
+    try { return sessionStorage.getItem("dholera_utm_source") || ""; } catch (_) { return ""; }
+  })();
+  const resolvedSource = urlParams.get("utm_source") || ssSource || (attr.source && attr.source !== "direct" ? attr.source : "") || defaultSource;
+  return {
+    utm_source: resolvedSource,
+    utm_medium: urlParams.get("utm_medium") || attr.medium || "",
+    utm_campaign: urlParams.get("utm_campaign") || attr.campaign || "",
+    utm_content: urlParams.get("utm_content") || attr.content || "",
+    utm_term: urlParams.get("utm_term") || attr.term || "",
+    gclid: urlParams.get("gclid") || attr.gclid || "",
+    first_touch_source: attr.firstTouchSource || resolvedSource,
+  };
 }
 
 /**
@@ -242,20 +307,41 @@ export function trackABConversion(experimentName, goalName = "lead_conversion") 
  * Experiment 6: Search Intent & Keyword Tracking
  */
 export function trackSearchIntent(query, filters = {}) {
-  if (!query || typeof window === "undefined") return;
+  if (!query || typeof window === "undefined" || !shouldTrackAnalytics()) return;
   const cleaned = query.trim().toLowerCase();
+  if (cleaned.length < 2) return;
+
+  const resultsCount = typeof filters.resultsCount === "number" ? filters.resultsCount : undefined;
+  const searchCategory = filters.category || filters.zone || "general";
 
   if (window.dataLayer) {
     window.dataLayer.push({
       event: "site_search_intent",
       search_term: cleaned,
-      search_category: filters.category || filters.zone || "general",
+      search_category: searchCategory,
+      ...(resultsCount !== undefined && { results_count: resultsCount }),
     });
+
+    if (resultsCount === 0) {
+      window.dataLayer.push({
+        event: "zero_result_search",
+        search_term: cleaned,
+        search_category: searchCategory,
+      });
+    }
   }
 
   if (typeof window.gtag === "function") {
     window.gtag("event", "search", {
       search_term: cleaned,
+      search_category: searchCategory,
+      ...(resultsCount !== undefined && { results_count: resultsCount }),
     });
+    if (resultsCount === 0) {
+      window.gtag("event", "zero_result_search", {
+        search_term: cleaned,
+        search_category: searchCategory,
+      });
+    }
   }
 }

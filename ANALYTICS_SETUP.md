@@ -26,6 +26,5 @@ Privacy notes:
 - These are public-facing client keys (GA/Clarity); do not store sensitive secrets in the frontend repo.
 - Consider adding a cookie-consent mechanism before enabling tracking in regions that require consent.
 - If you need EEA consent mode, the GA snippet should be extended before or alongside the config call.
-- The site now defaults analytics consent to denied, loads GTM, and shows a banner with Accept/Reject choices. GTM should be configured to fire the GA4 tag inside the GTM dashboard.
-
-If you want, I can add a short consent banner component and wire it to conditionally initialize GA/Clarity.
+- The site defaults Consent Mode v2 to `granted` for Indian traffic in `src/app/layout.js` and provides a `ConsentBanner` (`Accept`/`Reject`) plus a footer `Cookie settings` link so users can update consent at any time. If targeting EEA/UK traffic, switch the default in `src/app/layout.js` to `denied`.
+- To exclude internal team/developer devices from custom clickstream tracking and visitor pings, open the site once with `?internal_exclude=true` (sets `localStorage.dholera_internal_exclude = '1'`). Use `?internal_exclude=false` to re-enable.

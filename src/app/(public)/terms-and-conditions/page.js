@@ -26,19 +26,13 @@ export default function TermsAndConditions() {
  </section>
 
  <section>
- <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">3. Payments, Access and Refunds</h2>
+ <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">3. Informational Scope &amp; Independent Due Diligence</h2>
  <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
  <p>
- All payments for digital documents are final and non-refundable. 
+ Dholera Platform is an independent information, Town Planning (TP) map, and real-estate advisory portal. We do not process online land sales or commercial PDF checkout transactions on this website, and we are not affiliated with DSIRDA, DICDL, or the Government of Gujarat.
  </p>
  <p>
- <strong className="text-slate-900 dark:text-white">One-Time View (₹5):</strong> Access to the document is granted for the current browser session only. If the browser is closed or the session expires, access is revoked.
- </p>
- <p>
- <strong className="text-slate-900 dark:text-white">Download Access (₹10):</strong> Access allows for a permanent download of the document to your device.
- </p>
- <p>
- Payments are processed securely via Razorpay.
+ Any per-square-yard prices, infrastructure timelines, or project summaries are indicative and educational only. Nothing on this platform constitutes guaranteed appreciation, legal advice, or financial advice. Users must independently verify Collector NA/NOC permissions, 7/12 land records, RERA registration, and DSIRDA zoning before entering any property transaction.
  </p>
  </div>
  </section>
@@ -46,15 +40,15 @@ export default function TermsAndConditions() {
  <section>
  <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">4. Limitation of Liability</h2>
  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
- Dholera Platform is not liable for any direct or indirect damages arising from the use of our services or documentation.
+ Dholera Platform is not liable for any direct or indirect damages arising from the use of our informational guides, third-party links, or advisory communications.
  </p>
  </section>
 
  <section>
- <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">5. Acceptable Use Policy & Advertising</h2>
+ <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">5. Acceptable Use Policy, Anti-Scraping &amp; Advertising</h2>
  <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
  <p>
- Users are prohibited from engaging in any activity that interferes with or disrupts the services.
+ Users are prohibited from engaging in automated scraping, unauthorized bot crawling, vulnerability probing, rate-limit circumvention, or any activity that interferes with or disrupts our services.
  </p>
  <p>
  <strong>Invalid Clicks and Impressions:</strong> Users must not click on their own ads or use any means to inflate impressions and/or clicks artificially, including manual methods. Any activity that generates invalid clicks on advertisements displayed on Dholera Platform is strictly prohibited.

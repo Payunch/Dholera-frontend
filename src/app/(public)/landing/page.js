@@ -7,6 +7,10 @@ import LandingClientForm from "./LandingClientForm";
 export const metadata = {
   title: "Dholera Smart City Plots | Official 2025-2026 TP1 & TP2 Rate Card & Maps",
   description: "Get verified Town Planning (TP) maps, indicative plot pricing trends, NA/NOC title due diligence, and direct investment advisory for Dholera SIR.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${siteConfig.url}/landing`,
   },

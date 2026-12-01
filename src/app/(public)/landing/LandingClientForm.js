@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Phone, User, ArrowRight, ShieldCheck, Download, CheckCircle2, AlertCircle } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import { trackFormSubmission } from "@/lib/conversionTracking";
+import { getLeadAttributionPayload } from "@/lib/webAnalytics";
+import Link from "next/link";
 
 export default function LandingClientForm() {
   const router = useRouter();
@@ -42,12 +44,7 @@ export default function LandingClientForm() {
 
     setStatus("loading");
     try {
-      const utmSource =
-        typeof window !== "undefined"
-          ? new URLSearchParams(window.location.search).get("utm_source") ||
-            sessionStorage.getItem("dholera_utm_source") ||
-            "google_ads"
-          : "google_ads";
+      const attribution = getLeadAttributionPayload("google_ads");
 
       // 1. Post to backend lead API
       await apiClient.post("/leads", {
@@ -55,11 +52,11 @@ export default function LandingClientForm() {
         phone: formData.phone,
         notes: `Preference: ${formData.preference} | Budget: ${formData.budget}`,
         source: "Google Ads Landing Page",
-        utm_source: utmSource,
+        ...attribution,
         preferred_language: typeof window !== "undefined" ? window.localStorage.getItem("preferred_lang") || "en" : "en",
       });
 
-      // 2. Track Conversion across Google Ads, GTM, Meta Pixel
+      // 2. Track Conversion ONLY after confirmed backend persistence
       trackFormSubmission({
         name: formData.name,
         phone: formData.phone,
@@ -73,16 +70,8 @@ export default function LandingClientForm() {
       router.push("/thank-you");
     } catch (err) {
       console.error("Lead submission error:", err);
-      // Even if network fails, track conversion and redirect to avoid losing lead intent
-      trackFormSubmission({
-        name: formData.name,
-        phone: formData.phone,
-        source: "google_ads_landing_form_fallback",
-        budget: formData.budget,
-        target_zone: formData.preference,
-        investor_type: "Campaign Inquirer",
-      });
-      router.push("/thank-you");
+      setStatus("error");
+      setErrorMessage("Could not submit right now. Please retry or message us directly on WhatsApp (+91 82004 48270).");
     }
   };
 
@@ -194,8 +183,13 @@ export default function LandingClientForm() {
         </button>
 
         <p className="text-[11px] text-center text-slate-500 flex items-center justify-center gap-1.5 pt-1">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-          100% Privacy Protected. No spam guaranteed.
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+          <span>
+            256-bit SSL encrypted &bull; No spam guaranteed &bull;{" "}
+            <Link href="/privacy-policy" className="underline hover:text-orange-600">
+              Privacy Policy
+            </Link>
+          </span>
         </p>
       </form>
     </div>

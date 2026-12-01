@@ -15,6 +15,7 @@ import { API_BASE_URL } from '@/lib/api';
 
 export const CampaignAnalytics = () => {
   const [data, setData] = useState([]);
+  const [firstTouch, setFirstTouch] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export const CampaignAnalytics = () => {
       .then(resp => {
         if (resp.success && resp.campaigns) {
           setData(resp.campaigns);
+          setFirstTouch(Array.isArray(resp.firstTouchAttribution) ? resp.firstTouchAttribution : []);
         }
       })
       .catch(err => console.error('Campaign Analytics fetch failed', err))
@@ -92,6 +94,25 @@ export const CampaignAnalytics = () => {
           </tbody>
         </table>
       </div>
+
+      {firstTouch.length > 0 && (
+        <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">
+            First-Touch Acquisition Channels
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {firstTouch.map((item) => (
+              <span
+                key={item.source}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200"
+              >
+                <span className="uppercase">{item.source}</span>
+                <span className="text-orange-600 font-black">{item.count}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

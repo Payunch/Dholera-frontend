@@ -5,7 +5,9 @@ import { X, ShieldCheck, ArrowRight, User, Phone, CheckCircle2, AlertCircle, Loa
 import { useLead } from'@/providers/LeadProvider';
 import { useLanguage } from'@/providers/LanguageProvider';
 import { apiClient } from'@/lib/api';
+import Link from 'next/link';
 import { trackFormSubmission } from '@/lib/conversionTracking';
+import { getLeadAttributionPayload } from '@/lib/webAnalytics';
 
 export default function LeadCaptureModal() {
  const { verifiedLead, loginLead, loading: leadLoading } = useLead();
@@ -47,10 +49,12 @@ export default function LeadCaptureModal() {
 
  setStatus('loading');
  try {
+ const attribution = getLeadAttributionPayload('organic');
  const response = await apiClient.post('/leads/onboard', {
  name: form.name,
  phone: form.phone,
- source:'Proactive Lead Capture'
+ source:'Proactive Lead Capture',
+ ...attribution,
  });
 
  if (response.data.success) {
@@ -187,8 +191,11 @@ export default function LeadCaptureModal() {
  )}
  </button>
 
- <p className="text-[8px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest text-center mt-6 px-4">
- By connecting, you agree to receive verified Dholera SIR project reports via WhatsApp for official investment intelligence.
+ <p className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest text-center mt-6 px-4">
+ By connecting, you agree to receive verified Dholera SIR project reports via WhatsApp.{" "}
+ <Link href="/privacy-policy" onClick={() => setIsOpen(false)} className="underline hover:text-[#FF7A00]">
+ Privacy Policy
+ </Link>
  </p>
  </form>
  )}
