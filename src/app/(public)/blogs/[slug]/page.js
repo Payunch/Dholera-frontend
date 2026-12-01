@@ -22,17 +22,21 @@ import { extractFaqSchema } from "@/lib/faqSchema";
 export const dynamic = "force-dynamic";
 
 // Dynamic SEO
-export async function generateMetadata({ params, searchParams }, parent) {
+export async function generateMetadata({ params, searchParams, explicitLang: propExplicitLang }, parent) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
   const audience = resolvedSearchParams?.audience === "app" ? "app" : "web";
   const cookieStore = await cookies();
-  const lang = resolvedSearchParams?.explicitLang || cookieStore.get('NEXT_LOCALE')?.value || cookieStore.get('preferred_language')?.value || 'en';
+  const lang = propExplicitLang || resolvedSearchParams?.explicitLang || cookieStore.get('NEXT_LOCALE')?.value || cookieStore.get('preferred_language')?.value || 'en';
   
   const update = await getUpdateByRouteKey(slug, lang, audience);
   if (!update) return {};
 
   const expectedSlug = getBlogSlug(update);
+  const localizedPath = lang && lang !== 'en' ? `/${lang}/blogs/${expectedSlug}` : `/blogs/${expectedSlug}`;
+  const hasTranslation = lang && lang !== 'en' && Boolean(update.original_title);
+  const resolvedTitle = hasTranslation ? update.title : (update.seoTitle || update.title);
+  const resolvedDescription = update.seoDescription || update.content.slice(0, 160).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
   const previousImages = (await parent).openGraph?.images || [];
   const DEFAULT_FALLBACK_IMG = "https://res.cloudinary.com/dhf36t4vw/image/upload/v1794806547/dholera/images/dholera-expressway-land-2026-corridor-cover-nov16.jpg";
@@ -51,10 +55,10 @@ export async function generateMetadata({ params, searchParams }, parent) {
   }
 
   return {
-    title: update.seoTitle || update.title,
-    description: update.seoDescription || update.content.slice(0, 160).replace(/\n/g, ""),
+    title: resolvedTitle,
+    description: resolvedDescription,
     alternates: { 
-      canonical: `https://www.dholeraplatform.com/blogs/${expectedSlug}`,
+      canonical: `https://www.dholeraplatform.com${localizedPath}`,
       languages: {
         'en': `https://www.dholeraplatform.com/blogs/${expectedSlug}`,
         'gu': `https://www.dholeraplatform.com/gu/blogs/${expectedSlug}`,
@@ -65,8 +69,8 @@ export async function generateMetadata({ params, searchParams }, parent) {
     authors: [{ name: "Naresh Gohel", url: "/author/naresh-gohel" }],
     keywords: update.seoKeywords || "Dholera, Real Estate, Investment",
     openGraph: {
-      title: update.seoTitle || update.title,
-      description: update.seoDescription || update.content.slice(0, 160).replace(/\n/g, ""),
+      title: resolvedTitle,
+      description: resolvedDescription,
       images: imgSrc ? [imgSrc, ...previousImages] : previousImages,
       type: "article",
       publishedTime: update.publishedAt || update.createdAt,
@@ -74,8 +78,8 @@ export async function generateMetadata({ params, searchParams }, parent) {
     },
     twitter: {
       card: "summary_large_image",
-      title: update.seoTitle || update.title,
-      description: update.seoDescription || update.content.slice(0, 160).replace(/\n/g, ""),
+      title: resolvedTitle,
+      description: resolvedDescription,
       images: imgSrc ? [imgSrc] : [],
     }
   };
@@ -89,12 +93,12 @@ const CATEGORY_COLORS = {
   General: "text-slate-600 dark:text-slate-400 border-slate-100 bg-white dark:bg-slate-900",
 };
 
-export default async function UpdateDetailPage({ params, searchParams }) {
+export default async function UpdateDetailPage({ params, searchParams, explicitLang: propExplicitLang }) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
   const audience = resolvedSearchParams?.audience === "app" ? "app" : "web";
   const cookieStore = await cookies();
-  const lang = resolvedSearchParams?.explicitLang || cookieStore.get('NEXT_LOCALE')?.value || cookieStore.get('preferred_language')?.value || 'en';
+  const lang = propExplicitLang || resolvedSearchParams?.explicitLang || cookieStore.get('NEXT_LOCALE')?.value || cookieStore.get('preferred_language')?.value || 'en';
 
   const update = await getUpdateByRouteKey(slug, lang, audience);
 
@@ -124,13 +128,15 @@ export default async function UpdateDetailPage({ params, searchParams }) {
   const imgPos = update.imagePosition || "top";
   const catColor = CATEGORY_COLORS[update.category] || CATEGORY_COLORS.General;
   const publishedAt = update.publishedAt || update.createdAt;
+  const localizedPath = (lang && lang !== "en") ? `/${lang}/blogs/${expectedSlug}` : `/blogs/${expectedSlug}`;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": update.category === "News" ? "NewsArticle" : "Article",
+    inLanguage: lang === "gu" ? "gu-IN" : lang === "hi" ? "hi-IN" : "en-IN",
     headline: update.title,
     datePublished: publishedAt,
     dateModified: update.updatedAt || publishedAt,
-    mainEntityOfPage: `${siteConfig.url}/blogs/${expectedSlug}`,
+    mainEntityOfPage: `${siteConfig.url}${localizedPath}`,
     author: { "@type": "Person", name: "Naresh Gohel", url: `${siteConfig.url}/author/naresh-gohel` },
     publisher: { "@type": "Organization", name: "Dholera Platform", url: siteConfig.url },
     ...(imgSrc ? { image: [imgSrc] } : {}),
@@ -177,7 +183,7 @@ export default async function UpdateDetailPage({ params, searchParams }) {
             </div>
 
             <h1 className="text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white md:text-5xl uppercase">
-              {update.seoTitle || update.title}
+              {(lang && lang !== "en" && update.original_title) ? update.title : (update.seoTitle || update.title)}
             </h1>
 
             {update.tags && (

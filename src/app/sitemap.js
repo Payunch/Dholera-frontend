@@ -1,6 +1,6 @@
 import { getUpdates } from "@/features/updates/api";
 import { siteConfig } from "@/config/site";
-import { getBlogPath } from "@/lib/blogSlug";
+import { getBlogPath, getBlogSlug } from "@/lib/blogSlug";
 
 export const dynamic = "force-dynamic";
 
@@ -37,14 +37,37 @@ export default async function sitemap() {
     ...seo,
   }));
 
-  const blogEntries = updates
-    .filter((update) => update?.id)
-    .map((update) => ({
+  const blogEntries = [];
+  for (const update of updates) {
+    if (!update?.id) continue;
+    const lastModified = new Date(update.publishedAt || update.createdAt || Date.now());
+    const slug = getBlogSlug(update);
+
+    blogEntries.push({
       url: `${siteConfig.url}${getBlogPath(update)}`,
-      lastModified: new Date(update.publishedAt || update.createdAt || Date.now()),
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.7,
-    }));
+    });
+
+    if (update.title_gu && update.content_gu && slug) {
+      blogEntries.push({
+        url: `${siteConfig.url}/gu/blogs/${slug}`,
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.65,
+      });
+    }
+
+    if (update.title_hi && update.content_hi && slug) {
+      blogEntries.push({
+        url: `${siteConfig.url}/hi/blogs/${slug}`,
+        lastModified,
+        changeFrequency: "weekly",
+        priority: 0.65,
+      });
+    }
+  }
 
   return [...staticEntries, ...blogEntries];
 }

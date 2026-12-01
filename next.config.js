@@ -174,6 +174,31 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/blogs/dholera-news-26-november-2026-land-prices-tata-fab-highway-guide",
+        destination: "/blogs/dholera-news-1-december-2026-land-prices-tata-fab-expressway",
+        permanent: true,
+      },
+      {
+        source: "/blogs/dholera-news-27-november-2026-land-prices-tata-fab-highway-guide",
+        destination: "/blogs/dholera-news-1-december-2026-land-prices-tata-fab-expressway",
+        permanent: true,
+      },
+      {
+        source: "/blogs/dholera-news-28-november-2026-land-prices-tata-fab-highway-guide",
+        destination: "/blogs/dholera-news-1-december-2026-land-prices-tata-fab-expressway",
+        permanent: true,
+      },
+      {
+        source: "/blogs/dholera-news-29-november-2026-land-prices-tata-fab-highway-guide",
+        destination: "/blogs/dholera-news-1-december-2026-land-prices-tata-fab-expressway",
+        permanent: true,
+      },
+      {
+        source: "/:lang(gu|hi)/blogs/dholera-news-(26|27|28|29)-november-2026-land-prices-tata-fab-highway-guide",
+        destination: "/:lang/blogs/dholera-news-1-december-2026-land-prices-tata-fab-expressway",
+        permanent: true,
+      },
+      {
         source: "/invest",
         destination: "/investment-guide",
         permanent: true,
