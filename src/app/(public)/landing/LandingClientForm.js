@@ -6,10 +6,12 @@ import { Phone, User, ArrowRight, ShieldCheck, Download, CheckCircle2, AlertCirc
 import { apiClient } from "@/lib/api";
 import { trackFormSubmission } from "@/lib/conversionTracking";
 import { getLeadAttributionPayload } from "@/lib/webAnalytics";
+import { useABTest } from "@/providers/AnalyticsProvider";
 import Link from "next/link";
 
 export default function LandingClientForm() {
   const router = useRouter();
+  const { variant: formVariant, trackConversion: trackLandingFormConversion } = useABTest("landing_form_friction_v1", ["A", "B"]);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -50,7 +52,10 @@ export default function LandingClientForm() {
       await apiClient.post("/leads", {
         name: formData.name,
         phone: formData.phone,
-        notes: `Preference: ${formData.preference} | Budget: ${formData.budget}`,
+        notes:
+          formVariant === "B"
+            ? "Quick 2-Field Variant (B) | Instant TP1-TP2 Rate Card"
+            : `Preference: ${formData.preference} | Budget: ${formData.budget}`,
         source: "Google Ads Landing Page",
         ...attribution,
         preferred_language: typeof window !== "undefined" ? window.localStorage.getItem("preferred_lang") || "en" : "en",
@@ -61,10 +66,11 @@ export default function LandingClientForm() {
         name: formData.name,
         phone: formData.phone,
         source: "google_ads_landing_form",
-        budget: formData.budget,
-        target_zone: formData.preference,
+        budget: formVariant === "B" ? "Unspecified (Quick Form)" : formData.budget,
+        target_zone: formVariant === "B" ? "TP 1 & TP 2" : formData.preference,
         investor_type: "Campaign Inquirer",
       });
+      trackLandingFormConversion("landing_lead_submit");
 
       // 3. Route to dedicated thank-you page
       router.push("/thank-you");
@@ -135,37 +141,41 @@ export default function LandingClientForm() {
           </div>
         </div>
 
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-1.5">
-            Interested Sector / Zone
-          </label>
-          <select
-            value={formData.preference}
-            onChange={(e) => setFormData({ ...formData, preference: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-sm font-medium text-slate-900 dark:text-white focus:border-orange-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
-          >
-            <option value="TP 1 & TP 2 Residential Plots">TP 1 & TP 2 (Residential Plots)</option>
-            <option value="High Access Commercial Corridor">High Access Commercial Corridor</option>
-            <option value="Industrial / Near Tata Semi-conductor">Industrial / Near Tata Semiconductor</option>
-            <option value="Agricultural / Bulk Land Investment">Bulk Land Investment</option>
-          </select>
-        </div>
+        {formVariant !== "B" && (
+          <>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-1.5">
+                Interested Sector / Zone
+              </label>
+              <select
+                value={formData.preference}
+                onChange={(e) => setFormData({ ...formData, preference: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-sm font-medium text-slate-900 dark:text-white focus:border-orange-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+              >
+                <option value="TP 1 & TP 2 Residential Plots">TP 1 & TP 2 (Residential Plots)</option>
+                <option value="High Access Commercial Corridor">High Access Commercial Corridor</option>
+                <option value="Industrial / Near Tata Semi-conductor">Industrial / Near Tata Semiconductor</option>
+                <option value="Agricultural / Bulk Land Investment">Bulk Land Investment</option>
+              </select>
+            </div>
 
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-1.5">
-            Investment Budget
-          </label>
-          <select
-            value={formData.budget}
-            onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-sm font-medium text-slate-900 dark:text-white focus:border-orange-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
-          >
-            <option value="₹15 Lakh - ₹35 Lakh">₹15 Lakh - ₹35 Lakh</option>
-            <option value="₹35 Lakh - ₹75 Lakh">₹35 Lakh - ₹75 Lakh</option>
-            <option value="₹75 Lakh - ₹1.5 Crore">₹75 Lakh - ₹1.5 Crore</option>
-            <option value="₹1.5 Crore+">₹1.5 Crore+</option>
-          </select>
-        </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-1.5">
+                Investment Budget
+              </label>
+              <select
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-sm font-medium text-slate-900 dark:text-white focus:border-orange-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+              >
+                <option value="₹15 Lakh - ₹35 Lakh">₹15 Lakh - ₹35 Lakh</option>
+                <option value="₹35 Lakh - ₹75 Lakh">₹35 Lakh - ₹75 Lakh</option>
+                <option value="₹75 Lakh - ₹1.5 Crore">₹75 Lakh - ₹1.5 Crore</option>
+                <option value="₹1.5 Crore+">₹1.5 Crore+</option>
+              </select>
+            </div>
+          </>
+        )}
 
         <button
           type="submit"
@@ -177,7 +187,11 @@ export default function LandingClientForm() {
           ) : (
             <>
               <Download className="h-4 w-4" />
-              <span>Get Rate Card & TP Maps</span>
+              <span>
+                {formVariant === "B"
+                  ? "Send Instant TP1–TP2 Price Sheet"
+                  : "Get Rate Card & TP Maps"}
+              </span>
             </>
           )}
         </button>

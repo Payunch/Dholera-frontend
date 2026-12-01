@@ -27,12 +27,14 @@ import { useLead } from "@/providers/LeadProvider";
 import { apiClient } from "@/lib/api";
 import { trackFormSubmission } from "@/lib/conversionTracking";
 import { getLeadAttributionPayload } from "@/lib/webAnalytics";
+import { useABTest } from "@/providers/AnalyticsProvider";
 import { HomeBlogsList } from "@/components/home/HomeBlogsList";
 
 export function HomeClient({ recentUpdates }) {
   const router = useRouter();
   const { t } = useLanguage();
   const { verifiedLead } = useLead();
+  const { variant: heroCtaVariant, trackConversion: trackHeroCtaConversion } = useABTest("hero_cta_copy_v1", ["A", "B"]);
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
   // Site Visit Form State
   const [visitForm, setVisitForm] = React.useState({ name: "", phone: "", date: tomorrow });
@@ -117,6 +119,7 @@ export function HomeClient({ recentUpdates }) {
         property_name: "Site Visit Request",
         investor_type: "Physical Visit Request",
       });
+      trackHeroCtaConversion("home_site_visit_submit");
 
       const targetUrl = `/thank-you/home?name=${encodeURIComponent(visitForm.name)}&date=${encodeURIComponent(visitForm.date)}`;
       setVisitForm({ name: "", phone: "", date: tomorrow });
@@ -221,7 +224,11 @@ export function HomeClient({ recentUpdates }) {
                   onClick={() => window.dispatchEvent(new CustomEvent("openLeadModal"))}
                   className="group flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#FF7A00] hover:bg-orange-600 px-7 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-orange-600/20 active:scale-95"
                 >
-                  <span>{t('talk_to_owner') || "Consult Land Advisor"}</span>
+                  <span>
+                    {heroCtaVariant === "B"
+                      ? "Get Free TP1–TP6 Price Map"
+                      : (t('talk_to_owner') || "Consult Land Advisor")}
+                  </span>
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
                 <a

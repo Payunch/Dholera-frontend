@@ -146,3 +146,24 @@ export function useAnalytics() {
   }
   return context;
 }
+
+/**
+ * Hydration-safe hook for A/B experiments: renders control ("A") during SSR/first paint,
+ * then resolves the persisted 50/50 variant in useEffect.
+ */
+export function useABTest(experimentName, variants = ["A", "B"]) {
+  const { getABTestVariant: resolveVariant, trackABConversion: trackGoal } = useAnalytics();
+  const [variant, setVariant] = useState(variants[0] || "A");
+
+  useEffect(() => {
+    setVariant(resolveVariant(experimentName, variants));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [experimentName]);
+
+  const trackConversion = React.useCallback(
+    (goalName = "lead_conversion") => trackGoal(experimentName, goalName),
+    [experimentName, trackGoal]
+  );
+
+  return { variant, trackConversion };
+}

@@ -7,7 +7,7 @@ import { useLanguage } from'@/providers/LanguageProvider';
 import { apiClient } from'@/lib/api';
 import Link from 'next/link';
 import { trackFormSubmission } from '@/lib/conversionTracking';
-import { getLeadAttributionPayload } from '@/lib/webAnalytics';
+import { getLeadAttributionPayload, trackABConversion } from '@/lib/webAnalytics';
 
 export default function LeadCaptureModal() {
  const { verifiedLead, loginLead, loading: leadLoading } = useLead();
@@ -71,6 +71,7 @@ export default function LeadCaptureModal() {
  value: 200,
  currency: 'INR'
  });
+ trackABConversion('hero_cta_copy_v1', 'lead_modal_submit');
 
  setStatus('success');
  setTimeout(() => setIsOpen(false), 2000);

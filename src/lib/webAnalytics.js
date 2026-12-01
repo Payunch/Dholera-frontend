@@ -12,6 +12,8 @@
  * - Exp 7: Referral Source & Backlink Attribution (UTM & Referrer)
  */
 
+import { API_BASE_URL } from "@/lib/api";
+
 const ATTRIBUTION_COOKIE = "dholera_attribution";
 const PREFERENCES_COOKIE = "dholera_user_prefs";
 const AB_TEST_PREFIX = "dholera_ab_";
@@ -252,28 +254,80 @@ export function recordVisitorSession() {
   return { isReturning, visitCount };
 }
 
+function getOrCreateAbVisitorKey() {
+  if (typeof window === "undefined") return "";
+  const existing = getCookie("dholera_ab_uid") || getCookie("visitorFingerprint");
+  if (existing && typeof existing === "string") return existing;
+  const uid = "ab_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  setCookie("dholera_ab_uid", uid, 90);
+  return uid;
+}
+
+function inferTrafficSegment() {
+  if (typeof window === "undefined") return "direct";
+  const attr = captureTrafficAttribution() || {};
+  const medium = String(attr.medium || "").toLowerCase();
+  const source = String(attr.source || "").toLowerCase();
+  if (attr.gclid || medium.includes("cpc") || medium.includes("ppc") || medium.includes("paid") || source === "google_ads") {
+    return "paid";
+  }
+  if (medium === "organic" || source === "google" || source === "bing") {
+    return "organic";
+  }
+  if (medium.includes("social") || source.includes("meta") || source.includes("facebook") || source.includes("instagram") || medium.includes("referral")) {
+    return "social";
+  }
+  return "direct";
+}
+
+function sendAbBeacon(payload) {
+  if (typeof window === "undefined" || !shouldTrackAnalytics()) return;
+  try {
+    const url = `${API_BASE_URL}/analytics/ab-event`;
+    const body = JSON.stringify(payload);
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_) {}
+}
+
 /**
- * Experiment 3: Persistent Client-Side A/B Testing Framework
+ * Experiment 3: Persistent Client-Side A/B Testing Framework (with deduplicated exposure/conversion beacons)
  */
 export function getABTestVariant(experimentName, variants = ["A", "B"]) {
-  if (typeof window === "undefined") return variants[0];
+  if (typeof window === "undefined" || !shouldTrackAnalytics()) return variants[0];
   const cookieKey = `${AB_TEST_PREFIX}${experimentName}`;
-  const existing = getCookie(cookieKey);
+  const exposureKey = `${AB_TEST_PREFIX}exp_${experimentName}`;
+  let selected = getCookie(cookieKey);
 
-  if (existing && variants.includes(existing)) {
-    return existing;
+  if (!selected || !variants.includes(selected)) {
+    // 50/50 randomized split allocation
+    const chosenIndex = Math.floor(Math.random() * variants.length);
+    selected = variants[chosenIndex];
+    setCookie(cookieKey, selected, 30);
+
+    if (window.dataLayer) {
+      window.dataLayer.push({
+        event: "ab_experiment_assigned",
+        experiment_name: experimentName,
+        experiment_variant: selected,
+      });
+    }
   }
 
-  // 50/50 randomized split allocation
-  const chosenIndex = Math.floor(Math.random() * variants.length);
-  const selected = variants[chosenIndex];
-  setCookie(cookieKey, selected, 30);
-
-  if (window.dataLayer) {
-    window.dataLayer.push({
-      event: "ab_experiment_assigned",
+  // Record exposure once per browser session/cookie window
+  if (!getCookie(exposureKey)) {
+    setCookie(exposureKey, "1", 30);
+    sendAbBeacon({
       experiment_name: experimentName,
-      experiment_variant: selected,
+      variant: selected,
+      event_type: "exposure",
+      traffic_segment: inferTrafficSegment(),
+      page_path: window.location.pathname,
+      visitor_key: getOrCreateAbVisitorKey(),
     });
   }
 
@@ -281,9 +335,16 @@ export function getABTestVariant(experimentName, variants = ["A", "B"]) {
 }
 
 export function trackABConversion(experimentName, goalName = "lead_conversion") {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !shouldTrackAnalytics()) return;
   const cookieKey = `${AB_TEST_PREFIX}${experimentName}`;
-  const variant = getCookie(cookieKey) || "A";
+  const variant = getCookie(cookieKey);
+  if (!variant) return; // Only count conversions for exposed visitors
+
+  const convKey = `${AB_TEST_PREFIX}conv_${experimentName}`;
+  if (getCookie(convKey)) return; // Deduplicate conversions per experiment
+  setCookie(convKey, "1", 30);
+
+  const segment = inferTrafficSegment();
 
   if (window.dataLayer) {
     window.dataLayer.push({
@@ -291,6 +352,7 @@ export function trackABConversion(experimentName, goalName = "lead_conversion") 
       experiment_name: experimentName,
       experiment_variant: variant,
       goal_name: goalName,
+      traffic_segment: segment,
     });
   }
 
@@ -299,8 +361,19 @@ export function trackABConversion(experimentName, goalName = "lead_conversion") 
       experiment: experimentName,
       variant: variant,
       goal: goalName,
+      traffic_segment: segment,
     });
   }
+
+  sendAbBeacon({
+    experiment_name: experimentName,
+    variant,
+    event_type: "conversion",
+    traffic_segment: segment,
+    goal_name: goalName,
+    page_path: window.location.pathname,
+    visitor_key: getOrCreateAbVisitorKey(),
+  });
 }
 
 /**

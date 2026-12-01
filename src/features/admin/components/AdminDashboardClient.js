@@ -20,6 +20,7 @@ import { UpdatesManagement } from "./UpdatesManagement";
 import { DatabaseExplorer } from "./DatabaseExplorer";
 import { PlatformInsights } from "./PlatformInsights";
 import { CampaignAnalytics } from "./CampaignAnalytics";
+import { AbTestingInsights } from "./AbTestingInsights";
 import { SystemManagement } from "./SystemManagement";
 import { cn } from"@/lib/utils";
 import { apiClient, API_BASE_URL } from"@/lib/api";
@@ -130,6 +131,7 @@ export function adminDashboardClient({ initialLeads, initialWaStats }) {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <PlatformInsights />
       <CampaignAnalytics />
+      <AbTestingInsights />
     </div>
   )}
 
