@@ -3,21 +3,54 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Map,
-  Smartphone,
-  MessageSquare,
-  Download,
-  ArrowRight,
-  ShieldCheck,
   Sparkles,
-  ExternalLink,
+  ArrowRight,
+  Calendar,
+  BookOpen,
+  ShieldCheck,
   Car
 } from "lucide-react";
 
-export function BlogLeadMagnets({ blogTitle = "Dholera Smart City Update", slug = "" }) {
-  const whatsappMessage = encodeURIComponent(
-    `Hello Naresh, I was reading your article "${blogTitle}" on Dholera Platform. I want more details on verified plots and the latest TP master plan.`
-  );
+const LABELS = {
+  en: {
+    badge: "Related Intelligence • Continue Reading",
+    heading: "Recommended Dholera Blogs For This Topic",
+    subPrefix: "Curated reports and ground updates related to",
+    readMore: "Read Full Report",
+    footerLeft: "Verified Dholera SIR Intelligence",
+    footerLink: "Explore All Dholera Blogs",
+    visitCab: "Book Weekend Site Visit Cab",
+  },
+  gu: {
+    badge: "સંબંધિત ધોલેરા સમાચાર • વધુ વાંચો",
+    heading: "આ વિષય સંબંધિત અન્ય મહત્વપૂર્ણ બ્લોગ્સ",
+    subPrefix: "તમે વાંચી રહ્યા છો તે લેખને લગતા ખાસ રિપોર્ટ્સ:",
+    readMore: "પૂરો રિપોર્ટ વાંચો",
+    footerLeft: "ચકાસાયેલ ધોલેરા SIR માહિતી",
+    footerLink: "બધા ધોલેરા બ્લોગ્સ જુઓ",
+    visitCab: "સાઇટ વિઝિટ કેબ બુક કરો",
+  },
+  hi: {
+    badge: "संबंधित धोलेरा समाचार • आगे पढ़ें",
+    heading: "इस विषय से जुड़े अन्य महत्वपूर्ण ब्लॉग्स",
+    subPrefix: "आप जो लेख पढ़ रहे हैं उससे संबंधित प्रमुख रिपोर्ट्स:",
+    readMore: "पूरी रिपोर्ट पढ़ें",
+    footerLeft: "सत्यापित धोलेरा SIR जानकारी",
+    footerLink: "सभी धोलेरा ब्लॉग्स देखें",
+    visitCab: "साइट विज़िट कैब बुक करें",
+  },
+};
+
+export function BlogLeadMagnets({
+  blogTitle = "Dholera Smart City Update",
+  relatedBlogs = [],
+  lang = "en",
+}) {
+  const t = LABELS[lang] || LABELS.en;
+
+  if (!Array.isArray(relatedBlogs) || relatedBlogs.length === 0) {
+    return null;
+  }
 
   return (
     <section className="my-14 space-y-8 rounded-[2.5rem] border border-orange-500/20 bg-gradient-to-b from-slate-900 via-slate-950 to-black p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
@@ -29,118 +62,85 @@ export function BlogLeadMagnets({ blogTitle = "Dholera Smart City Update", slug 
       <div className="relative z-10 max-w-2xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-black uppercase tracking-widest text-orange-400">
           <Sparkles className="h-3.5 w-3.5" />
-          Investor Resource Center
+          {t.badge}
         </div>
         <h3 className="mt-3 text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
-          Download High-Res TP Maps & Free Investor Tools
+          {t.heading}
         </h3>
         <p className="mt-2 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-          Planning an investment or tracking infrastructure in Dholera SIR? Access our verified GIS master plans, official mobile app, and free advisory.
+          {t.subPrefix} <span className="text-white font-semibold">&ldquo;{blogTitle}&rdquo;</span>
         </p>
       </div>
 
-      {/* Grid of Lead Magnets */}
+      {/* Grid of 3 Contextually Related Blogs */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-        {/* Magnet 1: TP Maps */}
-        <div className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-md transition-all hover:border-orange-500/40 hover:bg-slate-900/90 hover:shadow-xl hover:shadow-orange-500/10">
-          <div className="space-y-4">
-            <div className="h-12 w-12 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400">
-              <Map className="h-6 w-6" />
-            </div>
+        {relatedBlogs.slice(0, 3).map((post) => (
+          <Link
+            key={post.id}
+            href={post.href}
+            className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden backdrop-blur-md transition-all hover:border-orange-500/50 hover:bg-slate-900/95 hover:shadow-xl hover:shadow-orange-500/10"
+          >
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-orange-400">
-                Official GIS Maps
-              </span>
-              <h4 className="text-lg font-black uppercase tracking-tight text-white group-hover:text-orange-400 transition-colors">
-                Dholera TP 1 – TP 6 Maps
-              </h4>
-              <p className="mt-1.5 text-xs text-slate-300 leading-relaxed font-normal">
-                High-definition Town Planning master plans, road grid hierarchy, and zoning boundaries for all sectors.
-              </p>
-            </div>
-          </div>
-          <div className="pt-6">
-            <Link
-              href="/tp-maps"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 hover:bg-orange-500 px-4 py-3 text-xs font-black uppercase tracking-wider text-white transition-all shadow-md shadow-orange-600/30"
-            >
-              <Download className="h-4 w-4" />
-              View / Download Maps
-            </Link>
-          </div>
-        </div>
+              {post.imageUrl && (
+                <div className="relative h-36 w-full overflow-hidden bg-slate-800">
+                  <img
+                    src={post.imageUrl}
+                    alt={post.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1 rounded-full bg-orange-600/90 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                    {post.category || "Update"}
+                  </span>
+                </div>
+              )}
 
-        {/* Magnet 2: Android APK */}
-        <div className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-md transition-all hover:border-blue-500/40 hover:bg-slate-900/90 hover:shadow-xl hover:shadow-blue-500/10">
-          <div className="space-y-4">
-            <div className="h-12 w-12 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-              <Smartphone className="h-6 w-6" />
-            </div>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-blue-400">
-                Official Mobile App
-              </span>
-              <h4 className="text-lg font-black uppercase tracking-tight text-white group-hover:text-blue-400 transition-colors">
-                Dholera Android APK
-              </h4>
-              <p className="mt-1.5 text-xs text-slate-300 leading-relaxed font-normal">
-                Real-time plot status, interactive GIS layers, push notifications for breaking news, and offline documents.
-              </p>
-            </div>
-          </div>
-          <div className="pt-6">
-            <Link
-              href="/download"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-3 text-xs font-black uppercase tracking-wider text-white transition-all shadow-md shadow-blue-600/30"
-            >
-              <Download className="h-4 w-4" />
-              Get Android APK
-            </Link>
-          </div>
-        </div>
+              <div className="p-5 space-y-2.5">
+                {post.dateLabel && (
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <Calendar className="h-3 w-3 text-orange-400" />
+                    <span>{post.dateLabel}</span>
+                  </div>
+                )}
 
-        {/* Magnet 3: WhatsApp VIP Advisory & Free Site Visit */}
-        <div className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-md transition-all hover:border-emerald-500/40 hover:bg-slate-900/90 hover:shadow-xl hover:shadow-emerald-500/10">
-          <div className="space-y-4">
-            <div className="h-12 w-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <MessageSquare className="h-6 w-6" />
+                <h4 className="text-base font-black tracking-tight text-white group-hover:text-orange-400 transition-colors line-clamp-2 leading-snug">
+                  {post.title}
+                </h4>
+
+                {post.excerpt && (
+                  <p className="text-xs text-slate-300 leading-relaxed font-normal line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                )}
+              </div>
             </div>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
-                Free Investor Support
+
+            <div className="px-5 pb-5 pt-2">
+              <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 group-hover:bg-orange-600 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white transition-all">
+                <BookOpen className="h-3.5 w-3.5" />
+                {t.readMore}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </span>
-              <h4 className="text-lg font-black uppercase tracking-tight text-white group-hover:text-emerald-400 transition-colors">
-                1-on-1 WhatsApp Advisory
-              </h4>
-              <p className="mt-1.5 text-xs text-slate-300 leading-relaxed font-normal">
-                Direct guidance from Naresh Gohel on NA/NOC clear titles, registry verification, and free site visit cab from Ahmedabad.
-              </p>
             </div>
-          </div>
-          <div className="pt-6">
-            <a
-              href={`https://wa.me/918200448270?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-3 text-xs font-black uppercase tracking-wider text-white transition-all shadow-md shadow-emerald-600/30"
-            >
-              <MessageSquare className="h-4 w-4" />
-              Chat on WhatsApp
-            </a>
-          </div>
-        </div>
+          </Link>
+        ))}
       </div>
 
-      {/* Trust Footer */}
+      {/* Footer */}
       <div className="relative z-10 pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 text-[11px] text-slate-300 font-medium">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
-          <span>100% Free Resources &bull; Government Master Plan Aligned</span>
+          <span>{t.footerLeft}</span>
+          <span>&bull;</span>
+          <Link href="/blogs" className="text-white hover:text-orange-400 hover:underline font-bold">
+            {t.footerLink} &rarr;
+          </Link>
         </div>
         <div className="flex items-center gap-2">
           <Car className="h-4 w-4 text-orange-400" />
           <Link href="/#site-visit" className="text-orange-400 hover:underline font-bold">
-            Book Weekend Site Visit Cab &rarr;
+            {t.visitCab} &rarr;
           </Link>
         </div>
       </div>

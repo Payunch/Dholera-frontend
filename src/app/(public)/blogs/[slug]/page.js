@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronLeft, Calendar, Share2, Clock, Lock, Smartphone, Phone, MessageCircle, CheckCircle2, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
-import { getUpdateByRouteKey } from "@/features/updates/api";
+import { getUpdateByRouteKey, getUpdates } from "@/features/updates/api";
 import { ArticleBody } from "@/features/updates/components/ArticleBody";
 import { cn } from "@/lib/utils";
 import { SITE_BASE_URL } from "@/lib/api";
@@ -12,7 +12,7 @@ import { BlogPopupTrigger } from "@/components/leads/BlogPopupTrigger";
 import { ShareButton } from "./ShareButton";
 import { siteConfig } from "@/config/site";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
-import { getBlogSlug } from "@/lib/blogSlug";
+import { getBlogSlug, getBlogPath } from "@/lib/blogSlug";
 import { CommentSection } from "@/features/updates/components/CommentSection";
 import { BlogQuickLinks } from "@/features/updates/components/BlogQuickLinks";
 import { BlogLeadMagnets } from "@/features/updates/components/BlogLeadMagnets";
@@ -93,6 +93,78 @@ const CATEGORY_COLORS = {
   General: "text-slate-600 dark:text-slate-400 border-slate-100 bg-white dark:bg-slate-900",
 };
 
+const TOPIC_KEYWORDS = [
+  "semiconductor", "tata", "fab", "expressway", "highway", "airport", "aerocity",
+  "tp1", "tp2", "diwali", "pacham", "bestu", "metro", "solar", "canal",
+  "collector", "legal", "registry", "commercial", "residential", "industrial", "price", "rate"
+];
+
+function selectRelatedBlogs(allUpdates, currentUpdate, lang, fallbackImg) {
+  if (!Array.isArray(allUpdates) || allUpdates.length === 0) return [];
+
+  const currentTags = (currentUpdate.tags || "")
+    .toLowerCase()
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const currentHaystack = `${currentUpdate.title || ""} ${currentUpdate.seoTitle || ""} ${currentUpdate.tags || ""}`.toLowerCase();
+  const currentTopics = TOPIC_KEYWORDS.filter((kw) => currentHaystack.includes(kw));
+
+  const scored = allUpdates
+    .filter((item) => item?.id && item.id !== currentUpdate.id)
+    .map((item, idx) => {
+      let score = 0;
+      if (item.category && currentUpdate.category && item.category === currentUpdate.category) {
+        score += 4;
+      }
+
+      const itemTags = (item.tags || "").toLowerCase().split(",").map((t) => t.trim()).filter(Boolean);
+      for (const tag of currentTags) {
+        if (itemTags.includes(tag)) score += 3;
+      }
+
+      const itemHaystack = `${item.title || ""} ${item.seoTitle || ""} ${item.tags || ""}`.toLowerCase();
+      for (const kw of currentTopics) {
+        if (itemHaystack.includes(kw)) score += 3;
+      }
+
+      // Slight freshness boost for newer reports when scores tie
+      score += Math.max(0, (10 - idx) * 0.25);
+
+      const rawImg = item.imageUrl && !item.imageUrl.includes("dholerahub.com")
+        ? (item.imageUrl.startsWith("http") ? item.imageUrl : item.imageUrl.startsWith("/uploads/") ? `${SITE_BASE_URL}${item.imageUrl}` : item.imageUrl)
+        : fallbackImg;
+
+      const rawExcerpt = item.seoDescription || (item.content || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      const excerpt = rawExcerpt.length > 130 ? `${rawExcerpt.slice(0, 127).trim()}...` : rawExcerpt;
+
+      const dateVal = item.publishedAt || item.createdAt;
+      let dateLabel = "";
+      try {
+        if (dateVal) dateLabel = format(new Date(dateVal), "MMM d, yyyy");
+      } catch {
+        dateLabel = "";
+      }
+
+      const itemSlug = getBlogSlug(item);
+      const href = (lang && lang !== "en") ? `/${lang}/blogs/${itemSlug}` : `/blogs/${itemSlug}`;
+
+      return {
+        id: item.id,
+        title: (lang && lang !== "en" && item.original_title) ? item.title : (item.seoTitle || item.title),
+        category: item.category || "Update",
+        imageUrl: rawImg,
+        excerpt,
+        dateLabel,
+        href,
+        score,
+      };
+    });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 3);
+}
+
 export default async function UpdateDetailPage({ params, searchParams, explicitLang: propExplicitLang }) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
@@ -100,7 +172,10 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
   const cookieStore = await cookies();
   const lang = propExplicitLang || resolvedSearchParams?.explicitLang || cookieStore.get('NEXT_LOCALE')?.value || cookieStore.get('preferred_language')?.value || 'en';
 
-  const update = await getUpdateByRouteKey(slug, lang, audience);
+  const [update, allUpdates] = await Promise.all([
+    getUpdateByRouteKey(slug, lang, audience),
+    getUpdates(undefined, lang, audience).catch(() => []),
+  ]);
 
   if (!update) {
     notFound();
@@ -143,6 +218,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
   };
 
   const faqSchema = extractFaqSchema(update.content);
+  const relatedBlogs = selectRelatedBlogs(allUpdates, update, lang, DEFAULT_FALLBACK_IMG);
 
   return (
     <article className="bg-white dark:bg-slate-900 pt-8 md:pt-12 pb-24">
@@ -266,7 +342,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
           ) : (
             <>
               <ArticleBody content={update.content} />
-              <BlogLeadMagnets blogTitle={update.title} slug={expectedSlug} />
+              <BlogLeadMagnets blogTitle={update.title} relatedBlogs={relatedBlogs} lang={lang} />
               <BlogQuickLinks blogTitle={update.title} />
               <FaqSchema content={update.content} />
               <CommentSection updateId={update.id} />
