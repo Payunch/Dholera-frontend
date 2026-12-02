@@ -1,9 +1,11 @@
 import { API_BASE_URL } from"@/lib/api";
+import { getBlogSlug, getNumericBlogId } from "@/lib/blogSlug";
 
-export async function getUpdates(search, lang) {
+export async function getUpdates(search, lang, audience) {
  const params = new URLSearchParams();
  if (search) params.append("search", search);
  if (lang) params.append("lang", lang);
+ if (audience) params.append("audience", audience);
  
  const query = params.toString() ?`?${params.toString()}` :"";
  const res = await fetch(`${API_BASE_URL}/updates${query}`, {
@@ -19,9 +21,12 @@ export async function getUpdates(search, lang) {
  return Array.isArray(data) ? data : [];
 }
 
-export async function getUpdateById(id, lang) {
- const query = lang ?`?lang=${lang}` :"";
-  const res = await fetch(`${API_BASE_URL}/updates/${id}${query}`, {
+export async function getUpdateById(id, lang, audience) {
+ const params = new URLSearchParams();
+ if (lang) params.set("lang", lang);
+ if (audience) params.set("audience", audience);
+ const query = params.toString() ? `?${params.toString()}` : "";
+ const res = await fetch(`${API_BASE_URL}/updates/${id}${query}`, {
     cache: "no-store",
   });
 
@@ -35,4 +40,17 @@ export async function getUpdateById(id, lang) {
  // But usually /updates/:id returns a single object.
  const data = await res.json();
  return data;
+}
+
+export async function getUpdateByRouteKey(routeKey, lang, audience) {
+ if (!routeKey) return null;
+
+ const id = getNumericBlogId(routeKey);
+ if (id) {
+  const update = await getUpdateById(id, lang, audience);
+  if (update) return update;
+ }
+
+ const updates = await getUpdates(undefined, lang, audience);
+ return updates.find((update) => getBlogSlug(update) === routeKey) || null;
 }
