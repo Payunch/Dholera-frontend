@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import {
   FileText,
   Download,
@@ -8,10 +9,8 @@ import {
   X,
   Search,
   MapPin,
-  ShieldCheck,
   CheckCircle2,
   ChevronDown,
-  Phone,
   MessageCircle,
   Loader2,
 } from "lucide-react";
@@ -216,28 +215,55 @@ const DOCUMENT_LIBRARY = [
 
 const HERO_PREVIEWS = [
   {
-    label: "Brochure Cover",
-    caption: "Mangalam Aero Vista — Navagam (Brochure Page 1)",
-    img: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_1000/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.jpg",
+    label: "Project Cover",
+    caption: "Mangalam Aero Vista — Navagam (Brochure Cover)",
+    img: "/images/navagam/hero-cover.png",
     pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
   },
   {
-    label: "DILR Mapni",
-    caption: "DILR Total Station Measurement Sheet (Sr. 32 & 38)",
-    img: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_1000/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.jpg",
+    label: "Aero City",
+    caption: "Aero City & Dholera International Airport Growth Corridor",
+    img: "/images/navagam/aero-city-connectivity.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
+  },
+  {
+    label: "SIR Master Plan",
+    caption: "Dholera SIR Master Plan & Regional Infrastructure",
+    img: "/images/navagam/dholera-sir-master-plan.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
+  },
+  {
+    label: "Draft TPS-01",
+    caption: "DSIRDA Draft Town Planning Scheme-1 (OP & FP Context)",
+    img: "/images/navagam/dsirda-tps-01-map.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf",
+  },
+];
+
+const DOCUMENT_SCAN_PREVIEWS = [
+  {
+    title: "DILR Mapni Sheet — Sr. 32 & 38",
+    note: "Source Scan • Village Navagam Measurement Sheet",
+    img: "/images/navagam/dilr-mapni-32-38.png",
     pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf",
   },
   {
-    label: "TP & Adjoining",
-    caption: "Navagam Adjoining Survey & DSIRDA Draft TPS-01 Map",
-    img: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_1000/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.jpg",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf",
+    title: "Land Details Extract — Sr. 38",
+    note: "Source Scan • 2-15-54 H.Are.SqMt. Non-Agricultural",
+    img: "/images/navagam/land-details-38.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206882/dholera/pdfs/7.12_of_38_survey_no_ktqypd.pdf",
   },
   {
-    label: "Layout & Amenities",
-    caption: "Brochure Master Layout & Amenity Overview (Page 3)",
-    img: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_3,f_auto,q_auto,w_1000/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.jpg",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
+    title: "Area Table — Sr. 32 & 38 (03-08-2026)",
+    note: "Source Scan • GAIM Infra Plot Dimensions (Plots 1–37)",
+    img: "/images/navagam/area-table-32-38.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
+  },
+  {
+    title: "Architect Liaison Letter — Sr. 32 & 38",
+    note: "Source Scan • Nishit Bhalara Architects (~90 Working Days NOC)",
+    img: "/images/navagam/architect-letter.png",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206859/dholera/pdfs/MAP_PASS_LATTER_ARCH_hfuqko.pdf",
   },
 ];
 
@@ -449,10 +475,13 @@ export default function NavagamProjectPage() {
           <div className="lg:col-span-6">
             <div className="rounded-2xl bg-slate-900 border border-white/15 overflow-hidden shadow-2xl">
               <div className="aspect-[16/10] bg-slate-800 relative overflow-hidden">
-                <img
+                <Image
                   src={activePreview.img}
                   alt={activePreview.caption}
-                  className="w-full h-full object-cover object-top"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  className="object-cover object-center"
                 />
                 <button
                   type="button"
@@ -568,7 +597,7 @@ export default function NavagamProjectPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {[
               ["5 Mins", "Dholera International Airport", "Along the Navagam–Gogla aviation corridor (Source: Project Brochure)."],
               ["Adjacent", "Dholera Aero City & Draft TPS-01", "Borders Ambli, Kadipur, Bhadiyad & Gogla TP-1A/1B belt (Source: Adjoining Map)."],
@@ -583,6 +612,35 @@ export default function NavagamProjectPage() {
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{desc}</p>
               </div>
             ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3">
+                <Image
+                  src="/images/navagam/airport-zone-infra.png"
+                  alt="Prime Land Near Airport Zone — Growth Advantage"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="font-bold text-sm text-[#0B192C]">Airport Zone &amp; Highway Connectivity (Brochure Visual)</h3>
+              <p className="text-xs text-slate-600 mt-1">Regional growth corridor, highway connectivity, and airport proximity highlights from the project brochure.</p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3">
+                <Image
+                  src="/images/navagam/why-invest-navagam.png"
+                  alt="Why Invest in Navagam — Investment Summary"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="font-bold text-sm text-[#0B192C]">Navagam Strategic Summary (Brochure Visual)</h3>
+              <p className="text-xs text-slate-600 mt-1">Overview of key project positioning points in Village Navagam near Dholera SIR.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -738,7 +796,7 @@ export default function NavagamProjectPage() {
               Includes four landscaped garden pockets measuring <code>1,347.49</code>, <code>934.83</code>, <code>963.53</code>, and <code>2,155.86 sq. m.</code> (5,401.71 sq. m. total) plus a reserved Phase-2 Future Development Zone adjoining Survey Nos. 69 &amp; 70.
             </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
             {[
               "01. Community Temple",
               "02. Badminton Court",
@@ -755,6 +813,27 @@ export default function NavagamProjectPage() {
                 {item}
               </div>
             ))}
+          </div>
+
+          <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
+              <Image
+                src="/images/navagam/development-potential.png"
+                alt="Brochure Residential Development Potential Concepts"
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-contain"
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                Illustrative Brochure Concept
+              </span>
+              <h3 className="text-xl font-black text-[#0B192C]">Development &amp; End-Use Potential</h3>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                With Survey No. 38 zoned for <strong>Residential Use</strong> and Survey No. 32 zoned for <strong>Multipurpose Use</strong>, the brochure illustrates potential villa, bungalow, row-house, and community-support formats (illustrative brochure concepts; actual construction remains subject to applicable authority approvals).
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -784,6 +863,38 @@ export default function NavagamProjectPage() {
                 aria-label="Search documents"
                 className="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900"
               />
+            </div>
+          </div>
+
+          <div className="mb-8">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">
+              Document Visual Previews (Unedited Source Scans)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {DOCUMENT_SCAN_PREVIEWS.map((scan) => (
+                <div key={scan.title} className="rounded-2xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between">
+                  <div>
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-slate-200 mb-2.5">
+                      <Image
+                        src={scan.img}
+                        alt={scan.title}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 25vw"
+                        className="object-contain p-1"
+                      />
+                    </div>
+                    <div className="text-xs font-bold text-[#0B192C]">{scan.title}</div>
+                    <div className="text-[11px] text-slate-600 mt-0.5">{scan.note}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setModalDoc({ title: scan.title, file: scan.pdf })}
+                    className="min-h-[44px] mt-3 w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-[#0B192C] text-xs font-bold hover:border-[#0B192C] transition-colors"
+                  >
+                    Open Full PDF
+                  </button>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -823,17 +934,17 @@ export default function NavagamProjectPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0B192C]">
-                        <FileText className="w-3.5 h-3.5 text-[#EA580C]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0B192C]">
+                        <FileText className="w-4 h-4 text-[#EA580C]" />
                         {doc.survey}
                       </span>
-                      <span className="text-xs font-semibold text-slate-600">{doc.date}</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-800">{doc.date}</span>
                     </div>
-                    <h3 className="font-bold text-sm sm:text-base text-[#0B192C]">{doc.title}</h3>
-                    <div className="text-xs text-slate-600 font-medium mt-1">
+                    <h3 className="font-bold text-base text-[#0B192C] leading-snug">{doc.title}</h3>
+                    <div className="text-xs sm:text-sm text-slate-800 font-semibold mt-1">
                       {doc.ref} • {doc.authority}
                     </div>
-                    <p className="text-xs text-slate-700 mt-2 leading-relaxed">{doc.summary}</p>
+                    <p className="text-sm text-slate-800 mt-2.5 leading-relaxed">{doc.summary}</p>
                   </div>
 
                   <div className="flex gap-2 mt-4 pt-3 border-t border-slate-200">
