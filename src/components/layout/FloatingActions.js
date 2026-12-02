@@ -32,12 +32,12 @@ export function FloatingActions() {
     return (
         <>
             {/* 1. Mobile Triple Sticky Conversion Bar (Visible on mobile screens < 640px) */}
-            <div className="sm:hidden fixed bottom-0 left-0 right-0 z-[150] bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 p-2 px-2.5 flex items-center gap-2 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
+            <div className="sm:hidden fixed bottom-0 left-0 right-0 z-[150] bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 pt-2 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
                 {/* Direct Call Button */}
                 <a
                     href={callUrl}
                     onClick={handleCallClick}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black text-[11px] uppercase tracking-wider shadow-lg shadow-orange-600/30 active:scale-95 transition-all text-center"
+                    className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-orange-600/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all text-center"
                     aria-label="Call Land Advisor directly"
                 >
                     <Phone className="h-3.5 w-3.5 shrink-0 fill-current" />
@@ -50,7 +50,7 @@ export function FloatingActions() {
                     onClick={handleWhatsAppClick}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] uppercase tracking-wider shadow-lg shadow-emerald-600/30 active:scale-95 transition-all text-center"
+                    className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-600/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all text-center"
                     aria-label="Inquire on WhatsApp"
                 >
                     <MessageCircle className="h-3.5 w-3.5 shrink-0 fill-current" />
@@ -61,7 +61,7 @@ export function FloatingActions() {
                 <button
                     type="button"
                     onClick={handleDownloadPdfClick}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-95 transition-all text-center"
+                    className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-black text-xs uppercase tracking-wider active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all text-center"
                     aria-label="Download TP Maps PDF"
                 >
                     <FileText className="h-3.5 w-3.5 shrink-0" />

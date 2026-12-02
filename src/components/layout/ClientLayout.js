@@ -76,7 +76,7 @@ export default function ClientLayout({
  <Navbar />
  </React.Suspense>
  )}
- <main className="flex-1">
+ <main className="flex-1 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0">
  {children}
  </main>
  <Footer />
