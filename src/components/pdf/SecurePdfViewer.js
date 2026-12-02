@@ -175,7 +175,7 @@ export const SecurePdfViewer = ({ pdfId, onClose, refreshToken, initialType = 'v
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center p-4">
+      <div className="flex-1 min-h-0 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
         {loading && <Loader2 className="h-12 w-12 text-orange-500 animate-spin" />}
 
 
@@ -237,7 +237,7 @@ export const SecurePdfViewer = ({ pdfId, onClose, refreshToken, initialType = 'v
                         <Maximize className="w-5 h-5" />
                       </button>
                     </div>
-                    <TransformComponent wrapperClass="!w-full !h-full" contentClass="!w-full !h-full flex items-center justify-center min-h-full pb-16">
+                    <TransformComponent wrapperClass="!w-full !h-full !overflow-y-auto" contentClass="!w-full flex flex-col items-center justify-start py-4 pb-24">
                       <Document
                         file={blobUrl}
                         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
