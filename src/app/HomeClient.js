@@ -246,15 +246,11 @@ export function HomeClient({ recentUpdates }) {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-4 pt-10 opacity-60">
-                <div className="flex -space-x-3">
-                  {[1, 2, 3, 4].map(i => (
-                    <div key={i} className="h-8 w-8 sm:h-10 sm:w-10 rounded-full border-2 border-slate-900 bg-slate-800 flex items-center justify-center text-[8px] font-bold text-slate-900 dark:text-white">
-                      {i}
-                    </div>
-                  ))}
+              <div className="flex items-center gap-3 pt-10">
+                <div className="h-8 w-8 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                  <ShieldCheck className="h-4 w-4" />
                 </div>
-                <p className="text-[8.16px] sm:text-[10.2px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300">{t('trusted_by')}</p>
+                <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-300">{t('trusted_by')}</p>
               </div>
             </div>
           </div>
