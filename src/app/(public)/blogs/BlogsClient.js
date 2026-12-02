@@ -96,67 +96,35 @@ export default function BlogsClient({ initialUpdates, hasError }) {
   }, [searchQuery, selectedCategory, filteredBlogs.length]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans">
-      
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-slate-950 py-24 md:py-32 border-b border-slate-800">
-        <div className="absolute inset-0 opacity-40 mix-blend-luminosity">
-          <Image
-            src="/images/expresswayVision.webp"
-            alt="Dholera Intelligence Network"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/50 to-slate-950" />
-
-        <div className="container relative z-10 mx-auto px-4 md:px-8 text-center pt-20">
-          <div className="max-w-4xl mx-auto space-y-6">
-            <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-black uppercase tracking-tighter text-white leading-[0.95]">
-              {t('intelligence_feed_title') || "Intelligence Feed"}
-            </h1>
-            <p className="text-xs sm:text-sm md:text-base lg:text-lg text-slate-400 font-bold uppercase tracking-[0.25em]">
-              {t('intelligence_feed_subtitle') || "Live updates from India's first smart city"}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Filter & Tabs Bar */}
-      <section className="sticky top-20 z-[140] bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 py-6">
-        <div className="container mx-auto px-4 md:px-8 max-w-[1600px] flex flex-col md:flex-row items-center justify-between gap-6">
-          
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0 w-full md:w-auto">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                  selectedCategory === cat.slug
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 border border-slate-900 dark:border-white shadow-md font-black'
-                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-transparent dark:border-slate-700/60'
-                }`}
-              >
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans pt-20">
+      {/* Filter & Search Bar */}
+      <section className="sticky top-20 z-[140] bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 py-4 sm:py-5">
+        <div className="container mx-auto px-4 md:px-8 max-w-[1600px] flex flex-row items-center justify-between gap-2.5 sm:gap-4">
+          {/* Category Combo Box */}
+          <select
+            aria-label="Filter news by category"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="w-[44%] sm:w-60 shrink-0 px-3.5 sm:px-5 py-3 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-[#FF7A00] cursor-pointer"
+          >
+            {CATEGORIES.map((cat) => (
+              <option key={cat.slug} value={cat.slug}>
                 {cat.label}
-              </button>
+              </option>
             ))}
-          </div>
+          </select>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-80">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <div className="relative flex-1 min-w-0 sm:max-w-md">
+            <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input 
               type="text"
               placeholder={t?.('search_placeholder') || 'Search intelligence...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-full bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#FF7A00]"
+              className="w-full pl-10 sm:pl-11 pr-4 py-3 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#FF7A00]"
             />
           </div>
-
         </div>
       </section>
 
