@@ -55,13 +55,13 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://scripts.clarity.ms https://connect.facebook.net https://apis.google.com https://www.gstatic.com https://www.google.com https://unpkg.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://scripts.clarity.ms https://connect.facebook.net https://apis.google.com https://www.gstatic.com https://www.google.com https://unpkg.com",
               "worker-src 'self' blob: https://unpkg.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https://res.cloudinary.com https://*.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.in https://www.facebook.com https://c.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://api.dholeraplatform.com",
               "font-src 'self' data: https://fonts.gstatic.com",
               "connect-src 'self' blob: https://unpkg.com https://api.dholeraplatform.com wss://api.dholeraplatform.com http://localhost:3001 ws://localhost:3001 https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://*.clarity.ms https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://res.cloudinary.com",
-              "frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.firebaseapp.com https://www.youtube.com",
+              "frame-src 'self' https://res.cloudinary.com https://www.google.com https://maps.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.firebaseapp.com https://www.youtube.com",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
@@ -75,6 +75,10 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      {
+        source: "/navagam_project",
+        destination: "/navagam_project/index.html",
+      },
       {
         source: "/:lang(hi|gu)/:path*",
         destination: "/:path*?explicitLang=:lang",
