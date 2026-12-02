@@ -71,16 +71,16 @@ export default function InvestmentGuidePage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-white dark:from-[#0B132B]/80 dark:via-transparent dark:to-[#0B132B] z-0 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/80 to-slate-950/90 z-0 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-4 md:px-8 text-center space-y-6">
-          <div className="inline-flex items-center rounded-full bg-emerald-500/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+          <div className="inline-flex items-center rounded-full bg-emerald-500/20 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-emerald-300 border border-emerald-500/30">
             Institutional Real Estate Intelligence
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white uppercase leading-tight">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-tight drop-shadow-sm">
             Dholera SIR Investment Playbook
           </h1>
-          <p className="max-w-3xl mx-auto text-sm sm:text-lg font-medium text-slate-600 dark:text-slate-300 leading-relaxed uppercase tracking-widest">
+          <p className="max-w-3xl mx-auto text-sm sm:text-lg font-medium text-slate-200 leading-relaxed uppercase tracking-widest">
             Data-backed capital allocation strategies, historical appreciation metrics, zoning master plans, and dynamic land acquisition cost calculations.
           </p>
         </div>
