@@ -311,7 +311,7 @@ export const LeadPopup = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sky-400 font-black underline hover:text-sky-300"
+                      className="!text-sky-400 font-black underline hover:!text-sky-300"
                     >
                       {t('terms') || 'Terms'}
                     </Link>{' '}
@@ -321,7 +321,7 @@ export const LeadPopup = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sky-400 font-black underline hover:text-sky-300"
+                      className="!text-sky-400 font-black underline hover:!text-sky-300"
                     >
                       {t('privacy') || 'Privacy Policy'}
                     </Link>.
