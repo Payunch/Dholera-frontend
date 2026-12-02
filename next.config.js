@@ -76,10 +76,6 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/navagam_project",
-        destination: "/navagam_project/index.html",
-      },
-      {
         source: "/:lang(hi|gu)/:path*",
         destination: "/:path*?explicitLang=:lang",
       },
