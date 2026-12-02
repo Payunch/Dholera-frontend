@@ -305,7 +305,26 @@ export const LeadPopup = ({
                     onChange={(e) => setAgreedToTerms(e.target.checked)}
                   />
                   <label htmlFor="terms" className="text-[10px] font-bold text-slate-300 leading-relaxed cursor-pointer uppercase tracking-tight">
-                    {t('terms_agree') || 'I agree to the'} <Link href="/terms-and-conditions" className="text-[#FF7A00] font-black">{t('terms') || 'Terms'}</Link> {t('and') || 'and'} <Link href="/privacy-policy" className="text-[#FF7A00] font-black">{t('privacy') || 'Privacy Policy'}</Link>.
+                    {t('terms_agree') || 'I agree to the'}{' '}
+                    <Link
+                      href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[#FF7A00] font-black underline hover:text-orange-400"
+                    >
+                      {t('terms') || 'Terms'}
+                    </Link>{' '}
+                    {t('and') || 'and'}{' '}
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[#FF7A00] font-black underline hover:text-orange-400"
+                    >
+                      {t('privacy') || 'Privacy Policy'}
+                    </Link>.
                   </label>
                 </div>
 
