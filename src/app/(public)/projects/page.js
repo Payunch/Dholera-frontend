@@ -79,7 +79,7 @@ export default function ProjectsPage() {
       {/* Header Block - Refactored for proper sizing */}
       <section className="relative bg-slate-950 pt-32 pb-16 md:pb-24 border-b border-slate-800 overflow-hidden mb-16">
         {/* Background Image Overlay */}
-        <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div className="absolute inset-0 z-0 opacity-45 pointer-events-none">
           <Image
             src="/images/arialviewdholeraexpress.webp"
             alt="Dholera Strategic Growth"
@@ -88,15 +88,16 @@ export default function ProjectsPage() {
             sizes="100vw"
           />
         </div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-950/60 via-slate-950/70 to-slate-950/85 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-4 md:px-8 text-center space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-orange-400">
+          <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/15 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-orange-400">
             {t('official_archives')}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-black text-slate-900 dark:text-white uppercase tracking-tight leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-black text-white uppercase tracking-tight leading-tight drop-shadow-sm">
             {t('verified_plotted_title')}
           </h1>
-          <p className="text-sm sm:text-lg md:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed uppercase tracking-widest">
+          <p className="text-sm sm:text-lg md:text-xl font-medium text-slate-200 max-w-2xl mx-auto leading-relaxed uppercase tracking-widest">
             {t('verified_plotted_desc')}
           </p>
         </div>
