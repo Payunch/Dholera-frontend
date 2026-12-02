@@ -26,6 +26,8 @@ export default function robots() {
       {
         userAgent: [
           "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
           "PerplexityBot",
           "ClaudeBot",
           "Claude-Web",
@@ -36,6 +38,7 @@ export default function robots() {
           "/",
           "/blogs",
           "/blogs/",
+          "/navagam_project",
           "/tp-maps",
           "/projects",
           "/infrastructure",

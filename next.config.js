@@ -99,6 +99,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/projects",
+        destination: "/navagam_project",
+        permanent: false,
+      },
+      {
         source: "/downloads/dholera-1.0.2-3.apk",
         destination: "/downloads/dholera.apk",
         permanent: false,
