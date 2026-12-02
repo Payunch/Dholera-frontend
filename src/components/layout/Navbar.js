@@ -81,9 +81,10 @@ export function Navbar() {
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 onClick={toggleSidebar}
-                className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 hover:border-orange-500 hover:text-orange-600 transition-all shadow-sm group"
+                className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 hover:border-orange-500 hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all shadow-sm group"
                 title="Open Side Menu"
                 aria-label="Side menu"
+                aria-expanded={isSidebarOpen}
               >
                 <AlignLeft className="h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:scale-110" />
               </button>
@@ -128,11 +129,17 @@ export function Navbar() {
                   className="relative"
                   onMouseEnter={() => setIsInsightsOpen(true)}
                   onMouseLeave={() => setIsInsightsOpen(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setIsInsightsOpen(false);
+                  }}
                 >
                   <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={isInsightsOpen}
                     onClick={() => setIsInsightsOpen(!isInsightsOpen)}
                     className={cn(
-                      "flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] lg:text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap",
+                      "flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] lg:text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]",
                       intelligenceItems.some((i) => isItemActive(i.href))
                         ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                         : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
