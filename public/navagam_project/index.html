@@ -11,15 +11,14 @@
   <style>
     :root {
       --navy: #0B192C;
-      --navy-light: #132742;
+      --ink: #0F172A;
+      --muted: #475569;
       --gold: #C59B27;
-      --gold-soft: #FBF7EA;
+      --gold-bg: #FBF7EA;
       --cta: #EA580C;
-      --cta-hover: #D97706;
+      --cta-hover: #C2410C;
       --bg: #FFFFFF;
       --bg-alt: #F8FAFC;
-      --text: #0F172A;
-      --muted: #475569;
       --border: #E2E8F0;
       --radius: 14px;
     }
@@ -27,7 +26,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text);
+      color: var(--ink);
       background: var(--bg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -39,95 +38,76 @@
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
-    .section { padding: 64px 0; }
-    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section { padding: 64px 0; background: var(--bg); }
+    .section-alt { padding: 64px 0; background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cta);
-      margin-bottom: 8px;
+      display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--cta); margin-bottom: 8px;
     }
     .section-title { font-size: clamp(24px, 3vw, 36px); font-weight: 800; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 32px; }
+    .section-sub { color: var(--muted); font-size: 15px; max-width: 740px; margin-bottom: 30px; }
 
-    /* Sticky Top Bar */
+    /* Light Surface Top Bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 25, 44, 0.96);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      color: #FFFFFF;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 38px; height: 38px; border-radius: 10px;
-      background: rgba(197, 155, 39, 0.18);
-      border: 1px solid rgba(197, 155, 39, 0.55);
-      color: #F5D06B;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 13px;
+      background: var(--gold-bg); border: 1px solid var(--gold); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
     }
-    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: #FFFFFF; }
-    .brand-sub { font-size: 11px; color: #CBD5E1; }
-    .nav-links { display: none; gap: 22px; font-size: 13px; font-weight: 600; color: #E2E8F0; }
-    .nav-links a:hover { color: #F5D06B; }
+    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: var(--navy); }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .nav-links { display: none; gap: 22px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--cta); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px;
-      border: none; cursor: pointer; transition: 0.2s ease;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
     }
     .btn-cta { background: var(--cta); color: #FFFFFF; }
     .btn-cta:hover { background: var(--cta-hover); }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-gold:hover { background: #D6AE3E; }
-    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--navy); }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--navy); background: var(--bg-alt); }
     .btn-wa { background: #16A34A; color: #FFFFFF; }
     .btn-wa:hover { background: #15803D; }
 
-    /* Hero */
+    /* Light Split Hero */
     .hero {
-      background: linear-gradient(135deg, #0B192C 0%, #132742 65%, #1A3557 100%);
-      color: #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--border);
       padding: 48px 0 56px;
     }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill {
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(197, 155, 39, 0.18); border: 1px solid rgba(197, 155, 39, 0.45); color: #FDE68A;
+      background: var(--gold-bg); border: 1px solid #E9D28E; color: #8A670B;
     }
-    .pill-green {
-      background: rgba(22, 163, 74, 0.2); border-color: rgba(74, 222, 128, 0.45); color: #BBF7D0;
-    }
-    .hero h1 { color: #FFFFFF; font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; margin-bottom: 14px; }
-    .hero h1 span { color: #F5D06B; display: block; font-size: clamp(18px, 2.2vw, 24px); margin-top: 8px; font-weight: 700; }
-    .hero-desc { color: #CBD5E1; font-size: 15px; max-width: 640px; margin-bottom: 24px; }
+    .pill-green { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+    .hero h1 { font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; margin-bottom: 14px; color: var(--navy); }
+    .hero h1 span { color: var(--cta); display: block; font-size: clamp(18px, 2.2vw, 23px); margin-top: 8px; font-weight: 700; }
+    .hero-desc { color: var(--muted); font-size: 15px; max-width: 650px; margin-bottom: 24px; }
     .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
     .stat-box {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 14px;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
-    .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #F5D06B; }
-    .stat-lbl { font-size: 12px; color: #E2E8F0; margin-top: 2px; }
+    .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Lead Form Card */
+    /* Clean Bordered Form Card */
     .form-card {
-      background: #FFFFFF; color: var(--text); border-radius: 18px;
-      padding: 26px; box-shadow: 0 24px 48px rgba(0,0,0,0.28); border: 1px solid var(--border);
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; box-shadow: 0 16px 36px rgba(11, 25, 44, 0.08);
     }
     .form-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .form-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
@@ -135,7 +115,7 @@
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
     .field input, .field select {
       width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #CBD5E1;
-      font-size: 14px; font-family: inherit; background: #F8FAFC;
+      font-size: 14px; font-family: inherit; background: #F8FAFC; color: var(--ink);
     }
     .field input:focus, .field select:focus { outline: none; border-color: var(--cta); background: #FFFFFF; }
     .form-msg { margin-top: 10px; font-size: 12px; font-weight: 600; color: #15803D; display: none; }
@@ -148,16 +128,16 @@
       background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
       padding: 22px; transition: 0.2s ease;
     }
-    .card:hover { border-color: var(--gold); box-shadow: 0 10px 25px rgba(11,25,44,0.06); }
+    .card:hover { border-color: var(--gold); box-shadow: 0 10px 24px rgba(11, 25, 44, 0.05); }
     .tag {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; background: var(--gold-soft); color: #926B0E; margin-bottom: 10px;
+      border-radius: 999px; background: var(--gold-bg); color: #8A670B; margin-bottom: 10px;
     }
 
     /* Tables */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #FFFFFF; }
     table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 13.5px; }
-    th { background: var(--navy); color: #FFFFFF; text-align: left; padding: 14px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    th { background: #F1F5F9; color: var(--navy); text-align: left; padding: 14px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
     td { padding: 13px 16px; border-top: 1px solid var(--border); vertical-align: top; }
     code { background: #F1F5F9; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: var(--navy); }
 
@@ -178,20 +158,20 @@
       cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
       font-size: 15px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px;
     }
-    details p, details ul { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
     /* Modal */
     .modal {
       position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
-      background: rgba(11, 25, 44, 0.85); backdrop-filter: blur(4px); padding: 16px;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); padding: 16px;
     }
     .modal.open { display: flex; }
     .modal-box {
       width: 100%; max-width: 980px; height: 88vh; background: #FFFFFF; border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column;
+      overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border);
     }
     .modal-head {
-      background: var(--navy); color: #FFFFFF; padding: 14px 18px;
+      background: #FFFFFF; color: var(--navy); padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .modal-frame { width: 100%; flex: 1; border: none; background: #F1F5F9; }
@@ -200,11 +180,15 @@
     .floating-wa {
       position: fixed; bottom: 20px; right: 20px; z-index: 45;
       padding: 12px 18px; border-radius: 999px; background: #16A34A; color: #FFFFFF;
-      font-weight: 700; font-size: 13px; box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+      font-weight: 700; font-size: 13px; box-shadow: 0 12px 24px rgba(0,0,0,0.18);
     }
 
-    footer { background: #07111E; color: #CBD5E1; padding: 56px 0 36px; font-size: 13px; }
-    footer h3, footer h4 { color: #FFFFFF; }
+    /* Light Footer */
+    footer {
+      background: #FFFFFF; color: var(--muted); padding: 56px 0 36px; font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer h3, footer h4 { color: var(--navy); }
 
     @media (min-width: 900px) {
       .nav-links { display: flex; }
@@ -216,7 +200,7 @@
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
+  <!-- 1. Light Top Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -228,11 +212,10 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#connectivity">Connectivity</a>
+        <a href="#overview">Overview</a>
         <a href="#plots">Plot Tiers</a>
         <a href="#amenities">Amenities</a>
-        <a href="#layout">Layout &amp; Matrix</a>
-        <a href="#vault">17-PDF Vault</a>
+        <a href="#vault">Legal &amp; PDFs</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -243,7 +226,7 @@
     </div>
   </header>
 
-  <!-- Hero Section with Above-the-Fold Callback Form -->
+  <!-- 2. Light Split Hero -->
   <section id="top" class="hero">
     <div class="container hero-grid">
       <div>
@@ -259,7 +242,7 @@
         </h1>
 
         <p class="hero-desc">
-          Developed by <strong>GAIM Infra Pvt. Ltd. / GAIM Park Infra</strong>, Navagam Aero Vista offers <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong> of contiguous, Title-Clear Non-Agricultural land (City Survey <code>NA32</code> &amp; <code>NA38</code>, Sheet <code>NA99</code>) outside DSIRDA TP land-pooling deductions—featuring a Community Temple, 18m/12m/9m roads, and 10 lifestyle amenities.
+          Developed by <strong>GAIM Infra Pvt. Ltd. / GAIM Park Infra</strong>, Navagam Aero Vista offers <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong> of contiguous, Title-Clear Non-Agricultural land (City Survey <code>NA32</code> &amp; <code>NA38</code>, Sheet <code>NA99</code>) immediately outside DSIRDA TP deduction zones—with 18m/12m/9m planned roads and 10 lifestyle amenities.
         </p>
 
         <div class="hero-stats">
@@ -282,15 +265,15 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a href="#plots" class="btn btn-gold">Explore Plot Sizes &amp; Calculator</a>
+          <a href="#plots" class="btn btn-cta">Explore Plot Configurations</a>
           <a href="#vault" class="btn btn-outline">Inspect 17 Legal PDFs</a>
         </div>
       </div>
 
-      <!-- Above-the-Fold "Unlock Offer / Get Call Back" Form -->
+      <!-- Clean Bordered "Unlock Offer / Get Call Back" Form Card -->
       <div class="form-card">
         <h3>Unlock Offer / Get Call Back</h3>
-        <p>Get the 03-08-2026 Plot Price Sheet, Area Table &amp; Legal Dossier on WhatsApp.</p>
+        <p>Receive the 03-08-2026 Plot Area Table, Price Sheet &amp; Legal Dossier on WhatsApp.</p>
         <form id="heroForm">
           <div class="field">
             <label for="hName">Full Name *</label>
@@ -311,7 +294,6 @@
               <option value="Multipurpose Plot (Sr. 32 NA32)">Multipurpose Plot (Sr. 32 NA32)</option>
               <option value="Both (Residential + Multipurpose)">Both (Residential + Multipurpose)</option>
               <option value="Site Visit">Schedule Guided Site Visit</option>
-              <option value="Bliss Kunj / Navagam Comparison">Bliss Kunj / Navagam Comparison</option>
             </select>
           </div>
           <div class="field">
@@ -330,182 +312,65 @@
     </div>
   </section>
 
-  <!-- Dholera SIR Infrastructure & Proximity Highlights -->
-  <section id="connectivity" class="section section-alt">
+  <!-- 3. Project Overview & Strategic Location Strip -->
+  <section id="overview" class="section">
     <div class="container">
-      <span class="eyebrow">Strategic Location Advantage</span>
+      <span class="eyebrow">Strategic Location &amp; Project Overview</span>
       <h2 class="section-title">Gateway to Dholera International Airport &amp; DSIRDA Growth Belt</h2>
       <p class="section-sub">
-        Positioned in Village Navagam (Taluka Dholera, District Ahmedabad) directly outside DSIRDA Town Planning deduction zones, preserving 100% of your NA land title while capturing surrounding mega-infrastructure appreciation.
+        City Survey Office Dholka • Ward: Navagam (Non-Agricultural) • Sheet No. <code>NA99</code>. Contiguous Collector-approved NA land outside DSIRDA Town Planning land-pooling deductions, preserving 100% of your plot area.
       </p>
 
       <div class="grid-4">
         <div class="card">
           <span class="tag">5 Minutes</span>
           <h3>Dholera International Airport</h3>
-          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Located right along the Navagam–Gogla aviation corridor for immediate airport-linked residential and commercial demand.</p>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Direct access along the Navagam–Gogla aviation corridor for airport-linked residential and commercial growth.</p>
         </div>
         <div class="card">
           <span class="tag">Adjacent</span>
           <h3>Dholera Aero City &amp; Draft TPS-01</h3>
-          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Borders DSIRDA Draft TPS-01 (TP-1A / TP-1B) across the Ambli, Kadipur, Bhadiyad &amp; Gogla belt with zero TP shrinkage.</p>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Borders DSIRDA Draft TPS-01 (TP-1A / TP-1B) across the Ambli, Kadipur, Bhadiyad &amp; Gogla belt with zero TP deduction.</p>
         </div>
         <div class="card">
           <span class="tag">10 Minutes</span>
           <h3>First Diamond Circle &amp; Expressway</h3>
-          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Seamless access to the Ahmedabad–Dholera Expressway corridor and West boundary abutment via Survey No. 10 Govt. Road.</p>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Quick connectivity to the Ahmedabad–Dholera Expressway and West boundary abutment via Survey No. 10 Govt. Road.</p>
         </div>
         <div class="card">
           <span class="tag">15 Minutes</span>
           <h3>Tata Semiconductor Fab &amp; ReNew Power</h3>
-          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Close to India's flagship semiconductor manufacturing and green energy industrial zones driving executive housing demand.</p>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Close to flagship semiconductor and green energy manufacturing hubs driving sustained executive housing demand.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Residential & Multipurpose Plot Tier Cards + Interactive Calculator -->
-  <section id="plots" class="section">
+  <!-- 4. Amenities & Master Layout Section -->
+  <section id="amenities" class="section-alt">
     <div class="container">
-      <span class="eyebrow">Area Table Dated 03-08-2026</span>
-      <h2 class="section-title">Residential &amp; Multipurpose Plot Configurations</h2>
+      <span class="eyebrow">Plots 136–140 • Master Layout &amp; Revenue Matrix</span>
+      <h2 class="section-title">10 Lifestyle Amenities, Engineering &amp; Parcel Matrix</h2>
       <p class="section-sub">
-        135+ plots across <code>NA32</code> (Multipurpose) and <code>NA38</code> (Residential) plus 5 dedicated amenity plots (136–140). Official ratio: <strong>61.46% Net Carpet Area</strong> &amp; <strong>38.54% Loading</strong> for 18m/12m/9m roads and common greens.
+        Planned by <strong>Nishit Bhalara Architects</strong> (Ar. Nishit Bhalara, Bopal, Ahmedabad) &amp; Licensed Engineer <strong>Azhar Bagadiya</strong> (<code>001ERH0507270118</code>). Final NA &amp; DILR measurement complete; TP &amp; local NOCs in final processing (~90 working days).
       </p>
 
-      <div class="filter-bar" id="tierFilters">
-        <button class="filter-btn active" data-tier="all">All Plot Tiers</button>
-        <button class="filter-btn" data-tier="compact">Compact Villa (250 sq. yds)</button>
-        <button class="filter-btn" data-tier="mid">Corner / Mid-Size (282 sq. yds)</button>
-        <button class="filter-btn" data-tier="boulevard">Premium Boulevard (600 sq. yds)</button>
-        <button class="filter-btn" data-tier="estate">Large Estate (640–735 sq. yds)</button>
+      <!-- 10 Amenities -->
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="card"><strong>01. Community Temple</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Dedicated spiritual landmark inside the layout.</p></div>
+        <div class="card"><strong>02. Badminton Court</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Outdoor court for resident recreation.</p></div>
+        <div class="card"><strong>03. Pickleball Court</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Modern multi-age racquet sports court.</p></div>
+        <div class="card"><strong>04. Yoga Garden</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Landscaped lawn for morning wellness.</p></div>
+        <div class="card"><strong>05. Landscaped Gardens</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">4 pockets: <code>1,347.49</code>, <code>934.83</code>, <code>963.53</code> &amp; <code>2,155.86 sq. m.</code></p></div>
+        <div class="card"><strong>06. Children's Play Area</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Safe play zone off 9m secondary internal roads.</p></div>
+        <div class="card"><strong>07. Open Gymnasium</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Outdoor fitness stations along garden paths.</p></div>
+        <div class="card"><strong>08. Senior Citizen Park</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Shaded seating and accessible walkways.</p></div>
+        <div class="card"><strong>09. Gazebo Seating Zone</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Community gathering pavilions on Plots 136–140.</p></div>
+        <div class="card" style="background:var(--gold-bg); border-color:var(--gold);"><strong>10. Phase-2 Expansion</strong><p style="font-size:12.5px; color:var(--navy); margin-top:4px;">Reserved Future Development Zone adjoining <strong>Survey Nos. 69 &amp; 70</strong>.</p></div>
       </div>
 
-      <div class="grid-4" id="plotCards" style="margin-bottom:32px;">
-        <div class="card plot-card" data-tier="compact">
-          <span class="tag">250 Sq. Yds Super Built-Up</span>
-          <h3>Compact Villa Plot</h3>
-          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
-            <strong>Dimensions:</strong> <code>7.79m × 16.50m</code> (<code>25'7" × 54'1"</code>)<br/>
-            <strong>Carpet Area:</strong> 128.54 sq. m. (153.73 sq. yds)<br/>
-            <strong>Super Built-Up:</strong> 209 sq. m. (250 sq. yds)
-          </p>
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button onclick="selectPlotForCallback('Compact Villa (250 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
-            <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="padding:9px;">Area PDF</button>
-          </div>
-        </div>
-
-        <div class="card plot-card" data-tier="mid">
-          <span class="tag">282 Sq. Yds Super Built-Up</span>
-          <h3>Corner / Mid-Size Plot</h3>
-          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
-            <strong>Dimensions:</strong> <code>9.04m × 16.50m</code> (<code>29'8" × 54'1"</code>)<br/>
-            <strong>Carpet Area:</strong> 144.88 sq. m. (173.28 sq. yds)<br/>
-            <strong>Super Built-Up:</strong> 236 sq. m. (282 sq. yds)
-          </p>
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button onclick="selectPlotForCallback('Corner / Mid-Size (282 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
-            <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="padding:9px;">Area PDF</button>
-          </div>
-        </div>
-
-        <div class="card plot-card" data-tier="boulevard">
-          <span class="tag">600 Sq. Yds Super Built-Up</span>
-          <h3>Premium Boulevard Plot</h3>
-          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
-            <strong>Dimensions:</strong> <code>13.70m × 22.50m</code> (<code>44'11" × 73'10"</code>)<br/>
-            <strong>Carpet Area:</strong> 308.25 sq. m. (368.67 sq. yds)<br/>
-            <strong>Super Built-Up:</strong> 502 sq. m. (600 sq. yds)
-          </p>
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button onclick="selectPlotForCallback('Premium Boulevard (600 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
-            <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="padding:9px;">Brochure</button>
-          </div>
-        </div>
-
-        <div class="card plot-card" data-tier="estate">
-          <span class="tag">640–735 Sq. Yds Super Built-Up</span>
-          <h3>Large Estate Plot</h3>
-          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
-            <strong>Dimensions:</strong> <code>14.82m–16.68m × 22.50m</code><br/>
-            <strong>Carpet Area:</strong> 329.10–377.71 sq. m. (393.60–451.74 sq. yds)<br/>
-            <strong>Super Built-Up:</strong> 536–615 sq. m. (640–735 sq. yds)
-          </p>
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button onclick="selectPlotForCallback('Large Estate (640-735 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
-            <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="padding:9px;">Brochure</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Budget & Carpet Calculator -->
-      <div class="card" style="background:var(--navy); color:#FFFFFF; border:none;">
-        <div class="grid-2" style="align-items:center;">
-          <div>
-            <span class="pill" style="margin-bottom:8px;">Official 61.46% Carpet / 38.54% Loading Ratio</span>
-            <h3 style="color:#FFFFFF; font-size:22px;">Instant Plot Size &amp; Budget Calculator</h3>
-            <p style="color:#CBD5E1; font-size:13.5px; margin-top:6px;">Select any verified plot size from the 03-08-2026 Area Table and enter an indicative per-sq-yard rate to compute Net Carpet Area and total outlay.</p>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            <div>
-              <label for="calcSize" style="display:block; font-size:11px; color:#CBD5E1; margin-bottom:4px;">Plot Size (Super Built-Up)</label>
-              <select id="calcSize" style="width:100%; padding:10px; border-radius:8px; background:#132742; color:#FFFFFF; border:1px solid rgba(255,255,255,0.2);">
-                <option value="250">250 sq. yds (Compact Villa)</option>
-                <option value="282">282 sq. yds (Corner / Mid-Size)</option>
-                <option value="600">600 sq. yds (Premium Boulevard)</option>
-                <option value="640">640 sq. yds (Large Estate Min)</option>
-                <option value="735">735 sq. yds (Large Estate Max)</option>
-              </select>
-            </div>
-            <div>
-              <label for="calcRate" style="display:block; font-size:11px; color:#CBD5E1; margin-bottom:4px;">Rate (₹ / sq. yd)</label>
-              <input id="calcRate" type="number" value="9500" step="250" style="width:100%; padding:10px; border-radius:8px; background:#132742; color:#FFFFFF; border:1px solid rgba(255,255,255,0.2);" />
-            </div>
-            <div style="grid-column:span 2; background:rgba(255,255,255,0.08); padding:12px 14px; border-radius:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px;">
-              <span>Net Carpet (61.46%): <strong id="calcCarpet" style="color:#BBF7D0;">153.65 sq. yds</strong></span>
-              <span>Estimated Total: <strong id="calcTotal" style="color:#F5D06B; font-size:15px;">₹23,75,000</strong></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visual Amenity Tiles (Plots 136-140) -->
-  <section id="amenities" class="section section-alt">
-    <div class="container">
-      <span class="eyebrow">Plots 136–140 • Common Plots &amp; Green Zones</span>
-      <h2 class="section-title">10 Lifestyle Amenities &amp; Phase-2 Expansion Zone</h2>
-      <p class="section-sub">
-        Four landscaped garden pockets measuring <code>1,347.49 sq. m.</code>, <code>934.83 sq. m.</code>, <code>963.53 sq. m.</code>, and <code>2,155.86 sq. m.</code> integrated with active recreation and spiritual spaces, plus reserved Phase-2 expansion adjoining Survey Nos. 69 &amp; 70.
-      </p>
-
-      <div class="grid-4">
-        <div class="card"><strong>01. Community Temple</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Dedicated spiritual landmark inside the gated layout.</p></div>
-        <div class="card"><strong>02. Badminton Court</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Standard outdoor court for resident recreation.</p></div>
-        <div class="card"><strong>03. Pickleball Court</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Modern multi-age racquet sports facility.</p></div>
-        <div class="card"><strong>04. Yoga Garden</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Quiet landscaped lawn for morning wellness.</p></div>
-        <div class="card"><strong>05. Landscaped Gardens</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Four pockets totaling 5,401.71 sq. m. of green open space.</p></div>
-        <div class="card"><strong>06. Children's Play Area</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Safe, traffic-free play zone off 9m internal roads.</p></div>
-        <div class="card"><strong>07. Open Gymnasium</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Outdoor fitness equipment along garden walkways.</p></div>
-        <div class="card"><strong>08. Senior Citizen Park</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Shaded seating and level walking paths.</p></div>
-        <div class="card"><strong>09. Gazebo Seating Zone</strong><p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Community gathering pavilions across common plots.</p></div>
-        <div class="card" style="background:var(--gold-soft); border-color:var(--gold);"><strong>10. Phase-2 Expansion</strong><p style="font-size:12.5px; color:var(--navy); margin-top:4px;">Reserved Future Development Zone adjoining Survey Nos. 69 &amp; 70.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Layout Preview, Revenue Comparison Matrix & Expandable 1953-2026 Title Audit -->
-  <section id="layout" class="section">
-    <div class="container">
-      <span class="eyebrow">Revenue Records &amp; Engineering Credits</span>
-      <h2 class="section-title">Master Revenue Matrix &amp; Legal Due Diligence (1953–2026)</h2>
-      <p class="section-sub">
-        Planned by <strong>Nishit Bhalara Architects</strong> (Ar. Nishit Bhalara, Bopal, Ahmedabad) &amp; Licensed Engineer <strong>Azhar Bagadiya</strong> (<code>001ERH0507270118</code>). Final NA &amp; DILR complete; TP/local NOCs in final processing (~90 working days).
-      </p>
-
-      <div class="table-wrap" style="margin-bottom:28px;">
+      <!-- Revenue Comparison Matrix -->
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -532,12 +397,12 @@
             </tr>
             <tr>
               <td><strong>Mutation &amp; Challan / Cess</strong></td>
-              <td>7/12 Entries <code>2491</code> &amp; <code>2492</code> (<code>18/10/2025</code>); City Survey Entry <code>425</code> (<code>12/05/2026</code>); Annual Special Cess ₹0.65/m² (₹18,801/yr) + Edu. Cess ₹0.49/m² (₹14,173/yr).</td>
-              <td>Entries <code>2359</code> &amp; <code>2360</code> (<code>22/05/2025</code>); Challan ₹77,792.00 paid <code>30/04/2025</code> (Conv. Tax ₹43,108 + Special ₹14,010 + Local ₹7,113 + Edu. ₹10,561 + DILR ₹3,000).</td>
+              <td>7/12 Entries <code>2491</code> &amp; <code>2492</code> (<code>18/10/2025</code>); City Survey Entry <code>425</code> (<code>12/05/2026</code>); Special Cess ₹0.65/m² (₹18,801/yr) + Edu. Cess ₹0.49/m² (₹14,173/yr).</td>
+              <td>Entries <code>2359</code> &amp; <code>2360</code> (<code>22/05/2025</code>); Challan ₹77,792.00 (<code>30/04/2025</code>); Old Tenure Order <code>TNC/Dhandhuka/Ju.Sha/SR-111/2008</code> (<code>17/06/2008</code>, Entry <code>461</code>); Promulgation <code>476</code> (<code>08/01/2009</code>).</td>
             </tr>
             <tr>
               <td><strong>Current Registered Owners</strong></td>
-              <td><strong>Ajaysinh Damarji Rajput</strong> &amp; <strong>Kiransinh Karshanji Rajput</strong> — Deed <code>1994/2026</code> (<code>17/03/2026</code>, SRO Dholera, ₹1,96,68,500/-), City Survey Entry <code>426</code> (<code>12/05/2026</code>).</td>
+              <td><strong>Ajaysinh Damarji Rajput</strong> &amp; <strong>Kiransinh Karshanji Rajput</strong> — Deed <code>1994/2026</code> (<code>17/03/2026</code>, ₹1,96,68,500/-), City Survey Entry <code>426</code> (<code>12/05/2026</code>).</td>
               <td><strong>Harishbhai Prahladbhai Patel</strong> — Deed <code>4918/2025</code> (<code>05/08/2025</code> from Kalubhai Banabhai Gohel), City Survey Entry <code>282</code> (<code>08/10/2025</code>).</td>
             </tr>
             <tr>
@@ -547,39 +412,164 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Expandable Legal Audit Accordions -->
-      <details open>
-        <summary>Advocate Title Clearance (19/06/2026) — 13-Yr ECs &amp; Sandesh Public Notice <span>+</span></summary>
-        <p>
-          Issued by <strong>Adv. Rahul A. Thakkar</strong> (Bar Reg. <code>G/1783/2023</code>, Ahmedabad) on <strong>19/06/2026</strong> for both <code>NA32</code> and <code>NA38</code>, backed by 13-year SRO Dholera Encumbrance Certificates (<strong>2014–2026</strong>) and statutory public notices published in <em>Sandesh</em> daily newspaper on <strong>06.06.2026</strong> with <strong>zero objections</strong>.
-        </p>
-      </details>
-
-      <details>
-        <summary>Survey No. 32 (NA32) Complete 1953–2026 Title Chain <span>+</span></summary>
-        <p>
-          Originated as State Government land (Entry <code>46</code>), cultivated by Lakha Narsinh (<code>1953–1956</code>), granted to Savsi Lakhman (Entry <code>80</code>). Historical crop loans with <em>Buranpur Navagam Seva Sahkari Mandali Ltd.</em> (Entries <code>93, 130, 150, 447</code> on <code>30/07/2008</code>, <code>1206</code> on <code>20/05/2019</code>) and clean family succession entries (<code>1180</code> on <code>08/11/2018</code> Savasibhai Lakhmanbhai, <code>2389</code> on <code>22/09/2019</code> Hareshbhai Gadani, <code>2237</code> on <code>18/12/2023</code> Kamuben Gadani) preceded NA conversion (<code>5964/07/13/043/2025</code>) and Sale Deed <code>1994/2026</code> (<code>17/03/2026</code>).
-        </p>
-      </details>
-
-      <details>
-        <summary>Survey No. 38 (NA38) Complete 2008–2026 Title Chain <span>+</span></summary>
-        <p>
-          Old Survey <code>31/2</code> was converted from restricted tenure (<code>Pr.S. 5</code>) to Old Tenure via Deputy Collector Dholka Order <code>TNC/Dhandhuka/Ju.Sha/SR-111/2008</code> dated <code>17/06/2008</code> (Entry <code>461</code>), promulgated via Entry <code>476</code> (<code>08/01/2009</code>). Buranpur Mandali charge (Entry <code>453</code>) was cleared via Entry <code>256</code>, followed by NA Residential Order <code>2437/07/13/043/2025</code> (<code>01/05/2025</code>) and Registered Sale Deed <code>4918/2025</code> (<code>05/08/2025</code>).
-        </p>
-      </details>
     </div>
   </section>
 
-  <!-- Filterable 17-PDF Legal & Document Vault -->
-  <section id="vault" class="section section-alt">
+  <!-- 5. Plot Configurations & Budget Calculator -->
+  <section id="plots" class="section">
+    <div class="container">
+      <span class="eyebrow">Area Table Dated 03-08-2026</span>
+      <h2 class="section-title">Plot Configurations &amp; Budget Calculator</h2>
+      <p class="section-sub">
+        135+ plots + 5 amenity plots (136–140). Official allocation: <strong>61.46% Net Carpet Area</strong> &amp; <strong>38.54% Loading</strong> for 18m main approach, 12m spine, and 9m internal roads.
+      </p>
+
+      <div class="filter-bar" id="tierFilters">
+        <button class="filter-btn active" data-tier="all">All Plot Tiers</button>
+        <button class="filter-btn" data-tier="compact">Compact Villa (250 sq. yds)</button>
+        <button class="filter-btn" data-tier="mid">Corner / Mid-Size (282 sq. yds)</button>
+        <button class="filter-btn" data-tier="boulevard">Premium Boulevard (600 sq. yds)</button>
+        <button class="filter-btn" data-tier="estate">Large Estate (640–735 sq. yds)</button>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card plot-card" data-tier="compact">
+          <span class="tag">250 Sq. Yds Super Built-Up</span>
+          <h3>Compact Villa Plot</h3>
+          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
+            <strong>Dimensions:</strong> <code>7.79m × 16.50m</code> (<code>25'7" × 54'1"</code>)<br/>
+            <strong>Carpet:</strong> 128.54 sq. m. (153.73 sq. yds)<br/>
+            <strong>Super Built-Up:</strong> 209 sq. m. (250 sq. yds)
+          </p>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button onclick="selectPlotForCallback('Compact Villa (250 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
+            <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="padding:9px;">Area PDF</button>
+          </div>
+        </div>
+
+        <div class="card plot-card" data-tier="mid">
+          <span class="tag">282 Sq. Yds Super Built-Up</span>
+          <h3>Corner / Mid-Size Plot</h3>
+          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
+            <strong>Dimensions:</strong> <code>9.04m × 16.50m</code> (<code>29'8" × 54'1"</code>)<br/>
+            <strong>Carpet:</strong> 144.88 sq. m. (173.28 sq. yds)<br/>
+            <strong>Super Built-Up:</strong> 236 sq. m. (282 sq. yds)
+          </p>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button onclick="selectPlotForCallback('Corner / Mid-Size (282 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
+            <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="padding:9px;">Area PDF</button>
+          </div>
+        </div>
+
+        <div class="card plot-card" data-tier="boulevard">
+          <span class="tag">600 Sq. Yds Super Built-Up</span>
+          <h3>Premium Boulevard Plot</h3>
+          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
+            <strong>Dimensions:</strong> <code>13.70m × 22.50m</code> (<code>44'11" × 73'10"</code>)<br/>
+            <strong>Carpet:</strong> 308.25 sq. m. (368.67 sq. yds)<br/>
+            <strong>Super Built-Up:</strong> 502 sq. m. (600 sq. yds)
+          </p>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button onclick="selectPlotForCallback('Premium Boulevard (600 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
+            <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="padding:9px;">Brochure</button>
+          </div>
+        </div>
+
+        <div class="card plot-card" data-tier="estate">
+          <span class="tag">640–735 Sq. Yds Super Built-Up</span>
+          <h3>Large Estate Plot</h3>
+          <p style="font-size:13px; color:var(--muted); margin:8px 0;">
+            <strong>Dimensions:</strong> <code>14.82m–16.68m × 22.50m</code><br/>
+            <strong>Carpet:</strong> 329.10–377.71 sq. m. (393.60–451.74 sq. yds)<br/>
+            <strong>Super Built-Up:</strong> 536–615 sq. m. (640–735 sq. yds)
+          </p>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button onclick="selectPlotForCallback('Large Estate (640-735 sq. yd)')" class="btn btn-cta" style="flex:1; padding:9px;">Request Call Back</button>
+            <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="padding:9px;">Brochure</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Light-Surface Calculator Card -->
+      <div class="card" style="background:var(--bg-alt);">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="tag">Official 61.46% Carpet / 38.54% Loading Ratio</span>
+            <h3 style="font-size:21px;">Plot Size &amp; Budget Estimator</h3>
+            <p style="color:var(--muted); font-size:13.5px; margin-top:6px;">Select a plot tier from the 03-08-2026 Area Table and enter an indicative rate per sq. yard to calculate Net Carpet Area and total outlay.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <label for="calcSize" style="display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px;">Plot Size (Super Built-Up)</label>
+              <select id="calcSize" style="width:100%; padding:10px; border-radius:8px; background:#FFFFFF; color:var(--ink); border:1px solid #CBD5E1;">
+                <option value="250">250 sq. yds (Compact Villa)</option>
+                <option value="282">282 sq. yds (Corner / Mid-Size)</option>
+                <option value="600">600 sq. yds (Premium Boulevard)</option>
+                <option value="640">640 sq. yds (Large Estate Min)</option>
+                <option value="735">735 sq. yds (Large Estate Max)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcRate" style="display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px;">Rate (₹ / sq. yd)</label>
+              <input id="calcRate" type="number" value="9500" step="250" style="width:100%; padding:10px; border-radius:8px; background:#FFFFFF; color:var(--ink); border:1px solid #CBD5E1;" />
+            </div>
+            <div style="grid-column:span 2; background:#FFFFFF; border:1px solid var(--border); padding:12px 14px; border-radius:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13.5px;">
+              <span>Net Carpet (61.46%): <strong id="calcCarpet" style="color:#065F46;">153.65 sq. yds</strong></span>
+              <span>Estimated Total: <strong id="calcTotal" style="color:var(--cta); font-size:15px;">₹23,75,000</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 17-PDF Legal Vault, Visual Proof Slots, Title Chain Accordions & FAQ -->
+  <section id="vault" class="section-alt">
     <div class="container">
       <span class="eyebrow">Primary Source Verification</span>
-      <h2 class="section-title">17-PDF Legal &amp; Document Vault</h2>
+      <h2 class="section-title">17-PDF Legal Vault, Visual Maps &amp; Title Audit</h2>
       <p class="section-sub">
-        Filter by document category, preview any PDF directly in the browser modal, or download the original source file.
+        Preview any official document in the modal or download the original PDF directly.
       </p>
+
+      <!-- 4 Framed Visual Proof Slots -->
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="tag">DILR Sheet • Sr. 32 &amp; 38</span>
+            <h3 style="font-size:15px;">DILR Total Station Mapni Sheet</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">50,478.00 sq. m. contiguous boundaries and Survey No. 10 Govt. Road abutment.</p>
+          </div>
+          <button onclick="openPdfModal('DILR Total Station Mapni Sheet (Sr. 32 & 38)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview DILR Mapni</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="tag">DSIRDA Proximity</span>
+            <h3 style="font-size:15px;">DSIRDA TPS-01 Adjoining Map</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">Draft TPS-01 (TP-1A / TP-1B) overlay across Ambli, Kadipur, Bhadiyad &amp; Gogla.</p>
+          </div>
+          <button onclick="openPdfModal('DSIRDA TPS-01 Adjoining Map', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Adjoining Map</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="tag">Nishit Bhalara Architects</span>
+            <h3 style="font-size:15px;">Master Layout &amp; Area Table</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">135+ plots, 5 amenity plots (136–140), 18m/12m/9m roads (dated 03-08-2026).</p>
+          </div>
+          <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Area Table</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="tag">Aviation Corridor</span>
+            <h3 style="font-size:15px;">Airport Proximity &amp; Brochure</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">5 mins Dholera Airport, 10 mins Expressway &amp; 15 mins Tata Semiconductor Fab.</p>
+          </div>
+          <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Brochure</button>
+        </div>
+      </div>
 
       <div class="filter-bar" id="vaultFilters">
         <button class="filter-btn active" data-vcat="all">All 17 PDFs</button>
@@ -589,92 +579,53 @@
         <button class="filter-btn" data-vcat="layout">4. Layout, Area Table &amp; Brochure</button>
       </div>
 
-      <div class="grid-4" style="margin-bottom:28px;">
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="background:var(--navy); color:#FFFFFF; border-radius:10px; padding:16px; margin-bottom:12px;">
-              <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#F5D06B;">DILR Sheet • Sr. 32 &amp; 38</div>
-              <div style="font-weight:800; font-size:15px; margin-top:4px;">DILR Total Station Mapni Sheet</div>
-              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">50,478.00 sq. m. Contiguous Block</div>
-            </div>
-            <p style="font-size:12.5px; color:var(--muted);">Official DILR measurement sheet confirming Sr. 32 &amp; 38 boundaries and Survey No. 10 Govt. Road abutment.</p>
-          </div>
-          <button onclick="openPdfModal('DILR Total Station Mapni Sheet (Sr. 32 & 38)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview DILR Mapni</button>
-        </div>
+      <div class="grid-3" id="pdfGrid" style="margin-bottom:36px;"></div>
 
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="background:var(--navy); color:#FFFFFF; border-radius:10px; padding:16px; margin-bottom:12px;">
-              <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#F5D06B;">DSIRDA Proximity</div>
-              <div style="font-weight:800; font-size:15px; margin-top:4px;">DSIRDA TPS-01 Adjoining Map</div>
-              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">Ambli • Kadipur • Bhadiyad • Gogla</div>
-            </div>
-            <p style="font-size:12.5px; color:var(--muted);">Shows Draft TPS-01 (TP-1A / TP-1B) boundary overlay confirming zero TP land-pooling deduction.</p>
-          </div>
-          <button onclick="openPdfModal('DSIRDA TPS-01 Adjoining Map', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Adjoining Map</button>
-        </div>
-
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="background:var(--navy); color:#FFFFFF; border-radius:10px; padding:16px; margin-bottom:12px;">
-              <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#F5D06B;">Nishit Bhalara Architects</div>
-              <div style="font-weight:800; font-size:15px; margin-top:4px;">Master Layout &amp; Area Table</div>
-              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">135+ Plots • 18m/12m/9m Roads</div>
-            </div>
-            <p style="font-size:12.5px; color:var(--muted);">Master subdivision layout, 5 amenity plots (136–140), and Area Table dated 03-08-2026.</p>
-          </div>
-          <button onclick="openPdfModal('Master Plot Area Table (03-08-2026)', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Area Table</button>
-        </div>
-
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="background:var(--navy); color:#FFFFFF; border-radius:10px; padding:16px; margin-bottom:12px;">
-              <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#F5D06B;">Aviation Corridor</div>
-              <div style="font-weight:800; font-size:15px; margin-top:4px;">Airport Proximity &amp; Brochure Map</div>
-              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">5 Mins Airport • 15 Mins Tata Fab</div>
-            </div>
-            <p style="font-size:12.5px; color:var(--muted);">Mangalam Aero Vista / Navagam Aero Vista connectivity map to Dholera Airport &amp; Expressway.</p>
-          </div>
-          <button onclick="openPdfModal('Mangalam Aero Vista Brochure', 'https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf')" class="btn btn-outline" style="width:100%; margin-top:12px;">Preview Brochure Map</button>
-        </div>
-      </div>
-
-      <div class="grid-3" id="pdfGrid"></div>
+      <!-- Expandable Title History Accordions -->
+      <h3 style="font-size:20px; margin-bottom:14px;">Chronological Title Chain (1953–2026)</h3>
+      <details open>
+        <summary>Advocate Title Clearance (19/06/2026) — 13-Yr ECs &amp; Sandesh Notice <span>+</span></summary>
+        <p>Issued by <strong>Adv. Rahul A. Thakkar</strong> (Bar Reg. <code>G/1783/2023</code>, Ahmedabad) on <strong>19/06/2026</strong> for both <code>NA32</code> and <code>NA38</code>, backed by 13-year SRO Dholera Encumbrance Certificates (<code>2014–2026</code>) and <em>Sandesh</em> public notice dated <strong>06.06.2026</strong> with zero objections.</p>
+      </details>
+      <details>
+        <summary>Survey No. 32 (NA32) Complete 1953–2026 Title Chain <span>+</span></summary>
+        <p>State govt land (Entry <code>46</code>), cultivated by Lakha Narsinh (<code>1953–1956</code>), granted to Savsi Lakhman (Entry <code>80</code>); Buranpur Navagam Seva Sahkari Mandali Ltd. entries (<code>93, 130, 150, 447</code> on <code>30/07/2008</code>, <code>1206</code> on <code>20/05/2019</code>); family succession entries (<code>1180</code> on <code>08/11/2018</code> Savasibhai Lakhmanbhai, <code>2389</code> on <code>22/09/2019</code> Hareshbhai Gadani, <code>2237</code> on <code>18/12/2023</code> Kamuben Gadani); NA Order <code>5964/07/13/043/2025</code> (<code>06/10/2025</code>); current owners <strong>Ajaysinh Damarji Rajput</strong> &amp; <strong>Kiransinh Karshanji Rajput</strong> via Sale Deed <code>1994/2026</code> (<code>17/03/2026</code>, ₹1,96,68,500/-), City Survey Entry <code>426</code> (<code>12/05/2026</code>).</p>
+      </details>
+      <details>
+        <summary>Survey No. 38 (NA38) Complete 2008–2026 Title Chain <span>+</span></summary>
+        <p>Old Sr. <code>31/2</code>, restricted tenure (<code>Pr.S. 5</code>) converted to Old Tenure via Deputy Collector Dholka Order <code>TNC/Dhandhuka/Ju.Sha/SR-111/2008</code> (<code>17/06/2008</code>, Entry <code>461</code>), promulgated via Entry <code>476</code> (<code>08/01/2009</code>); Buranpur Mandali charge (Entry <code>453</code>) cleared via Entry <code>256</code>; NA Residential Order <code>2437/07/13/043/2025</code> (<code>01/05/2025</code>); current owner <strong>Harishbhai Prahladbhai Patel</strong> via Sale Deed <code>4918/2025</code> (<code>05/08/2025</code> from Kalubhai Banabhai Gohel), City Survey Entry <code>282</code> (<code>08/10/2025</code>).</p>
+      </details>
     </div>
   </section>
 
-  <!-- FAQ Accordion -->
+  <!-- FAQ -->
   <section id="faq" class="section">
     <div class="container" style="max-width:880px;">
       <span class="eyebrow">Investor Q&amp;A</span>
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-sub">Key legal, zoning, and registration answers verified against Gujarat Revenue &amp; SRO Dholera records.</p>
+      <p class="section-sub">Verified answers from Gujarat Revenue, City Survey Dholka, and SRO Dholera records.</p>
 
       <details open>
-        <summary>1. Are Survey No. 32 and 38 already Collector NA approved? <span>+</span></summary>
-        <p>Yes. Sr. 32 (<code>NA32</code>) holds Multipurpose NA Order <code>5964/07/13/043/2025</code> (06/10/2025), and Sr. 38 (<code>NA38</code>) holds Residential NA Order <code>2437/07/13/043/2025</code> (01/05/2025), with rural 7/12s closed and City Survey Property Cards active.</p>
+        <summary>1. Are Survey Nos. 32 and 38 already Collector NA approved? <span>+</span></summary>
+        <p>Yes. Sr. 32 (<code>NA32</code>) holds Multipurpose NA Order <code>5964/07/13/043/2025</code> (06/10/2025) and Sr. 38 (<code>NA38</code>) holds Residential NA Order <code>2437/07/13/043/2025</code> (01/05/2025), with rural 7/12s closed and City Survey Property Cards active.</p>
       </details>
       <details>
-        <summary>2. Why does the revenue total say 50,478 sq. m. while the brochure mentions ~51,003 sq. m.? <span>+</span></summary>
-        <p>The exact certified revenue sum of Sr. 32 (28,924 sq. m.) + Sr. 38 (21,554 sq. m.) is <strong>50,478.00 sq. m.</strong> (~60,371 sq. yds / ~12.47 acres). The brochure cites a rounded gross reference (~51,003 sq. m. / 61,000 sq. yds); both are displayed for complete transparency.</p>
+        <summary>2. Why does revenue area show 50,478 sq. m. while the brochure mentions ~51,003 sq. m.? <span>+</span></summary>
+        <p>Exact certified revenue records sum Sr. 32 (28,924 sq. m.) + Sr. 38 (21,554 sq. m.) to <strong>50,478.00 sq. m.</strong> (~60,371 sq. yds / ~12.47 acres), whereas the brochure uses a rounded gross layout reference (~51,003 sq. m. / 61,000 sq. yds). Both are shown transparently.</p>
       </details>
       <details>
-        <summary>3. Are plots subject to DSIRDA Town Planning (TP) deductions? <span>+</span></summary>
-        <p>No. Navagam Aero Vista sits immediately outside DSIRDA Draft TPS-01 (TP-1A / TP-1B) boundaries, so buyers retain 100% of their purchased NA plot without statutory TP land-pooling deductions.</p>
+        <summary>3. Are these plots affected by DSIRDA TP land-pooling deductions? <span>+</span></summary>
+        <p>No. The block sits immediately outside DSIRDA Draft TPS-01 (TP-1A / TP-1B) boundaries, so buyers retain 100% of their NA plot area without TP deductions.</p>
       </details>
       <details>
-        <summary>4. What is the Carpet vs. Super Built-Up ratio? <span>+</span></summary>
-        <p>Per the 03-08-2026 Area Table, Net Carpet Area is <strong>61.46%</strong> and loading is <strong>38.54%</strong> to cover 18m/12m/9m roads and Plots 136–140 amenities.</p>
-      </details>
-      <details>
-        <summary>5. What is the current status of layout NOCs and Phase-2 expansion? <span>+</span></summary>
-        <p>Final NA and DILR Mapni are complete; TP/local NOCs are in final processing (~90 working days per Nishit Bhalara Architects). A Phase-2 Future Development Zone is reserved adjoining Survey Nos. 69 &amp; 70.</p>
+        <summary>4. What is the Carpet vs. Super Built-Up ratio and NOC status? <span>+</span></summary>
+        <p>Per the 03-08-2026 Area Table, Net Carpet Area is <strong>61.46%</strong> and loading is <strong>38.54%</strong>. Final NA &amp; DILR are complete, and TP/local NOCs are in final processing (~90 working days per Nishit Bhalara Architects).</p>
       </details>
     </div>
   </section>
 
-  <!-- Bottom "Get A Call Back" Lead Form -->
-  <section id="callback-bottom" class="section section-alt">
+  <!-- 7. Bottom Callback Form -->
+  <section id="callback-bottom" class="section-alt">
     <div class="container" style="max-width:760px;">
       <div class="form-card">
         <span class="eyebrow">Direct Advisory Desk</span>
@@ -712,10 +663,10 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Light Footer -->
   <footer>
     <div class="container">
-      <div class="grid-2" style="gap:32px; margin-bottom:28px;">
+      <div class="grid-2" style="gap:32px; margin-bottom:24px;">
         <div>
           <h3 style="font-size:18px; margin-bottom:8px;">Navagam Aero Vista (Mangalam Aero Vista — Navagam)</h3>
           <p><strong>Developer:</strong> GAIM Infra Pvt. Ltd. / GAIM Park Infra</p>
@@ -728,7 +679,7 @@
           <p><strong>Title Counsel:</strong> Adv. Rahul A. Thakkar (Bar Reg. <code>G/1783/2023</code>, Ahmedabad)</p>
         </div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:18px; font-size:12px; color:#94A3B8;">
+      <div style="border-top:1px solid var(--border); padding-top:16px; font-size:12px; color:var(--muted);">
         Disclaimer: All survey numbers, UPINs, Collector NA orders, City Survey Property Cards, mutation entries, and SRO Dholera sale deed references are verified directly against the 17 primary source PDFs in the Document Vault.
       </div>
     </div>
@@ -744,11 +695,11 @@
       <div class="modal-head">
         <div>
           <div id="modalTitle" style="font-weight:800; font-size:15px;">Document Preview</div>
-          <div style="font-size:11px; color:#CBD5E1;">Primary Source PDF • Navagam Aero Vista Legal Vault</div>
+          <div style="font-size:11px; color:var(--muted);">Primary Source PDF • Navagam Aero Vista Legal Vault</div>
         </div>
         <div style="display:flex; gap:8px;">
           <a id="modalDownload" href="#" target="_blank" download class="btn btn-gold" style="padding:7px 12px;">Download PDF</a>
-          <button onclick="closePdfModal()" class="btn" style="background:rgba(255,255,255,0.15); color:#FFFFFF; padding:7px 12px;">Close ✕</button>
+          <button onclick="closePdfModal()" class="btn btn-outline" style="padding:7px 12px;">Close ✕</button>
         </div>
       </div>
       <iframe id="modalFrame" class="modal-frame" src="" title="PDF Preview"></iframe>
