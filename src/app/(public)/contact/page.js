@@ -25,15 +25,16 @@ export default function ContactPage() {
             sizes="100vw"
           />
         </div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-950/65 via-slate-950/75 to-slate-950/90 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-4 md:px-8 text-center space-y-6 pt-20">
-          <div className="inline-flex items-center rounded-full bg-[#FF7A00]/10 border border-orange-500/30 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-[#FF7A00]">
+          <div className="inline-flex items-center rounded-full bg-[#FF7A00]/20 border border-orange-500/30 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-orange-300">
             <Translate id="verified_data" />
           </div>
-          <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tight text-slate-900 dark:text-white uppercase leading-[0.85]">
+          <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tight text-white uppercase leading-[0.85] drop-shadow-sm">
             <Translate id="talk_to_owner_title" />
           </h1>
-          <p className="max-w-3xl mx-auto text-sm sm:text-lg md:text-xl font-medium text-slate-600 dark:text-slate-300 leading-relaxed uppercase tracking-widest">
+          <p className="max-w-3xl mx-auto text-sm sm:text-lg md:text-xl font-medium text-slate-200 leading-relaxed uppercase tracking-widest">
             <Translate id="talk_to_owner_desc" />
           </p>
         </div>
