@@ -98,6 +98,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/downloads/dholera-1.0.2-3.apk",
+        destination: "/downloads/dholera.apk",
+        permanent: false,
+      },
+      {
+        source: "/downloads/dholera-1.0.2-4.apk",
+        destination: "/downloads/dholera.apk",
+        permanent: false,
+      },
+      {
+        source: "/downloads/dholera-1.0.2-5.apk",
+        destination: "/downloads/dholera.apk",
+        permanent: false,
+      },
+      {
         source: "/downloads/:path*",
         destination: "https://api.dholeraplatform.com/downloads/:path*",
         permanent: false,

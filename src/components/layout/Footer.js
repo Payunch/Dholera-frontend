@@ -33,7 +33,7 @@ export function Footer() {
             <h3 className="font-display text-2xl font-extrabold tracking-tight text-orange-600">
               {ownerDetails.brandName}
             </h3>
-            <p className="text-sm leading-relaxed text-slate-400 dark:text-slate-600">
+            <p className="text-sm leading-relaxed text-slate-300">
               {t('platform_desc')}
             </p>
             <div className="flex space-x-4">
