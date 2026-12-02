@@ -55,7 +55,8 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://scripts.clarity.ms https://connect.facebook.net https://apis.google.com https://www.gstatic.com https://www.google.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://scripts.clarity.ms https://connect.facebook.net https://apis.google.com https://www.gstatic.com https://www.google.com https://unpkg.com",
+              "worker-src 'self' blob: https://unpkg.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https://res.cloudinary.com https://*.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.in https://www.facebook.com https://c.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://api.dholeraplatform.com",
               "font-src 'self' data: https://fonts.gstatic.com",
