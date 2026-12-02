@@ -50,7 +50,7 @@ const steps = [
 
 export default function DownloadPage() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(255,122,0,0.16),_transparent_34%),linear-gradient(180deg,#08101f_0%,#0b132b_36%,#f8fafc_36%,#f8fafc_100%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,122,0,0.16),_transparent_34%),linear-gradient(180deg,#08101f_0%,#0b132b_36%,#020617_36%,#020617_100%)] text-slate-900 dark:text-slate-100 transition-colors">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(255,122,0,0.16),_transparent_34%),linear-gradient(180deg,#08101f_0%,#0b132b_36%,#f8fafc_36%,#f8fafc_100%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,122,0,0.16),_transparent_34%),linear-gradient(180deg,#08101f_0%,#0b132b_36%,#020617_36%,#020617_100%)] text-slate-900 dark:text-slate-100 transition-colors">
       <section className="relative overflow-hidden pb-16 pt-10 text-white">
         <div className="absolute inset-0 bg-[url('/images/futuristic_dholera.png')] bg-cover bg-center opacity-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/95 via-slate-950/70 to-slate-950/20" />
@@ -67,11 +67,11 @@ export default function DownloadPage() {
             </div>
 
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="space-y-6">
+              <div className="space-y-6 min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-[0.35em] text-orange-300/90">
                   Dholera platform apk
                 </p>
-                <h1 className="max-w-3xl text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
+                <h1 className="max-w-3xl text-3xl font-black uppercase leading-[1.06] tracking-tight sm:text-5xl md:text-6xl break-words">
                   One clean page, one dedicated download page
                 </h1>
                 <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
