@@ -9,7 +9,7 @@ const ownerDetails = {
  brandName:"dholera platform",
  operatorName:"Naresh Gohel",
  email:"gohelnaresh7707@gmail.com",
- phoneDisplay:"+91 7435808031",
+ phoneDisplay:siteConfig.contact.phoneDisplay,
 };
 
 const OPEN_CONSENT_EVENT ="open-consent-banner";
@@ -91,7 +91,9 @@ export function Footer() {
             </div>
             <div className="flex items-start space-x-3 text-sm font-semibold text-slate-300 dark:text-slate-600">
               <Phone className="h-5 w-5 text-orange-600 shrink-0" />
-              <span>{ownerDetails.phoneDisplay}</span>
+              <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-[#FF7A00] transition-colors">
+                {ownerDetails.phoneDisplay}
+              </a>
             </div>
           </div>
         </div>

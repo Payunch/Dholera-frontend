@@ -3,12 +3,14 @@
 import React from "react";
 import { Phone, MessageCircle, FileText } from "lucide-react";
 import { useLanguage } from "@/providers/LanguageProvider";
+import { siteConfig } from "@/config/site";
 
 export function FloatingActions({ hidePdfAction = false }) {
     const { t } = useLanguage();
 
-    const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent("Hi Nareshji, I am inquiring about available title-clear plots and 2026 price per sq yard in Dholera SIR. Please share current rates and project brochure.")}`;
-    const callUrl = "tel:+918200448270";
+    const phoneDigits = siteConfig.contact.phone.replace(/\D/g, "");
+    const whatsappUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent("Hi Nareshji, I am inquiring about available title-clear plots and 2026 price per sq yard in Dholera SIR. Please share current rates and project brochure.")}`;
+    const callUrl = `tel:${siteConfig.contact.phone}`;
 
     const handleCallClick = () => {
         if (typeof window !== "undefined" && window.fbq) {
@@ -92,7 +94,7 @@ export function FloatingActions({ hidePdfAction = false }) {
                     aria-label="Call Land Advisor directly"
                 >
                     <Phone className="h-3.5 w-3.5 shrink-0 fill-current" />
-                    <span>Call Land Advisor: +91 82004 48270</span>
+                    <span>Call Land Advisor: {siteConfig.contact.phoneDisplay}</span>
                 </a>
 
                 {/* WhatsApp Chat Button */}

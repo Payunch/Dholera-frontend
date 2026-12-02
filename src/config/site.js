@@ -13,7 +13,7 @@ export const siteConfig = {
     contact: {
         email: "gohelnaresh7707@gmail.com",
         phone: "+91-8200448270",
-        phoneDisplay: "+91 8200448270",
+        phoneDisplay: "+91 82004 48270",
     },
     keywords: [
         "Dholera Platform",

@@ -11,203 +11,15 @@ import {
   Loader2,
 } from "lucide-react";
 import { apiClient } from "@/lib/api";
+import { siteConfig } from "@/config/site";
+import PLOT_SCHEDULE_SOURCE from "./plotSchedule.json";
 
-// 16 unique verified source PDFs from C:\Desktop\JR\Dholera\pdf
-// Note: Final_Order-4 (1).pdf is an exact SHA-256 duplicate (a13945395b43) of Final_Order-4.pdf and is omitted to avoid duplicate cards.
-const DOCUMENT_LIBRARY = [
-  {
-    id: "na32-order",
-    cat: "na",
-    title: "Collector NA Order — Survey No. 32 (Multipurpose Use)",
-    survey: "Sr. 32 (NA32)",
-    ref: "Order 5964/07/13/043/2025",
-    date: "06/10/2025",
-    authority: "District Collector, Ahmedabad",
-    summary: "Section 65 GLRC 1879 Non-Agricultural Multipurpose Use approval for 28,924.00 sq. m. at Village Navagam.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206837/dholera/pdfs/NA_32_English_MULTIPURPOSE_USE_tigo2p.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206837/dholera/pdfs/NA_32_English_MULTIPURPOSE_USE_tigo2p.jpg",
-  },
-  {
-    id: "na38-order",
-    cat: "na",
-    title: "Collector NA Order — Survey No. 38 (Residential Use)",
-    survey: "Sr. 38 (NA38)",
-    ref: "Order 2437/07/13/043/2025",
-    date: "01/05/2025",
-    authority: "District Collector, Ahmedabad",
-    summary: "Section 65 Residential NA approval (App No. 60713202502777) for 21,554.00 sq. m.; ₹77,792.00 challan paid 30/04/2025.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206836/dholera/pdfs/NA_38_English_RESIDENTIAL_USE_rjsapa.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206836/dholera/pdfs/NA_38_English_RESIDENTIAL_USE_rjsapa.jpg",
-  },
-  {
-    id: "final-order",
-    cat: "na",
-    title: "Collector NA Final Order (Gujarati Original)",
-    survey: "Sr. 32 & 38",
-    ref: "Final_Order.pdf",
-    date: "2025",
-    authority: "Collector Office, Ahmedabad",
-    summary: "Original vernacular Collector NA conversion order record (4 pages) for Navagam Aero Vista.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206879/dholera/pdfs/Final_Order_bv0p6k.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206879/dholera/pdfs/Final_Order_bv0p6k.jpg",
-  },
-  {
-    id: "final-order-4",
-    cat: "na",
-    title: "Collector NA Final Order — Authenticated Set 4",
-    survey: "Sr. 32 & 38",
-    ref: "Final_Order-4.pdf",
-    date: "2025",
-    authority: "Collector Office, Ahmedabad",
-    summary: "Authenticated Collector NA order copy and conditions schedule (4 pages). Final_Order-4 (1).pdf is an identical duplicate.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206880/dholera/pdfs/Final_Order-4_fxwjho.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206880/dholera/pdfs/Final_Order-4_fxwjho.jpg",
-  },
-  {
-    id: "712-sr32",
-    cat: "na",
-    title: "Village Form 7/12 Extract — Survey No. 32 (Closed)",
-    survey: "Sr. 32",
-    ref: "UPIN 10713043000320000",
-    date: "18/10/2025",
-    authority: "e-Dhara / Taluka Dholera",
-    summary: "Records Entries 2491 and 2492 closing rural agricultural status upon migration to City Survey Card NA32.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206883/dholera/pdfs/7.12_of_32_survey_no_td0u28.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206883/dholera/pdfs/7.12_of_32_survey_no_td0u28.jpg",
-  },
-  {
-    id: "712-sr38",
-    cat: "na",
-    title: "Village Form 7/12 Extract — Survey No. 38 (Closed)",
-    survey: "Sr. 38",
-    ref: "UPIN 10713043000380000",
-    date: "22/05/2025",
-    authority: "e-Dhara / Taluka Dholera",
-    summary: "Records Old Tenure conversion Entry 461 (17/06/2008), promulgation Entry 476, and NA Entries 2359 & 2360.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206882/dholera/pdfs/7.12_of_38_survey_no_ktqypd.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206882/dholera/pdfs/7.12_of_38_survey_no_ktqypd.jpg",
-  },
-  {
-    id: "city-card-na38",
-    cat: "survey",
-    title: "City Survey Property Card — NA38 (Original)",
-    survey: "Sr. 38 (NA38)",
-    ref: "Card 13477 • Sheet NA99",
-    date: "08/10/2025",
-    authority: "City Survey Office, Dholka",
-    summary: "Official Property Card for 21,554.00 sq. m. recording Entry 282 in favour of Harishbhai Prahladbhai Patel.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206818/dholera/pdfs/NAVAGAM-38_zcjhv9.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206818/dholera/pdfs/NAVAGAM-38_zcjhv9.jpg",
-  },
-  {
-    id: "city-card-na38-en",
-    cat: "survey",
-    title: "City Survey Property Card — NA38 (English Translation)",
-    survey: "Sr. 38 (NA38)",
-    ref: "UPIN GJ548568224585",
-    date: "2025–2026",
-    authority: "Certified Translation",
-    summary: "Complete English translation of City Survey Property Card NA38 (Card No. 13477) and mutation history.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206819/dholera/pdfs/NAVAGAM-38_property_card-English_Translation_xkuvaj.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206819/dholera/pdfs/NAVAGAM-38_property_card-English_Translation_xkuvaj.jpg",
-  },
-  {
-    id: "dilr-mapni",
-    cat: "survey",
-    title: "DILR Total Station Mapni Sheet (Sr. 32 & 38)",
-    survey: "Sr. 32 & 38",
-    ref: "Navagam 32 38 Mapni",
-    date: "2025–2026",
-    authority: "DILR Ahmedabad",
-    summary: "Official measurement sheet confirming the contiguous 50,478.00 sq. m. boundaries and West Govt. Road abutment.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.jpg",
-  },
-  {
-    id: "adjoining-tp-map",
-    cat: "survey",
-    title: "Navagam Adjoining Survey & DSIRDA TPS-01 Map",
-    survey: "Sr. 32, 38 & Surrounding",
-    ref: "navagam agjoining.pdf",
-    date: "2025–2026",
-    authority: "DILR / DSIRDA Reference",
-    summary: "Shows adjoining Survey Nos. 30, 31, 33, 37, 39, 10 (Govt. Road) and Draft TPS-01 (TP-1A/1B) boundary.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.jpg",
-  },
-  {
-    id: "title-na32",
-    cat: "title",
-    title: "Advocate Title Search & Clearance Report — NA32",
-    survey: "Sr. 32 (NA32)",
-    ref: "Bar Reg. G/1783/2023",
-    date: "19/06/2026",
-    authority: "Adv. Rahul A. Thakkar",
-    summary: "1953–2026 title chain (Entries 46, 80, Mandali, succession), 13-yr SRO EC (2014–2026), Sandesh notice (06.06.2026) & Deed 1994/2026.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213267/dholera/pdfs/NA_32_Title_Search_report.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796213267/dholera/pdfs/NA_32_Title_Search_report.jpg",
-  },
-  {
-    id: "title-na38",
-    cat: "title",
-    title: "Advocate Title Search & Clearance Report — NA38",
-    survey: "Sr. 38 (NA38)",
-    ref: "Bar Reg. G/1783/2023",
-    date: "19/06/2026",
-    authority: "Adv. Rahul A. Thakkar",
-    summary: "Title chain (Old Tenure Entry 461, Mandali clearance Entry 256), 13-yr SRO EC, Sandesh notice (06.06.2026) & Deed 4918/2025.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213266/dholera/pdfs/NA_38_Title_Search_report.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796213266/dholera/pdfs/NA_38_Title_Search_report.jpg",
-  },
-  {
-    id: "area-table",
-    cat: "layout",
-    title: "Master Plot Area Table (Sr. No. 32 & 38)",
-    survey: "Sr. 32 & 38",
-    ref: "Area Table 03-08-2026",
-    date: "03/08/2026",
-    authority: "GAIM Infra Pvt. Ltd.",
-    summary: "Schedule of 135+ plots + 5 amenity plots (136–140) with 61.46% Net Carpet Area and 38.54% loading.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.jpg",
-  },
-  {
-    id: "arch-letter",
-    cat: "layout",
-    title: "Architect Liaison Letter — Layout & NOCs",
-    survey: "Sr. 32 & 38",
-    ref: "MAP PASS LATTER ARCH",
-    date: "2026",
-    authority: "Nishit Bhalara Architects",
-    summary: "Confirms layout submission and ~90 working days estimated processing for local department & TP NOCs.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206859/dholera/pdfs/MAP_PASS_LATTER_ARCH_hfuqko.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206859/dholera/pdfs/MAP_PASS_LATTER_ARCH_hfuqko.jpg",
-  },
-  {
-    id: "eng-letter",
-    cat: "layout",
-    title: "Engineer Liaison Letter — Map Pass",
-    survey: "Sr. 32 & 38",
-    ref: "License 001ERH0507270118",
-    date: "2026",
-    authority: "Azhar Bagadiya (Licensed Engineer)",
-    summary: "Technical map-pass liaison confirmation for the NA32 & NA38 subdivision plan.",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206858/dholera/pdfs/map_pass_letter_h0j1sf.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796206858/dholera/pdfs/map_pass_letter_h0j1sf.jpg",
-  },
-  {
-    id: "brochure",
-    cat: "layout",
-    title: "Mangalam Aero Vista — Official Project Brochure",
-    survey: "Sr. 32 & 38",
-    ref: "GAIM Park Infra Brochure (11 pp.)",
-    date: "2026",
-    authority: "GAIM Infra / GAIM Park Infra",
-    summary: "11-page brochure covering connectivity, 10 lifestyle amenities, ~51,003 sq. m. gross ref, and Phase-2 (Sr. 69 & 70).",
-    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-    thumb: "https://res.cloudinary.com/dhf36t4vw/image/upload/pg_1,f_auto,q_auto,w_700/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.jpg",
-  },
-];
+const SOURCE_RECORD_COUNT = 16;
+const PLOT_SCHEDULE = PLOT_SCHEDULE_SOURCE.rows;
+const PLOT_SCHEDULE_PRINTED_TOTALS = PLOT_SCHEDULE_SOURCE.printedTotals;
+const ADVISORY_PHONE_DIGITS = siteConfig.contact.phone.replace(/\D/g, "");
+const ADVISORY_CALL_URL = `tel:${siteConfig.contact.phone}`;
+const ADVISORY_WHATSAPP_URL = `https://wa.me/${ADVISORY_PHONE_DIGITS}`;
 
 const PROJECT_VISUALS = [
   {
@@ -229,26 +41,27 @@ const SOURCE_RECORD_GROUPS = [
     category: "na",
     title: "NA orders & revenue records",
     detail: "Collector permissions and closed 7/12 extracts for the two surveyed parcels.",
+    count: 6,
   },
   {
     category: "survey",
     title: "City Survey & measurement",
     detail: "Property-card references and the DILR mapni sheet for Survey Nos. 32 and 38.",
+    count: 4,
   },
   {
     category: "title",
     title: "Title search reports",
     detail: "Separate title-search and clearance reports for NA32 and NA38.",
+    count: 2,
   },
   {
     category: "layout",
     title: "Layout, area & correspondence",
     detail: "Area schedules, proposed layout material and architect/engineer liaison updates.",
+    count: 4,
   },
-].map((group) => ({
-  ...group,
-  count: DOCUMENT_LIBRARY.filter((document) => document.cat === group.category).length,
-}));
+];
 
 const PLOT_TIERS = [
   {
@@ -292,7 +105,7 @@ const PLOT_TIERS = [
 const FAQS = [
   {
     q: "Why does the revenue record show 50,478 sq. m. while the brochure mentions ~51,003 sq. m.?",
-    a: "Certified Gujarat Revenue & City Survey records sum Survey No. 32 (28,924.00 sq. m.) and Survey No. 38 (21,554.00 sq. m.) to exactly 50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres). The project brochure uses a rounded gross layout reference (~51,003 sq. m. / ~61,000 sq. yds). All legal schedules and carpet calculations on this page anchor to the exact 50,478.00 sq. m. revenue record.",
+    a: "Certified Gujarat Revenue & City Survey records sum Survey No. 32 (28,924.00 sq. m.) and Survey No. 38 (21,554.00 sq. m.) to exactly 50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres). The project brochure uses a rounded gross layout reference (~51,003 sq. m. / ~61,000 sq. yds). The parcel-area basis and the proposed plot schedule are shown separately on this page; verify the latest signed records before relying on an aggregate.",
   },
   {
     q: "What is the Collector NA and City Survey status of both parcels?",
@@ -308,11 +121,15 @@ const FAQS = [
   },
   {
     q: "What is the status of Town Planning layout scrutiny and local NOCs?",
-    a: "Final NA conversion and DILR Total Station measurement are complete. According to the Architect Liaison Letter from Nishit Bhalara Architects (with Licensed Engineer Azhar Bagadiya, License 001ERH0507270118), layout scrutiny and local department NOCs are in final processing (~90 working days).",
+    a: "Final NA conversion and DILR Total Station measurement are complete. According to the Architect Liaison Letter from Nishit Bhalara Architects (with Licensed Engineer Azhar Bagadiya, License 001ERH0507270118), layout scrutiny and local department NOCs remain in process. The ~90 working-day estimate is indicative, not a guarantee; final layout sanction is pending.",
   },
   {
     q: "What independent title verification was completed in 2026?",
     a: "Adv. Rahul A. Thakkar (Bar Reg. G/1783/2023, Ahmedabad) conducted a 13-year Sub-Registrar Encumbrance Search (2014–2026) at SRO Dholera, published public notices in Sandesh daily newspaper on 06.06.2026 (zero objections received), and issued Title Clearance Certificates for NA32 and NA38 on 19/06/2026.",
+  },
+  {
+    q: "How should Survey/Block Nos. 69 and 70 references be interpreted?",
+    a: "Some source material references Survey/Block Nos. 69 and 70 in addition to the current parcel records for NA32 and NA38. Treat those references as separate until their relationship is confirmed from certified revenue records, property cards, and an approved boundary plan. Verify the exact parcel and approvals before purchase.",
   },
 ];
 
@@ -320,6 +137,7 @@ export default function NavagamProjectPage() {
   const [tierFilter, setTierFilter] = useState("all");
   const [calcSize, setCalcSize] = useState(250);
   const [calcRate, setCalcRate] = useState(9500);
+  const [plotSearch, setPlotSearch] = useState("");
   const [showInquiryModal, setShowInquiryModal] = useState(false);
 
   const [formState, setFormState] = useState({
@@ -337,6 +155,14 @@ export default function NavagamProjectPage() {
   const filteredPlots = useMemo(
     () => (tierFilter === "all" ? PLOT_TIERS : PLOT_TIERS.filter((p) => p.tier === tierFilter)),
     [tierFilter]
+  );
+  const filteredSchedule = useMemo(() => {
+    const query = plotSearch.trim();
+    return PLOT_SCHEDULE.filter((row) => !query || String(row.plot).includes(query));
+  }, [plotSearch]);
+  const scheduleSuperBuiltUpSum = useMemo(
+    () => PLOT_SCHEDULE.reduce((sum, row) => sum + Math.round(row.superBuiltUpSqM * 100), 0) / 100,
+    []
   );
 
   const handleLeadSubmit = async (e) => {
@@ -383,7 +209,10 @@ export default function NavagamProjectPage() {
                 GAIM Infra Pvt. Ltd. / GAIM Park Infra
               </span>
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">
-                Collector NA (Sr. 32 &amp; 38) • Title Clear
+                Collector NA Orders: NA32 &amp; NA38
+              </span>
+              <span className="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-100">
+                Final layout sanction pending
               </span>
             </div>
 
@@ -398,19 +227,30 @@ export default function NavagamProjectPage() {
               Contiguous <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong> verified revenue land across City Survey <code>NA32</code> (Multipurpose) &amp; <code>NA38</code> (Residential) on Sheet <code>NA99</code>, located outside DSIRDA TP deduction zones and 5 minutes from Dholera International Airport.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => setShowInquiryModal(true)}
-                className="min-h-[44px] px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white font-bold text-sm transition-colors text-center"
+                onClick={() => {
+                  setFormState((prev) => ({ ...prev, interest: "Current price list" }));
+                  setShowInquiryModal(true);
+                }}
+                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white font-bold text-sm transition-colors text-center"
               >
-                Request Brochure &amp; Site Visit
+                Request price list
               </button>
               <a
-                href="#plots"
-                className="min-h-[44px] px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors text-center"
+                href={`${ADVISORY_WHATSAPP_URL}?text=${encodeURIComponent("Hi, please share the current Navagam Aero Vista price list and availability for NA32 / NA38.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm transition-colors text-center"
               >
-                Explore Plot Options
+                WhatsApp us
+              </a>
+              <a
+                href={ADVISORY_CALL_URL}
+                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors text-center"
+              >
+                Call {siteConfig.contact.phoneDisplay}
               </a>
             </div>
 
@@ -424,7 +264,7 @@ export default function NavagamProjectPage() {
                 <div className="text-slate-300 mt-0.5">Planned Road Grid</div>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <div className="font-extrabold text-base text-white">{DOCUMENT_LIBRARY.length} Source Records</div>
+                <div className="font-extrabold text-base text-white">{SOURCE_RECORD_COUNT} Source Records</div>
                 <div className="text-slate-300 mt-0.5">Summarized below</div>
               </div>
             </div>
@@ -443,54 +283,32 @@ export default function NavagamProjectPage() {
                 />
               </div>
               <figcaption className="px-4 py-3 text-xs text-slate-700 border-t border-slate-200">
-                Proposed layout illustration; final approvals remain subject to the relevant authorities.
+                Proposed layout illustration only. Final layout sanction and applicable local NOCs are pending.
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section id="visual-highlights" className="py-10 sm:py-12 bg-slate-50 dark:bg-[#0B192C] border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
-                Project Visual Highlights
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] dark:text-white mt-1">
-                Explore the Proposed Layout &amp; Regional Context
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                These planning visuals help explain the project. They are not parcel-boundary evidence or confirmation that proposed infrastructure is complete.
-              </p>
-            </div>
+      <nav aria-label="Navagam project sections" className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 overflow-x-auto py-3 text-sm font-semibold whitespace-nowrap">
+          {[
+            ["Overview", "#overview"],
+            ["Location", "#location"],
+            ["Plots & schedule", "#plots"],
+            ["Layout", "#layout"],
+            ["Legal details", "#legal"],
+          ].map(([label, href]) => (
             <a
-              href="#overview"
-              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white text-sm font-bold transition-colors"
+              key={href}
+              href={href}
+              className="min-h-[40px] inline-flex items-center rounded-full border border-slate-200 px-4 text-slate-700 hover:border-[#EA580C] hover:text-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] dark:border-slate-700 dark:text-slate-200"
             >
-              View Verified Land Facts
+              {label}
             </a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PROJECT_VISUALS.map((visual) => (
-              <article key={visual.title} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 sm:p-4">
-                <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <Image
-                    src={visual.image}
-                    alt={visual.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain"
-                  />
-                </div>
-                <h3 className="text-base font-bold text-[#0B192C] dark:text-white mt-3">{visual.title}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{visual.description}</p>
-              </article>
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
+      </nav>
 
       {/* 2. Project Overview, Area-Basis Clarification & Verified Revenue Facts */}
       <section id="overview" className="py-12 sm:py-16 border-b border-slate-200 bg-white">
@@ -502,62 +320,12 @@ export default function NavagamProjectPage() {
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
               Revenue Record Verification &amp; Area-Basis Reconciliation
             </h2>
-            <p className="text-sm sm:text-base text-slate-700 mt-3 leading-relaxed">
-              <strong>Area-Basis Note:</strong> Certified Gujarat Revenue &amp; City Survey records for Survey No. 32 (<code>28,924.00 sq. m.</code>) and Survey No. 38 (<code>21,554.00 sq. m.</code>) total exactly <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong>. The marketing brochure (<em>Mangalam Aero Vista — Navagam</em>) cites a rounded gross layout reference of <strong>~51,003 sq. m. (~61,000 sq. yds)</strong>. Both figures are shown transparently; all legal schedules below anchor to the exact revenue total of 50,478.00 sq. m.
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">
+              <strong>Area-Basis Note:</strong> Certified Gujarat Revenue &amp; City Survey records for Survey No. 32 (<code>28,924.00 sq. m.</code>) and Survey No. 38 (<code>21,554.00 sq. m.</code>) total exactly <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong>. The marketing brochure (<em>Mangalam Aero Vista — Navagam</em>) cites a rounded gross layout reference of <strong>~51,003 sq. m. (~61,000 sq. yds)</strong>. These are distinct source figures; the parcel-area basis and proposed plot schedule are not presented as interchangeable.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-left border-collapse min-w-[680px] text-sm text-slate-700">
-              <thead>
-                <tr className="bg-slate-100 text-[#0B192C] border-b border-slate-200 text-xs uppercase tracking-wider">
-                  <th className="p-4 font-bold">Verified Parameter</th>
-                  <th className="p-4 font-bold">Survey No. 32 (City Survey NA32)</th>
-                  <th className="p-4 font-bold">Survey No. 38 (City Survey NA38)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Old Survey &amp; UPIN</td>
-                  <td className="p-4">Old Sr. <code>30</code> • UPIN <code>10713043000320000</code> • Sheet <code>NA99</code></td>
-                  <td className="p-4">Old Sr. <code>31/2</code> • UPIN <code>10713043000380000</code> • Card <code>13477</code> • UPIN <code>GJ548568224585</code></td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Certified Revenue Area</td>
-                  <td className="p-4"><strong>28,924.00 sq. m.</strong> (~34,593 sq. yds / ~7.15 acres)</td>
-                  <td className="p-4"><strong>21,554.00 sq. m.</strong> (~25,778 sq. yds / ~5.33 acres)</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Collector NA Order (Sec. 65)</td>
-                  <td className="p-4">Multipurpose Use (બહુહેતુક ઉપયોગ) • Order <code>5964/07/13/043/2025</code> (<code>06/10/2025</code>)</td>
-                  <td className="p-4">Residential Use (રહેણાંક) • Order <code>2437/07/13/043/2025</code> (<code>01/05/2025</code>, App <code>60713202502777</code>)</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Mutations, Tenure &amp; Cess</td>
-                  <td className="p-4">7/12 Entries <code>2491</code> &amp; <code>2492</code> (<code>18/10/2025</code>); City Survey Entry <code>425</code> (<code>12/05/2026</code>); Special Cess ₹0.65/m² (₹18,801/yr) + Edu. Cess ₹0.49/m² (₹14,173/yr).</td>
-                  <td className="p-4">Challan ₹77,792.00 (<code>30/04/2025</code>); Entries <code>2359</code> &amp; <code>2360</code> (<code>22/05/2025</code>); Old Tenure Order <code>TNC/Dhandhuka/Ju.Sha/SR-111/2008</code> (<code>17/06/2008</code>, Entry <code>461</code>); Promulgation <code>476</code>; Mandali <code>453</code> cleared via <code>256</code>.</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Registered Owners &amp; Deed</td>
-                  <td className="p-4"><strong>Ajaysinh Damarji Rajput</strong> &amp; <strong>Kiransinh Karshanji Rajput</strong> • Sale Deed <code>1994/2026</code> (<code>17/03/2026</code>, ₹1,96,68,500/-), City Survey Entry <code>426</code> (<code>12/05/2026</code>).</td>
-                  <td className="p-4"><strong>Harishbhai Prahladbhai Patel</strong> • Sale Deed <code>4918/2025</code> (<code>05/08/2025</code> from Kalubhai Banabhai Gohel), City Survey Entry <code>282</code> (<code>08/10/2025</code>).</td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Combined Boundaries</td>
-                  <td colSpan={2} className="p-4">
-                    <strong>North:</strong> Sr. 39 &nbsp;|&nbsp; <strong>South:</strong> Sr. 31 &amp; 30 &nbsp;|&nbsp; <strong>East:</strong> Sr. 37 &amp; 33 &nbsp;|&nbsp; <strong>West:</strong> Sr. 10 (Government Road / Sarkari Kharaba)
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50">Advocate &amp; Technical Credits</td>
-                  <td colSpan={2} className="p-4">
-                    <strong>Title Counsel:</strong> Adv. Rahul A. Thakkar (Bar Reg. <code>G/1783/2023</code>, Certificates <code>19/06/2026</code>, 13-yr SRO ECs <code>2014–2026</code>, <em>Sandesh</em> Notice <code>06.06.2026</code>) &nbsp;•&nbsp;
-                    <strong>Architect &amp; Engineer:</strong> Nishit Bhalara Architects &amp; Azhar Bagadiya (<code>001ERH0507270118</code>, ~90 working days NOCs).
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+
         </div>
       </section>
 
@@ -624,7 +392,7 @@ export default function NavagamProjectPage() {
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
                   tierFilter === key
                     ? "bg-[#0B192C] text-white border-[#0B192C]"
-                    : "bg-white text-slate-700 border-slate-300 hover:border-[#0B192C]"
+                      : "bg-white text-slate-700 border-slate-300 hover:border-[#0B192C] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:border-slate-500"
                 }`}
               >
                 {label}
@@ -634,13 +402,13 @@ export default function NavagamProjectPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
             {filteredPlots.map((p) => (
-              <div key={p.tier} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+              <div key={p.tier} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
                 <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-900 text-[11px] font-bold mb-2">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-900 text-[11px] font-bold mb-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">
                     {p.badge}
                   </span>
-                  <h3 className="font-bold text-lg text-[#0B192C]">{p.name}</h3>
-                  <dl className="text-xs text-slate-700 mt-3 space-y-1.5">
+                  <h3 className="font-bold text-lg text-[#0B192C] dark:text-slate-100">{p.name}</h3>
+                  <dl className="text-xs text-slate-700 mt-3 space-y-1.5 dark:text-slate-300">
                     <div><strong>Meters:</strong> <code>{p.dimsM}</code></div>
                     <div><strong>Feet:</strong> <code>{p.dimsF}</code></div>
                     <div><strong>Carpet (61.46%):</strong> {p.carpet}</div>
@@ -664,26 +432,26 @@ export default function NavagamProjectPage() {
           </div>
 
           {/* Interactive Estimator */}
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6 items-center dark:bg-slate-900 dark:border-slate-700">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
                 Indicative Calculator (User-Entered Rate)
               </span>
-              <h3 className="text-xl font-black text-[#0B192C] mt-1">Plot Size &amp; Outlay Estimator</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              <h3 className="text-xl font-black text-[#0B192C] mt-1 dark:text-slate-100">Plot Size &amp; Outlay Estimator</h3>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed dark:text-slate-300">
                 Uses the official 03-08-2026 Area Table ratio (61.46% Net Carpet / 38.54% loading). Enter any indicative rate per sq. yd to estimate outlay; contact the advisory desk for current plot availability and pricing.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="calcSize" className="block text-xs font-bold text-[#0B192C] mb-1">
+                <label htmlFor="calcSize" className="block text-xs font-bold text-[#0B192C] mb-1 dark:text-slate-100">
                   Plot Size (Super Built-Up)
                 </label>
                 <select
                   id="calcSize"
                   value={calcSize}
                   onChange={(e) => setCalcSize(Number(e.target.value))}
-                  className="min-h-[44px] w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
+                  className="min-h-[44px] w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   <option value={250}>250 sq. yds (Compact Villa)</option>
                   <option value={282}>282 sq. yds (Corner / Mid-Size)</option>
@@ -693,7 +461,7 @@ export default function NavagamProjectPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="calcRate" className="block text-xs font-bold text-[#0B192C] mb-1">
+                <label htmlFor="calcRate" className="block text-xs font-bold text-[#0B192C] mb-1 dark:text-slate-100">
                   Indicative Rate (₹ / sq. yd)
                 </label>
                 <input
@@ -703,18 +471,134 @@ export default function NavagamProjectPage() {
                   step={250}
                   value={calcRate}
                   onChange={(e) => setCalcRate(Number(e.target.value) || 0)}
-                  className="min-h-[44px] w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
+                  className="min-h-[44px] w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
-              <div className="sm:col-span-2 p-3.5 rounded-xl bg-white border border-slate-200 flex flex-wrap justify-between gap-2 text-xs sm:text-sm font-bold">
-                <span className="text-slate-700">
+              <div className="sm:col-span-2 p-3.5 rounded-xl bg-white border border-slate-200 flex flex-wrap justify-between gap-2 text-xs sm:text-sm font-bold dark:bg-slate-800 dark:border-slate-700">
+                <span className="text-slate-700 dark:text-slate-300">
                   Net Carpet (61.46%): <strong className="text-emerald-700">{(calcSize * 0.6146).toFixed(2)} sq. yds</strong>
                 </span>
-                <span className="text-slate-700">
+                <span className="text-slate-700 dark:text-slate-300">
                   Estimated Outlay: <strong className="text-[#EA580C]">₹{(calcSize * calcRate).toLocaleString("en-IN")}</strong>
                 </span>
               </div>
             </div>
+          </div>
+
+          <details className="group mt-8 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-[#0B192C] dark:text-slate-100">
+              <span>View full plot-wise area schedule (Plots 1–140)</span>
+              <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-300" />
+            </summary>
+            <div className="border-t border-slate-200 p-4 sm:p-5 dark:border-slate-700">
+              <p className="max-w-4xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Source: Area Table dated 03-08-2026. Dimensions and areas are reproduced by plot number; rows 136–140 are common/amenity plots, not an availability statement.
+              </p>
+              <aside className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+                The source table footer reports {PLOT_SCHEDULE_PRINTED_TOTALS.superBuiltUpSqM.toLocaleString("en-IN")} sq. m. super built-up, while its 140 listed rows sum to {scheduleSuperBuiltUpSum.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} sq. m. Certified revenue records separately total 50,478.00 sq. m. These figures do not reconcile exactly; verify the latest signed schedule and certified records before relying on an aggregate.
+              </aside>
+
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div className="w-full sm:max-w-xs">
+                  <label htmlFor="plotScheduleSearch" className="mb-1 block text-xs font-bold text-[#0B192C] dark:text-slate-100">
+                    Find a plot number
+                  </label>
+                  <input
+                    id="plotScheduleSearch"
+                    type="search"
+                    inputMode="numeric"
+                    value={plotSearch}
+                    onChange={(event) => setPlotSearch(event.target.value.replace(/\D/g, ""))}
+                    placeholder="For example, 52"
+                    className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  />
+                </div>
+                <p aria-live="polite" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Showing {filteredSchedule.length} of {PLOT_SCHEDULE.length} rows
+                </p>
+              </div>
+
+              <div className="mt-4 max-h-[65vh] overflow-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                <table className="w-full min-w-[850px] border-collapse text-left text-xs text-slate-700 dark:text-slate-200 sm:text-sm">
+                  <caption className="sr-only">Plot-wise area schedule from the 03-08-2026 area table</caption>
+                  <thead className="sticky top-0 bg-[#0B192C] text-white">
+                    <tr>
+                      <th scope="col" className="px-3 py-3">Plot</th>
+                      <th scope="col" className="px-3 py-3">Classification</th>
+                      <th scope="col" className="px-3 py-3 text-right">Dimensions (m / ft)</th>
+                      <th scope="col" className="px-3 py-3 text-right">Carpet (sq. m.)</th>
+                      <th scope="col" className="px-3 py-3 text-right">SU.B.A. (sq. m.)</th>
+                      <th scope="col" className="px-3 py-3 text-right">Carpet (sq. yd.)</th>
+                      <th scope="col" className="px-3 py-3 text-right">SU.B.A. (sq. yd.)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredSchedule.map((row) => {
+                      const isAmenityPlot = row.plot >= 136;
+                      return (
+                        <tr key={row.plot} className="border-t border-slate-200 odd:bg-white even:bg-slate-50 dark:border-slate-700 dark:odd:bg-slate-900 dark:even:bg-slate-800">
+                          <th scope="row" className="px-3 py-2 font-bold text-[#0B192C] dark:text-slate-100">{row.plot}</th>
+                          <td className="px-3 py-2">{isAmenityPlot ? "Common / amenity" : "Numbered plot"}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">
+                            {row.frontM.toFixed(2)} × {row.depthM.toFixed(2)} m
+                            <span className="block text-[11px] text-slate-500 dark:text-slate-400">{row.frontFt.toFixed(2)} × {row.depthFt.toFixed(2)} ft</span>
+                          </td>
+                          <td className="px-3 py-2 text-right tabular-nums">{row.carpetSqM.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">{row.superBuiltUpSqM.toLocaleString("en-IN")}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">{row.carpetSqYd.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">{row.superBuiltUpSqYd.toLocaleString("en-IN")}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                {filteredSchedule.length === 0 && (
+                  <p className="p-5 text-sm text-slate-600 dark:text-slate-300">No plot number matches that search.</p>
+                )}
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="visual-highlights" className="py-10 sm:py-12 bg-slate-50 dark:bg-[#0B192C] border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+                Project Visual Highlights
+              </span>
+              <h2 id="layout" className="scroll-mt-24 text-2xl sm:text-3xl font-black text-[#0B192C] dark:text-white mt-1">
+                Explore the Proposed Layout &amp; Regional Context
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                These planning visuals help explain the project. They are not parcel-boundary evidence or confirmation that proposed infrastructure is complete.
+              </p>
+            </div>
+            <a
+              href="#overview"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white text-sm font-bold transition-colors"
+            >
+              View Verified Land Facts
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PROJECT_VISUALS.map((visual) => (
+              <article key={visual.title} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 sm:p-4">
+                <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <Image
+                    src={visual.image}
+                    alt={visual.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="text-base font-bold text-[#0B192C] dark:text-white mt-3">{visual.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{visual.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -726,10 +610,10 @@ export default function NavagamProjectPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
               Plots 136–140 • Common Plots &amp; Green Zones
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1 dark:text-white">
               10 Planned Amenities &amp; Phase-2 Expansion
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-slate-600 mt-2 dark:text-slate-300">
               Includes four landscaped garden pockets measuring <code>1,347.49</code>, <code>934.83</code>, <code>963.53</code>, and <code>2,155.86 sq. m.</code> (5,401.71 sq. m. total) plus a reserved Phase-2 Future Development Zone adjoining Survey Nos. 69 &amp; 70.
             </p>
           </div>
@@ -746,7 +630,7 @@ export default function NavagamProjectPage() {
               "09. Gazebo Seating Zone",
               "10. Phase-2 Zone (Sr. 69 & 70)",
             ].map((item) => (
-              <div key={item} className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-900">
+              <div key={item} className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100">
                 {item}
               </div>
             ))}
@@ -755,15 +639,15 @@ export default function NavagamProjectPage() {
         </div>
       </section>
 
-      {/* 6. Key facts summarized from the source records */}
-      <section id="documents" className="py-12 sm:py-16 bg-white border-b border-slate-200">
+      {/* 6. Legal status and summarized source records */}
+      <section id="legal" className="py-12 sm:py-16 bg-white border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-7">
             <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
               Project Facts at a Glance
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-              {DOCUMENT_LIBRARY.length} source records, summarized for clarity
+            <h2 id="documents" className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+              {SOURCE_RECORD_COUNT} source records, summarized for clarity
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               The original records are summarized here as project information rather than displayed as document previews. Request copies and confirm current legal and approval status before making a decision.
@@ -772,13 +656,86 @@ export default function NavagamProjectPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SOURCE_RECORD_GROUPS.map((group) => (
-              <article key={group.category} className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
-                <div className="text-3xl font-black text-[#0B192C]">{group.count}</div>
-                <h3 className="font-bold text-base text-[#0B192C] mt-2">{group.title}</h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{group.detail}</p>
+              <article key={group.category} className="rounded-2xl bg-slate-50 border border-slate-200 p-5 dark:bg-slate-900 dark:border-slate-700">
+                <div className="text-3xl font-black text-[#0B192C] dark:text-white">{group.count}</div>
+                <h3 className="font-bold text-base text-[#0B192C] mt-2 dark:text-white">{group.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed dark:text-slate-300">{group.detail}</p>
               </article>
             ))}
           </div>
+
+          <div className="grid gap-3 lg:grid-cols-2">
+            <aside className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+              <h3 className="font-bold">Approval status</h3>
+              <p className="mt-1 leading-relaxed">
+                Final NA conversion and DILR measurement are complete. Layout scrutiny and local NOCs remain in process; the architect liaison letter estimates about 90 working days. This is indicative, not a guaranteed timeline. Final layout sanction is pending.
+              </p>
+            </aside>
+            <aside className="rounded-2xl border border-orange-200 bg-orange-50 p-5 text-sm text-orange-950 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-100">
+              <h3 className="font-bold">Survey-reference cross-check</h3>
+              <p className="mt-1 leading-relaxed">
+                The source pack includes references to Survey/Block Nos. 69 and 70 alongside the current parcel references NA32 and NA38. Do not assume these identify the same land. Confirm each parcel against certified property cards, NA orders, and an approved boundary plan before purchase.
+              </p>
+            </aside>
+          </div>
+
+          <details className="group scroll-mt-24 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-[#0B192C] dark:text-slate-100">
+              <span>Legal &amp; registry details: UPINs, orders, title, deeds and boundaries</span>
+              <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-300" />
+            </summary>
+            <div className="overflow-x-auto rounded-b-2xl border-t border-slate-200 dark:border-slate-700">
+            <table className="w-full text-left border-collapse min-w-[680px] text-sm text-slate-700 dark:text-slate-200">
+              <thead>
+                <tr className="bg-slate-100 text-[#0B192C] border-b border-slate-200 text-xs uppercase tracking-wider dark:bg-slate-800 dark:text-white dark:border-slate-700">
+                  <th className="p-4 font-bold">Verified Parameter</th>
+                  <th className="p-4 font-bold">Survey No. 32 (City Survey NA32)</th>
+                  <th className="p-4 font-bold">Survey No. 38 (City Survey NA38)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Old Survey &amp; UPIN</td>
+                  <td className="p-4">Old Sr. <code>30</code> • UPIN <code>10713043000320000</code> • Sheet <code>NA99</code></td>
+                  <td className="p-4">Old Sr. <code>31/2</code> • UPIN <code>10713043000380000</code> • Card <code>13477</code> • UPIN <code>GJ548568224585</code></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Certified Revenue Area</td>
+                  <td className="p-4"><strong>28,924.00 sq. m.</strong> (~34,593 sq. yds / ~7.15 acres)</td>
+                  <td className="p-4"><strong>21,554.00 sq. m.</strong> (~25,778 sq. yds / ~5.33 acres)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Collector NA Order (Sec. 65)</td>
+                  <td className="p-4">Multipurpose Use (બહુહેતુક ઉપયોગ) • Order <code>5964/07/13/043/2025</code> (<code>06/10/2025</code>)</td>
+                  <td className="p-4">Residential Use (રહેણાંક) • Order <code>2437/07/13/043/2025</code> (<code>01/05/2025</code>, App <code>60713202502777</code>)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Mutations, Tenure &amp; Cess</td>
+                  <td className="p-4">7/12 Entries <code>2491</code> &amp; <code>2492</code> (<code>18/10/2025</code>); City Survey Entry <code>425</code> (<code>12/05/2026</code>); Special Cess ₹0.65/m² (₹18,801/yr) + Edu. Cess ₹0.49/m² (₹14,173/yr).</td>
+                  <td className="p-4">Challan ₹77,792.00 (<code>30/04/2025</code>); Entries <code>2359</code> &amp; <code>2360</code> (<code>22/05/2025</code>); Old Tenure Order <code>TNC/Dhandhuka/Ju.Sha/SR-111/2008</code> (<code>17/06/2008</code>, Entry <code>461</code>); Promulgation <code>476</code>; Mandali <code>453</code> cleared via <code>256</code>.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Registered Owners &amp; Deed</td>
+                  <td className="p-4"><strong>Ajaysinh Damarji Rajput</strong> &amp; <strong>Kiransinh Karshanji Rajput</strong> • Sale Deed <code>1994/2026</code> (<code>17/03/2026</code>, ₹1,96,68,500/-), City Survey Entry <code>426</code> (<code>12/05/2026</code>).</td>
+                  <td className="p-4"><strong>Harishbhai Prahladbhai Patel</strong> • Sale Deed <code>4918/2025</code> (<code>05/08/2025</code> from Kalubhai Banabhai Gohel), City Survey Entry <code>282</code> (<code>08/10/2025</code>).</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Combined Boundaries</td>
+                  <td colSpan={2} className="p-4">
+                    <strong>North:</strong> Sr. 39 &nbsp;|&nbsp; <strong>South:</strong> Sr. 31 &amp; 30 &nbsp;|&nbsp; <strong>East:</strong> Sr. 37 &amp; 33 &nbsp;|&nbsp; <strong>West:</strong> Sr. 10 (Government Road / Sarkari Kharaba)
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-[#0B192C] bg-slate-50 dark:bg-slate-800 dark:text-slate-100">Advocate &amp; Technical Credits</td>
+                  <td colSpan={2} className="p-4">
+                    <strong>Title Counsel:</strong> Adv. Rahul A. Thakkar (Bar Reg. <code>G/1783/2023</code>, Certificates <code>19/06/2026</code>, 13-yr SRO ECs <code>2014–2026</code>, <em>Sandesh</em> Notice <code>06.06.2026</code>) &nbsp;•&nbsp;
+                    <strong>Architect &amp; Engineer:</strong> Nishit Bhalara Architects &amp; Azhar Bagadiya (<code>001ERH0507270118</code>, ~90 working days NOCs).
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </details>
 
           <button
             type="button"
@@ -937,7 +894,7 @@ export default function NavagamProjectPage() {
                   Submit Site Visit / Dossier Request
                 </button>
                 <a
-                  href={`https://wa.me/918200448270?text=${encodeURIComponent(
+                  href={`${ADVISORY_WHATSAPP_URL}?text=${encodeURIComponent(
                     `Hello, I am inquiring about Navagam Aero Vista (Sr. 32 & 38) — Interest: ${formState.interest}.`
                   )}`}
                   target="_blank"
