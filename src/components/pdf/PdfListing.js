@@ -270,6 +270,15 @@ export function PdfListing() {
    <span className="mt-3 text-[9px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
      {isMasterPlan ? "Town Planning Archive" : "Government Document"}
    </span>
+   {pdf.thumbnail_url && (
+     <img
+       src={pdf.thumbnail_url}
+       alt={pdf.title}
+       loading="lazy"
+       className="absolute inset-0 h-full w-full object-cover object-top bg-white transition-transform duration-500 group-hover:scale-105"
+       onError={(e) => { e.currentTarget.style.display = 'none'; }}
+     />
+   )}
  
  {isSelectionMode && !isFree && (
  <div className={cn(
