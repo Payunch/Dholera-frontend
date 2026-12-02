@@ -765,13 +765,13 @@ export default function NavagamProjectPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
-                Verified Document Library
+                Supporting Project Documents
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1">
-                16 Unique Source PDFs (NA Orders, Property Cards, Mapni &amp; Title Reports)
+                16 Unique Source PDFs — NA Orders, Property Cards, Mapni &amp; Title Reports
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
-                Every document from <code>C:\Desktop\JR\Dholera\pdf</code> is verified against its contents. (<code>Final_Order-4 (1).pdf</code> is an exact byte-for-byte duplicate of <code>Final_Order-4.pdf</code> and is retained on disk without duplicating cards.)
+                Supporting project documents grouped by category with survey/order references and dates where stated. (<code>Final_Order-4 (1).pdf</code> is an identical copy of <code>Final_Order-4.pdf</code> and is omitted to avoid duplicate entries.)
               </p>
             </div>
             <div className="relative w-full lg:w-72">
@@ -822,20 +822,15 @@ export default function NavagamProjectPage() {
                   className="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden bg-white border border-slate-200 mb-3">
-                      <img
-                        src={doc.thumb}
-                        alt={`First page preview of ${doc.title}`}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top"
-                      />
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0B192C]">
+                        <FileText className="w-3.5 h-3.5 text-[#EA580C]" />
+                        {doc.survey}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-600">{doc.date}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#EA580C]">
-                      <span>{doc.survey}</span>
-                      <span>{doc.date}</span>
-                    </div>
-                    <h3 className="font-bold text-sm sm:text-base text-[#0B192C] mt-1">{doc.title}</h3>
-                    <div className="text-xs text-slate-600 font-medium mt-0.5">
+                    <h3 className="font-bold text-sm sm:text-base text-[#0B192C]">{doc.title}</h3>
+                    <div className="text-xs text-slate-600 font-medium mt-1">
                       {doc.ref} • {doc.authority}
                     </div>
                     <p className="text-xs text-slate-700 mt-2 leading-relaxed">{doc.summary}</p>
