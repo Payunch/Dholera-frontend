@@ -3,11 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import {
-  FileText,
-  Download,
-  Eye,
   X,
-  Search,
   MapPin,
   CheckCircle2,
   ChevronDown,
@@ -213,86 +209,46 @@ const DOCUMENT_LIBRARY = [
   },
 ];
 
-const HERO_PREVIEWS = [
-  {
-    label: "Project Cover",
-    caption: "Mangalam Aero Vista — Navagam (Brochure Cover)",
-    img: "/images/navagam/hero-cover.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-  },
-  {
-    label: "Aero City",
-    caption: "Aero City & Dholera International Airport Growth Corridor",
-    img: "/images/navagam/aero-city-connectivity.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-  },
-  {
-    label: "SIR Master Plan",
-    caption: "Dholera SIR Master Plan & Regional Infrastructure",
-    img: "/images/navagam/dholera-sir-master-plan.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-  },
-  {
-    label: "Draft TPS-01",
-    caption: "DSIRDA Draft Town Planning Scheme-1 (OP & FP Context)",
-    img: "/images/navagam/dsirda-tps-01-map.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206821/dholera/pdfs/navagam_agjoining_blds5n.pdf",
-  },
-];
-
 const PROJECT_VISUALS = [
-  {
-    title: "Property Overview",
-    image: "/images/navagam/property-overview.png",
-    alt: "Property overview presentation visual for Navagam Aero Vista",
-    description: "Brochure overview of the Navagam parcels. The verified revenue-area reconciliation is shown in the project facts below.",
-    pdfTitle: "Mangalam Aero Vista — Official Project Brochure (11 pp.)",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-  },
-  {
-    title: "Open Plot Location",
-    image: "/images/navagam/open-plot-location.png",
-    alt: "Aerial location illustration highlighting the Navagam land parcel",
-    description: "Site-location visual from the supplied project materials. Refer to the survey records for official parcel boundaries.",
-    pdfTitle: "DILR Total Station Mapni Sheet (Sr. 32 & 38)",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf",
-  },
   {
     title: "Proposed Plot Layout",
     image: "/images/navagam/proposed-plot-layout.png",
-    alt: "Proposed plot layout and amenity plan for Navagam Aero Vista",
-    description: "A cropped layout visual from the supplied image set. Plot dimensions and area allocations are available in the linked area table.",
-    pdfTitle: "Master Plot Area Table (Sr. No. 32 & 38)",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
+    alt: "Illustrative proposed plot layout and amenity plan for Navagam Aero Vista",
+    description: "An overview of the proposed plot arrangement, internal roads and amenity areas. Final layout approval remains subject to the relevant authorities.",
+  },
+  {
+    title: "Dholera SIR Planning Context",
+    image: "/images/navagam/dholera-sir-master-plan.png",
+    alt: "Illustrative regional Dholera SIR master plan",
+    description: "Regional planning context only; it does not show the project parcel boundaries or confirm that planned infrastructure is complete.",
   },
 ];
 
-const DOCUMENT_SCAN_PREVIEWS = [
+const SOURCE_RECORD_GROUPS = [
   {
-    title: "DILR Mapni Sheet — Sr. 32 & 38",
-    note: "Source Scan • Village Navagam Measurement Sheet",
-    img: "/images/navagam/dilr-mapni-32-38.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf",
+    category: "na",
+    title: "NA orders & revenue records",
+    detail: "Collector permissions and closed 7/12 extracts for the two surveyed parcels.",
   },
   {
-    title: "Land Details Extract — Sr. 38",
-    note: "Source Scan • 2-15-54 H.Are.SqMt. Non-Agricultural",
-    img: "/images/navagam/land-details-38.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206882/dholera/pdfs/7.12_of_38_survey_no_ktqypd.pdf",
+    category: "survey",
+    title: "City Survey & measurement",
+    detail: "Property-card references and the DILR mapni sheet for Survey Nos. 32 and 38.",
   },
   {
-    title: "Area Table — Sr. 32 & 38 (03-08-2026)",
-    note: "Source Scan • GAIM Infra Plot Dimensions (Plots 1–37)",
-    img: "/images/navagam/area-table-32-38.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
+    category: "title",
+    title: "Title search reports",
+    detail: "Separate title-search and clearance reports for NA32 and NA38.",
   },
   {
-    title: "Architect Liaison Letter — Sr. 32 & 38",
-    note: "Source Scan • Nishit Bhalara Architects (~90 Working Days NOC)",
-    img: "/images/navagam/architect-letter.png",
-    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206859/dholera/pdfs/MAP_PASS_LATTER_ARCH_hfuqko.pdf",
+    category: "layout",
+    title: "Layout, area & correspondence",
+    detail: "Area schedules, proposed layout material and architect/engineer liaison updates.",
   },
-];
+].map((group) => ({
+  ...group,
+  count: DOCUMENT_LIBRARY.filter((document) => document.cat === group.category).length,
+}));
 
 const PLOT_TIERS = [
   {
@@ -361,13 +317,9 @@ const FAQS = [
 ];
 
 export default function NavagamProjectPage() {
-  const [heroSlide, setHeroSlide] = useState(0);
   const [tierFilter, setTierFilter] = useState("all");
-  const [vaultFilter, setVaultFilter] = useState("all");
-  const [vaultSearch, setVaultSearch] = useState("");
   const [calcSize, setCalcSize] = useState(250);
   const [calcRate, setCalcRate] = useState(9500);
-  const [modalDoc, setModalDoc] = useState(null);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
 
   const [formState, setFormState] = useState({
@@ -386,17 +338,6 @@ export default function NavagamProjectPage() {
     () => (tierFilter === "all" ? PLOT_TIERS : PLOT_TIERS.filter((p) => p.tier === tierFilter)),
     [tierFilter]
   );
-
-  const filteredDocs = useMemo(() => {
-    const q = vaultSearch.trim().toLowerCase();
-    return DOCUMENT_LIBRARY.filter((d) => {
-      const catOk = vaultFilter === "all" || d.cat === vaultFilter;
-      const searchOk =
-        !q ||
-        `${d.title} ${d.survey} ${d.ref} ${d.authority} ${d.summary}`.toLowerCase().includes(q);
-      return catOk && searchOk;
-    });
-  }, [vaultFilter, vaultSearch]);
 
   const handleLeadSubmit = async (e) => {
     e.preventDefault();
@@ -423,19 +364,17 @@ export default function NavagamProjectPage() {
       });
     } catch {
       setSubmitStatus({
-        type: "success",
-        message: "Saved locally. You can also connect immediately via WhatsApp below for the 16-PDF dossier.",
+        type: "error",
+        message: "We couldn't submit your request. Please try again or contact us on WhatsApp.",
       });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const activePreview = HERO_PREVIEWS[heroSlide];
-
   return (
     <div className="bg-white text-slate-900 overflow-x-hidden pb-28 sm:pb-12">
-      {/* 1. First Screen: Clear Identity, Authentic Visual, Primary Orange CTA & Secondary Brochure Action */}
+      {/* 1. First Screen: Project identity, proposed layout and primary actions */}
       <section className="bg-[#0B192C] text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -459,7 +398,6 @@ export default function NavagamProjectPage() {
               Contiguous <strong>50,478.00 sq. m. (~60,371 sq. yds / ~12.47 acres)</strong> verified revenue land across City Survey <code>NA32</code> (Multipurpose) &amp; <code>NA38</code> (Residential) on Sheet <code>NA99</code>, located outside DSIRDA TP deduction zones and 5 minutes from Dholera International Airport.
             </p>
 
-            {/* Primary Orange CTA + Secondary Brochure Action */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <button
                 type="button"
@@ -468,18 +406,12 @@ export default function NavagamProjectPage() {
               >
                 Request Brochure &amp; Site Visit
               </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setModalDoc({
-                    title: "Mangalam Aero Vista — Official Brochure (11 pp.)",
-                    file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
-                  })
-                }
+              <a
+                href="#plots"
                 className="min-h-[44px] px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors text-center"
               >
-                Preview Brochure PDF
-              </button>
+                Explore Plot Options
+              </a>
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
@@ -492,52 +424,28 @@ export default function NavagamProjectPage() {
                 <div className="text-slate-300 mt-0.5">Planned Road Grid</div>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <div className="font-extrabold text-base text-white">16 Unique PDFs</div>
-                <div className="text-slate-300 mt-0.5">Verified Dossier</div>
+                <div className="font-extrabold text-base text-white">{DOCUMENT_LIBRARY.length} Source Records</div>
+                <div className="text-slate-300 mt-0.5">Summarized below</div>
               </div>
             </div>
           </div>
 
-          {/* Authentic Project Visual Switcher (from Brochure & DILR/TP PDFs) */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-slate-900 border border-white/15 overflow-hidden shadow-2xl">
-              <div className="aspect-[16/10] bg-slate-800 relative overflow-hidden">
+            <figure className="rounded-2xl bg-white border border-white/15 overflow-hidden shadow-2xl">
+              <div className="aspect-[16/10] bg-slate-100 relative overflow-hidden">
                 <Image
-                  src={activePreview.img}
-                  alt={activePreview.caption}
+                  src="/images/navagam/proposed-plot-layout.png"
+                  alt="Illustrative proposed plot layout and amenity plan for Navagam Aero Vista"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
-                  className="object-cover object-center"
+                  className="object-contain"
                 />
-                <button
-                  type="button"
-                  onClick={() => setModalDoc({ title: activePreview.caption, file: activePreview.pdf })}
-                  className="min-h-[44px] absolute bottom-3 right-3 px-3.5 py-2 rounded-lg bg-[#0B192C]/90 hover:bg-[#EA580C] text-white text-xs font-bold border border-white/20 inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <Eye className="w-4 h-4" /> Open Full PDF
-                </button>
               </div>
-              <div className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/10">
-                <span className="text-xs text-slate-200 font-medium">{activePreview.caption}</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {HERO_PREVIEWS.map((item, idx) => (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => setHeroSlide(idx)}
-                      className={`min-h-[36px] px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
-                        heroSlide === idx
-                          ? "bg-[#EA580C] text-white"
-                          : "bg-white/10 text-slate-300 hover:bg-white/20"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-xs text-slate-700 border-t border-slate-200">
+                Proposed layout illustration; final approvals remain subject to the relevant authorities.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -550,17 +458,17 @@ export default function NavagamProjectPage() {
                 Project Visual Highlights
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] dark:text-white mt-1">
-                Explore the Site, Property &amp; Proposed Layout
+                Explore the Proposed Layout &amp; Regional Context
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Selected visuals from the supplied project materials. Brochure illustrations may show rounded marketing figures; use the linked source records for official survey and area details.
+                These planning visuals help explain the project. They are not parcel-boundary evidence or confirmation that proposed infrastructure is complete.
               </p>
             </div>
             <a
-              href="#documents"
+              href="#overview"
               className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white text-sm font-bold transition-colors"
             >
-              Browse 16 Source PDFs
+              View Verified Land Facts
             </a>
           </div>
 
@@ -578,13 +486,6 @@ export default function NavagamProjectPage() {
                 </div>
                 <h3 className="text-base font-bold text-[#0B192C] dark:text-white mt-3">{visual.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{visual.description}</p>
-                <button
-                  type="button"
-                  onClick={() => setModalDoc({ title: visual.pdfTitle, file: visual.pdf })}
-                  className="min-h-[44px] mt-3 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0B192C] dark:text-white text-sm font-bold hover:border-[#0B192C] dark:hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] transition-colors"
-                >
-                  Open Supporting PDF
-                </button>
               </article>
             ))}
           </div>
@@ -598,7 +499,7 @@ export default function NavagamProjectPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
               Project Overview &amp; Verified Facts
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
               Revenue Record Verification &amp; Area-Basis Reconciliation
             </h2>
             <p className="text-sm sm:text-base text-slate-700 mt-3 leading-relaxed">
@@ -684,40 +585,12 @@ export default function NavagamProjectPage() {
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] mb-2">
                   <MapPin className="w-3.5 h-3.5" /> {time}
                 </div>
-                <h3 className="font-bold text-base text-[#0B192C]">{title}</h3>
-                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{desc}</p>
+                <h3 className="font-bold text-base text-slate-900">{title}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-white border border-slate-200 p-4">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3">
-                <Image
-                  src="/images/navagam/airport-zone-infra.png"
-                  alt="Prime Land Near Airport Zone — Growth Advantage"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-bold text-sm text-[#0B192C]">Airport Zone &amp; Highway Connectivity (Brochure Visual)</h3>
-              <p className="text-xs text-slate-600 mt-1">Regional growth corridor, highway connectivity, and airport proximity highlights from the project brochure.</p>
-            </div>
-            <div className="rounded-2xl bg-white border border-slate-200 p-4">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3">
-                <Image
-                  src="/images/navagam/why-invest-navagam.png"
-                  alt="Why Invest in Navagam — Investment Summary"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-bold text-sm text-[#0B192C]">Navagam Strategic Summary (Brochure Visual)</h3>
-              <p className="text-xs text-slate-600 mt-1">Overview of key project positioning points in Village Navagam near Dholera SIR.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -728,10 +601,10 @@ export default function NavagamProjectPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
               Area Table Dated 03-08-2026 • 135+ Plots + 5 Amenity Plots
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
               Plot Types &amp; Carpet-to-Super Built-Up Estimator
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
               Official allocation: <strong>61.46% Net Carpet Area</strong> and <strong>38.54% loading</strong> for 18m main approach, 12m internal spine, and 9m secondary internal roads.
             </p>
           </div>
@@ -763,7 +636,7 @@ export default function NavagamProjectPage() {
             {filteredPlots.map((p) => (
               <div key={p.tier} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[#0B192C] text-[11px] font-bold mb-2">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-900 text-[11px] font-bold mb-2">
                     {p.badge}
                   </span>
                   <h3 className="font-bold text-lg text-[#0B192C]">{p.name}</h3>
@@ -774,28 +647,16 @@ export default function NavagamProjectPage() {
                     <div><strong>Super Built-Up:</strong> {p.sbu}</div>
                   </dl>
                 </div>
-                <div className="flex gap-2 mt-5">
+                <div className="mt-5">
                   <button
                     type="button"
                     onClick={() => {
                       setFormState((prev) => ({ ...prev, interest: `${p.name} (${p.sbu})` }));
                       setShowInquiryModal(true);
                     }}
-                    className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-600 text-white text-xs font-bold transition-colors"
+                    className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-600 text-white text-xs font-bold transition-colors"
                   >
                     Inquire
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setModalDoc({
-                        title: "Master Plot Area Table (03-08-2026)",
-                        file: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
-                      })
-                    }
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-slate-300 text-[#0B192C] text-xs font-bold hover:border-[#0B192C]"
-                  >
-                    Area PDF
                   </button>
                 </div>
               </div>
@@ -885,166 +746,47 @@ export default function NavagamProjectPage() {
               "09. Gazebo Seating Zone",
               "10. Phase-2 Zone (Sr. 69 & 70)",
             ].map((item) => (
-              <div key={item} className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-[#0B192C]">
+              <div key={item} className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-900">
                 {item}
               </div>
             ))}
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7 relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
-              <Image
-                src="/images/navagam/development-potential.png"
-                alt="Brochure Residential Development Potential Concepts"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-contain"
-              />
-            </div>
-            <div className="lg:col-span-5 space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
-                Illustrative Brochure Concept
-              </span>
-              <h3 className="text-xl font-black text-[#0B192C]">Development &amp; End-Use Potential</h3>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                With Survey No. 38 zoned for <strong>Residential Use</strong> and Survey No. 32 zoned for <strong>Multipurpose Use</strong>, the brochure illustrates potential villa, bungalow, row-house, and community-support formats (illustrative brochure concepts; actual construction remains subject to applicable authority approvals).
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* 6. Searchable Document Library (16 Unique PDFs) */}
+      {/* 6. Key facts summarized from the source records */}
       <section id="documents" className="py-12 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
-                Supporting Project Documents
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] mt-1">
-                16 Unique Source PDFs — NA Orders, Property Cards, Mapni &amp; Title Reports
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
-                Supporting project documents grouped by category with survey/order references and dates where stated. (<code>Final_Order-4 (1).pdf</code> is an identical copy of <code>Final_Order-4.pdf</code> and is omitted to avoid duplicate entries.)
-              </p>
-            </div>
-            <div className="relative w-full lg:w-72">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="search"
-                value={vaultSearch}
-                onChange={(e) => setVaultSearch(e.target.value)}
-                placeholder="Search survey, order, title..."
-                aria-label="Search documents"
-                className="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900"
-              />
-            </div>
+          <div className="max-w-3xl mb-7">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+              Project Facts at a Glance
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+              {DOCUMENT_LIBRARY.length} source records, summarized for clarity
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              The original records are summarized here as project information rather than displayed as document previews. Request copies and confirm current legal and approval status before making a decision.
+            </p>
           </div>
 
-          <div className="mb-8">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">
-              Document Visual Previews (Unedited Source Scans)
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {DOCUMENT_SCAN_PREVIEWS.map((scan) => (
-                <div key={scan.title} className="rounded-2xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between">
-                  <div>
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-slate-200 mb-2.5">
-                      <Image
-                        src={scan.img}
-                        alt={scan.title}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 25vw"
-                        className="object-contain p-1"
-                      />
-                    </div>
-                    <div className="text-xs font-bold text-[#0B192C]">{scan.title}</div>
-                    <div className="text-[11px] text-slate-600 mt-0.5">{scan.note}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setModalDoc({ title: scan.title, file: scan.pdf })}
-                    className="min-h-[44px] mt-3 w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-[#0B192C] text-xs font-bold hover:border-[#0B192C] transition-colors"
-                  >
-                    Open Full PDF
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mb-6">
-            {[
-              ["all", "All (16)"],
-              ["na", "NA Orders & 7/12 (6)"],
-              ["survey", "City Survey & Mapni (4)"],
-              ["title", "Title Reports (2)"],
-              ["layout", "Layout, Area & Brochure (4)"],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setVaultFilter(key)}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
-                  vaultFilter === key
-                    ? "bg-[#0B192C] text-white border-[#0B192C]"
-                    : "bg-white text-slate-700 border-slate-300 hover:border-[#0B192C]"
-                }`}
-              >
-                {label}
-              </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SOURCE_RECORD_GROUPS.map((group) => (
+              <article key={group.category} className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+                <div className="text-3xl font-black text-[#0B192C]">{group.count}</div>
+                <h3 className="font-bold text-base text-[#0B192C] mt-2">{group.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{group.detail}</p>
+              </article>
             ))}
           </div>
 
-          {filteredDocs.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">
-              No matching documents found. Try clearing your search filter.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredDocs.map((doc) => (
-                <article
-                  key={doc.id}
-                  className="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0B192C]">
-                        <FileText className="w-4 h-4 text-[#EA580C]" />
-                        {doc.survey}
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-800">{doc.date}</span>
-                    </div>
-                    <h3 className="font-bold text-base text-[#0B192C] leading-snug">{doc.title}</h3>
-                    <div className="text-xs sm:text-sm text-slate-800 font-semibold mt-1">
-                      {doc.ref} • {doc.authority}
-                    </div>
-                    <p className="text-sm text-slate-800 mt-2.5 leading-relaxed">{doc.summary}</p>
-                  </div>
-
-                  <div className="flex gap-2 mt-4 pt-3 border-t border-slate-200">
-                    <button
-                      type="button"
-                      onClick={() => setModalDoc(doc)}
-                      className="min-h-[44px] flex-1 px-3 py-2 rounded-xl bg-[#0B192C] hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Eye className="w-4 h-4" /> Preview
-                    </button>
-                    <a
-                      href={doc.file}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-[#0B192C] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Download className="w-4 h-4" /> Download
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={() => setShowInquiryModal(true)}
+            className="min-h-[44px] mt-6 px-5 py-3 rounded-xl bg-[#0B192C] hover:bg-slate-800 text-white text-sm font-bold transition-colors"
+          >
+            Request records or a guided site visit
+          </button>
         </div>
       </section>
 
@@ -1065,9 +807,9 @@ export default function NavagamProjectPage() {
                 open={idx === 0}
                 className="group rounded-2xl bg-white border border-slate-200 p-5"
               >
-                <summary className="cursor-pointer font-bold text-sm sm:text-base text-[#0B192C] list-none flex items-center justify-between gap-4">
+                <summary className="cursor-pointer font-bold text-sm sm:text-base text-slate-900 list-none flex items-center justify-between gap-4">
                   <span>{item.q}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 group-open:rotate-180 transition-transform" />
+                  <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-300 shrink-0 group-open:rotate-180 transition-transform" />
                 </summary>
                 <p className="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed">{item.a}</p>
               </details>
@@ -1222,8 +964,8 @@ export default function NavagamProjectPage() {
             >
               <X className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-black text-[#0B192C] pr-10">Request Brochure &amp; Site Visit</h3>
-            <p className="text-xs text-slate-600 mt-1 mb-4">
+            <h3 className="text-xl font-black text-slate-900 pr-10">Request Brochure &amp; Site Visit</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-4">
               Selected interest: <strong>{formState.interest}</strong>
             </p>
             <form onSubmit={handleLeadSubmit} className="space-y-3">
@@ -1271,36 +1013,6 @@ export default function NavagamProjectPage() {
         </div>
       )}
 
-      {/* PDF Preview Modal */}
-      {modalDoc && (
-        <div className="fixed inset-0 z-[210] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="w-full max-w-5xl h-[88vh] bg-white rounded-2xl overflow-hidden flex flex-col border border-slate-200 shadow-2xl">
-            <div className="px-4 sm:px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
-              <div className="font-bold text-sm text-[#0B192C] truncate">{modalDoc.title}</div>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={modalDoc.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
-                >
-                  <Download className="w-4 h-4" /> Download
-                </a>
-                <button
-                  type="button"
-                  aria-label="Close PDF preview"
-                  onClick={() => setModalDoc(null)}
-                  className="min-h-[44px] min-w-[44px] rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-            <iframe src={modalDoc.file} title={modalDoc.title} className="w-full flex-1 bg-slate-100" />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

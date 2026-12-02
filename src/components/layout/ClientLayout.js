@@ -41,6 +41,7 @@ export default function ClientLayout({
   // Robust admin check-based + Cookie-based
   const isadminPath = pathname?.startsWith('/admin');
   const isLandingPath = pathname === '/landing' || pathname?.startsWith('/landing/');
+  const isNavagamProjectPath = pathname === '/navagam_project';
   const hasadminCookie = typeof window !=="undefined" && (getCookie('admin_access_token') || getCookie('admin_refresh_token'));
   const isActuallyadmin = isadminPath || hasadminCookie;
 
@@ -89,7 +90,7 @@ export default function ClientLayout({
  </React.Suspense>
  <ConsentBanner />
  <LanguageGate />
- <FloatingActions />
+ <FloatingActions hidePdfAction={isNavagamProjectPath} />
  {!isLandingPath && <LeadCaptureModal />}
  </ClientProviders>
  );

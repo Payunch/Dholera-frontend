@@ -4,7 +4,7 @@ import React from "react";
 import { Phone, MessageCircle, FileText } from "lucide-react";
 import { useLanguage } from "@/providers/LanguageProvider";
 
-export function FloatingActions() {
+export function FloatingActions({ hidePdfAction = false }) {
     const { t } = useLanguage();
 
     const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent("Hi Nareshji, I am inquiring about available title-clear plots and 2026 price per sq yard in Dholera SIR. Please share current rates and project brochure.")}`;
@@ -31,7 +31,7 @@ export function FloatingActions() {
 
     return (
         <>
-            {/* 1. Mobile Triple Sticky Conversion Bar (Visible on mobile screens < 640px) */}
+            {/* 1. Mobile Sticky Conversion Bar (Visible on mobile screens < 640px) */}
             <div className="sm:hidden fixed bottom-0 left-0 right-0 z-[150] bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 pt-2 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
                 {/* Direct Call Button */}
                 <a
@@ -57,30 +57,32 @@ export function FloatingActions() {
                     <span>WhatsApp</span>
                 </a>
 
-                {/* TP Map & Brochure PDF Download */}
-                <button
-                    type="button"
-                    onClick={handleDownloadPdfClick}
-                    className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-black text-xs uppercase tracking-wider active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all text-center"
-                    aria-label="Download TP Maps PDF"
-                >
-                    <FileText className="h-3.5 w-3.5 shrink-0" />
-                    <span>TP Maps</span>
-                </button>
+                {!hidePdfAction && (
+                    <button
+                        type="button"
+                        onClick={handleDownloadPdfClick}
+                        className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-black text-xs uppercase tracking-wider active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all text-center"
+                        aria-label="Download TP Maps PDF"
+                    >
+                        <FileText className="h-3.5 w-3.5 shrink-0" />
+                        <span>TP Maps</span>
+                    </button>
+                )}
             </div>
 
             {/* 2. Desktop Floating Action Stack (Visible on screens >= 640px) */}
             <div className="hidden sm:flex fixed bottom-6 right-6 z-[140] flex-col gap-2.5 items-end">
-                {/* PDF Brochure & TP Maps Download CTA */}
-                <button
-                    type="button"
-                    onClick={handleDownloadPdfClick}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-xl transition-all duration-300 hover:-translate-y-0.5 font-black text-[11px] uppercase tracking-wider border border-amber-300/40"
-                    aria-label="Get 2026 TP Map & Price PDF"
-                >
-                    <FileText className="h-3.5 w-3.5 shrink-0" />
-                    <span>Get 2026 TP Maps & Price PDF</span>
-                </button>
+                {!hidePdfAction && (
+                    <button
+                        type="button"
+                        onClick={handleDownloadPdfClick}
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-xl transition-all duration-300 hover:-translate-y-0.5 font-black text-[11px] uppercase tracking-wider border border-amber-300/40"
+                        aria-label="Get 2026 TP Map & Price PDF"
+                    >
+                        <FileText className="h-3.5 w-3.5 shrink-0" />
+                        <span>Get 2026 TP Maps & Price PDF</span>
+                    </button>
+                )}
 
                 {/* Direct Call Button */}
                 <a
