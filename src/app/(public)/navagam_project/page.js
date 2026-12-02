@@ -240,6 +240,33 @@ const HERO_PREVIEWS = [
   },
 ];
 
+const PROJECT_VISUALS = [
+  {
+    title: "Property Overview",
+    image: "/images/navagam/property-overview.png",
+    alt: "Property overview presentation visual for Navagam Aero Vista",
+    description: "Brochure overview of the Navagam parcels. The verified revenue-area reconciliation is shown in the project facts below.",
+    pdfTitle: "Mangalam Aero Vista — Official Project Brochure (11 pp.)",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796213268/dholera/pdfs/Mangalam_Aero_Vista_Brochure.pdf",
+  },
+  {
+    title: "Open Plot Location",
+    image: "/images/navagam/open-plot-location.png",
+    alt: "Aerial location illustration highlighting the Navagam land parcel",
+    description: "Site-location visual from the supplied project materials. Refer to the survey records for official parcel boundaries.",
+    pdfTitle: "DILR Total Station Mapni Sheet (Sr. 32 & 38)",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206822/dholera/pdfs/Navagam_32_38_Mapni_fym1ym.pdf",
+  },
+  {
+    title: "Proposed Plot Layout",
+    image: "/images/navagam/proposed-plot-layout.png",
+    alt: "Proposed plot layout and amenity plan for Navagam Aero Vista",
+    description: "A cropped layout visual from the supplied image set. Plot dimensions and area allocations are available in the linked area table.",
+    pdfTitle: "Master Plot Area Table (Sr. No. 32 & 38)",
+    pdf: "https://res.cloudinary.com/dhf36t4vw/image/upload/v1796206881/dholera/pdfs/AREA_TABLE_SR.NO.32_38_AT_NAVAGAM_AERO_VISTA_BY_GAIM_INFRA_03-08-2026_arx4yw.pdf",
+  },
+];
+
 const DOCUMENT_SCAN_PREVIEWS = [
   {
     title: "DILR Mapni Sheet — Sr. 32 & 38",
@@ -511,6 +538,55 @@ export default function NavagamProjectPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visual-highlights" className="py-10 sm:py-12 bg-slate-50 dark:bg-[#0B192C] border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+                Project Visual Highlights
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0B192C] dark:text-white mt-1">
+                Explore the Site, Property &amp; Proposed Layout
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                Selected visuals from the supplied project materials. Brochure illustrations may show rounded marketing figures; use the linked source records for official survey and area details.
+              </p>
+            </div>
+            <a
+              href="#documents"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-orange-500 text-white text-sm font-bold transition-colors"
+            >
+              Browse 16 Source PDFs
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PROJECT_VISUALS.map((visual) => (
+              <article key={visual.title} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 sm:p-4">
+                <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <Image
+                    src={visual.image}
+                    alt={visual.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="text-base font-bold text-[#0B192C] dark:text-white mt-3">{visual.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{visual.description}</p>
+                <button
+                  type="button"
+                  onClick={() => setModalDoc({ title: visual.pdfTitle, file: visual.pdf })}
+                  className="min-h-[44px] mt-3 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0B192C] dark:text-white text-sm font-bold hover:border-[#0B192C] dark:hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] transition-colors"
+                >
+                  Open Supporting PDF
+                </button>
+              </article>
+            ))}
           </div>
         </div>
       </section>

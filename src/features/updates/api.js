@@ -1,11 +1,9 @@
 import { API_BASE_URL } from"@/lib/api";
-import { getBlogSlug, getNumericBlogId, slugifyBlogTitle } from "@/lib/blogSlug";
 
-export async function getUpdates(search, lang, audience = "web") {
-  const params = new URLSearchParams();
-  if (search) params.append("search", search);
-  if (lang) params.append("lang", lang);
-  if (audience) params.append("audience", audience);
+export async function getUpdates(search, lang) {
+ const params = new URLSearchParams();
+ if (search) params.append("search", search);
+ if (lang) params.append("lang", lang);
  
  const query = params.toString() ?`?${params.toString()}` :"";
  const res = await fetch(`${API_BASE_URL}/updates${query}`, {
@@ -21,10 +19,9 @@ export async function getUpdates(search, lang, audience = "web") {
  return Array.isArray(data) ? data : [];
 }
 
-export async function getUpdateById(id, lang, audience = "web") {
-  const query = lang ?`?lang=${lang}` :"";
-  const audienceQuery = audience ? `${query ? "&" : "?"}audience=${audience}` : "";
-  const res = await fetch(`${API_BASE_URL}/updates/${id}${query}${audienceQuery}`, {
+export async function getUpdateById(id, lang) {
+ const query = lang ?`?lang=${lang}` :"";
+  const res = await fetch(`${API_BASE_URL}/updates/${id}${query}`, {
     cache: "no-store",
   });
 
@@ -38,23 +35,4 @@ export async function getUpdateById(id, lang, audience = "web") {
  // But usually /updates/:id returns a single object.
  const data = await res.json();
  return data;
-}
-
-export async function getUpdateByRouteKey(routeKey, lang, audience = "web") {
-  const numericId = getNumericBlogId(routeKey);
-  if (numericId) {
-    const byId = await getUpdateById(numericId, lang, audience);
-    if (byId) return byId;
-  }
-
-  const normalizedKey = slugifyBlogTitle(routeKey);
-  const cleanSlugWithoutId = slugifyBlogTitle(routeKey.replace(/^(\d+)-/, ""));
-  const updates = await getUpdates(undefined, lang, audience);
-  const match = updates.find((update) => {
-    const updateSlug = getBlogSlug(update);
-    return updateSlug === normalizedKey || updateSlug === cleanSlugWithoutId || update.slug === cleanSlugWithoutId;
-  });
-  if (!match?.id) return null;
-
-  return getUpdateById(match.id, lang, audience);
 }

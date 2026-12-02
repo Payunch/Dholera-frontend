@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { API_BASE_URL } from '@/lib/api';
 import { setCookie, getCookie } from '@/utils/cookies';
-import { shouldTrackAnalytics } from '@/lib/webAnalytics';
 
 // Global singletons to prevent multiple component mounts from spamming APIs
 let globalHasCheckedVisitor = false;
@@ -50,14 +49,14 @@ const getBrowserFingerprint = () => {
 
 export const useVisitorTracking = () => {
   const pathname = usePathname();
-  const isadminPath = pathname.startsWith('/admin');
+  const isAdminPath = pathname.startsWith('/admin');
 
   const [sessionId, setSessionId] = useState(null);
   const [fingerprint, setFingerprint] = useState(null);
 
   // Initialize fingerprint and session once
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath || !shouldTrackAnalytics()) return;
+    if (typeof window === 'undefined' || isAdminPath) return;
 
     let nextSessionId = getCookie('visitorSessionId');
     let nextFingerprint = getCookie('visitorFingerprint');
@@ -75,11 +74,11 @@ export const useVisitorTracking = () => {
     setSessionId(nextSessionId);
     setFingerprint(nextFingerprint);
 
-  }, [isadminPath]);
+  }, [isAdminPath]);
 
   // Check visitor status once per fingerprint
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath || !fingerprint || !shouldTrackAnalytics()) return;
+    if (typeof window === 'undefined' || isAdminPath || !fingerprint) return;
     if (globalHasCheckedVisitor) return;
 
     const checkReturning = async () => {
@@ -110,11 +109,11 @@ export const useVisitorTracking = () => {
     };
 
     checkReturning();
-  }, [fingerprint, isadminPath]);
+  }, [fingerprint, isAdminPath]);
 
   // Handle active page tracking and interval polling
   useEffect(() => {
-    if (typeof window === 'undefined' || isadminPath || !shouldTrackAnalytics()) return;
+    if (typeof window === 'undefined' || isAdminPath) return;
     if (globalHasStartedTracker) return; // Only run one global interval
 
     globalHasStartedTracker = true;
@@ -141,7 +140,7 @@ export const useVisitorTracking = () => {
       // We don't clear the global tracker on unmount of one component
       // so it runs cleanly across the entire app lifecycle
     };
-  }, [isadminPath]);
+  }, [isAdminPath]);
 
   return { sessionId, fingerprint };
 };

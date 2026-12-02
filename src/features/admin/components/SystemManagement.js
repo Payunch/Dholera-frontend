@@ -11,8 +11,7 @@ import {
  AlertCircle,
  CheckCircle2,
  Loader2,
- UploadCloud,
- Database
+ UploadCloud
 } from'lucide-react';
 import { API_BASE_URL, apiClient } from'@/lib/api';
 import { fetchCsrfToken } from"@/utils/csrf";
@@ -37,46 +36,6 @@ export const SystemManagement = () => {
  setStatus({ type:'success', message:'System backup generated and downloaded successfully.' });
  } catch (err) {
  setStatus({ type:'error', message:'Failed to generate backup file.' });
- } finally {
- setLoading(false);
- }
- };
-
- const handleSqliteBackup = async () => {
- try {
- setLoading(true);
- const res = await apiClient.get('/admin/backup/sqlite', { responseType: 'blob' });
- const blob = new Blob([res.data]);
- const url = window.URL.createObjectURL(blob);
- const a = document.createElement('a');
- a.href = url;
- a.download = `database_live_${new Date().toISOString().split('T')[0]}.sqlite`;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setStatus({ type:'success', message:'SQLite Database downloaded successfully.' });
- } catch (err) {
- setStatus({ type:'error', message:'Failed to download SQLite Database.' });
- } finally {
- setLoading(false);
- }
- };
-
- const handleExportLeads = async () => {
- try {
- setLoading(true);
- const res = await apiClient.get('/leads/export', { responseType: 'blob' });
- const url = window.URL.createObjectURL(new Blob([res.data]));
- const a = document.createElement('a');
- a.href = url;
- a.download = `leads_export_${new Date().toISOString().split('T')[0]}.xlsx`;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setStatus({ type: 'success', message: 'Leads exported successfully.' });
- } catch (err) {
- console.error(err);
- setStatus({ type: 'error', message: 'Failed to export leads.' });
  } finally {
  setLoading(false);
  }
@@ -171,7 +130,7 @@ export const SystemManagement = () => {
  </div>
  <div className="relative z-10">
  <h2 className="text-4xl font-black uppercase tracking-tighter">System <span className="text-orange-500 italic">Integrity</span></h2>
- <p className="text-slate-500 dark:text-slate-400 font-medium max-w-lg mt-4 uppercase tracking-[0.2em] text-[10px]">administrative portability, local resource synchronization, and disaster recovery tools.</p>
+ <p className="text-slate-500 dark:text-slate-400 font-medium max-w-lg mt-4 uppercase tracking-[0.2em] text-[10px]">Administrative portability, local resource synchronization, and disaster recovery tools.</p>
  </div>
  </div>
 
@@ -185,24 +144,14 @@ export const SystemManagement = () => {
  <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Full System Backup</h3>
  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Download a complete JSON snapshot of all leads, purchases, updates, and system logs.</p>
  </div>
- <div className="mt-10 flex flex-col gap-3">
  <button 
  onClick={handleBackup}
  disabled={loading}
- className="w-full py-4 rounded-2xl bg-blue-600 text-white text-xs font-black uppercase tracking-widest transition-all hover:bg-blue-700 shadow-xl shadow-blue-600/10 dark:shadow-blue-600/60 flex items-center justify-center gap-3"
+ className="mt-10 w-full py-4 rounded-2xl bg-blue-600 text-white text-xs font-black uppercase tracking-widest transition-all hover:bg-blue-700 shadow-xl shadow-blue-600/10 dark:shadow-blue-600/60 flex items-center justify-center gap-3"
  >
  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CloudDownload className="h-4 w-4" />}
- Generate JSON Snapshot
+ Generate Snapshot
  </button>
- <button 
- onClick={handleSqliteBackup}
- disabled={loading}
- className="w-full py-4 rounded-2xl bg-indigo-600 text-white text-xs font-black uppercase tracking-widest transition-all hover:bg-indigo-700 shadow-xl shadow-indigo-600/10 dark:shadow-indigo-600/60 flex items-center justify-center gap-3"
- >
- {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Database className="h-4 w-4" />}
- Download SQLite DB
- </button>
- </div>
  </div>
 
  {/* Restore Card */}
@@ -261,14 +210,32 @@ export const SystemManagement = () => {
  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Export all lead contact information and technical dossiers to a Microsoft Excel file.</p>
  </div>
  <button 
- onClick={handleExportLeads}
- disabled={loading}
+ onClick={() => window.open(`${API_BASE_URL}/analytics/export-leads`,'_blank')}
  className="mt-10 w-full py-4 rounded-2xl bg-purple-600 text-white text-xs font-black uppercase tracking-widest transition-all hover:bg-purple-700 shadow-xl shadow-purple-600/10 dark:shadow-purple-600/60 flex items-center justify-center gap-3"
  >
- {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CloudDownload className="h-4 w-4" />}
+ <CloudDownload className="h-4 w-4" />
  Export Leads to Excel
  </button>
  </div>
+
+  {/* Purge Leads Data */}
+  <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 p-10 shadow-xl flex flex-col justify-between group hover:border-red-200 dark:hover:border-red-900/30 transition-all">
+  <div>
+  <div className="h-16 w-16 rounded-3xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-8 group-hover:scale-110 transition-transform">
+  <Trash2 className="h-8 w-8" />
+  </div>
+  <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Purge Test Leads</h3>
+  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Instantly wipe all leads and their associated activity logs. Use this to clear test data before launch.</p>
+  </div>
+  <button 
+  onClick={handlePurgeLeads}
+  disabled={loading}
+  className="mt-10 w-full py-4 rounded-2xl bg-red-600 text-white text-xs font-black uppercase tracking-widest transition-all hover:bg-red-700 shadow-xl shadow-red-600/10 dark:shadow-red-600/60 flex items-center justify-center gap-3"
+  >
+  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+  Clear Lead Data
+  </button>
+  </div>
  </div>
 
  </div>
