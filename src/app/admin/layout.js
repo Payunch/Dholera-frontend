@@ -29,7 +29,7 @@ export default function adminLayout({ children }) {
       {/* Sidebar (Menubar) */}
       <aside className={`bg-slate-900 text-white transition-all duration-300 ease-in-out ${sidebarOpen ? 'w-64' : 'w-20'} flex flex-col`}>
         <div className="h-16 flex items-center justify-between px-4 border-b border-slate-700 bg-slate-950">
-          {sidebarOpen && <span className="font-black text-xl tracking-widest text-blue-400">RITE MNG</span>}
+          {sidebarOpen && <span className="font-black text-xl tracking-widest text-blue-400">DP MNG</span>}
           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded hover:bg-slate-800 transition-colors">
             {sidebarOpen ? '◀' : '▶'}
           </button>

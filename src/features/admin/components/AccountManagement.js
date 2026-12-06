@@ -35,7 +35,7 @@ export function AccountManagement() {
             General Account Management
           </h2>
           <p className="text-xs font-semibold text-slate-400 mt-1">
-            Rite Mng Table Management, User Privileges, System Settings & Data Imports
+            DP Mng Table Management, User Privileges, System Settings & Data Imports
           </p>
         </div>
 
@@ -43,36 +43,32 @@ export function AccountManagement() {
         <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
           <button
             onClick={() => setSubTab("tblmng")}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
-              subTab === "tblmng" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${subTab === "tblmng" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
+              }`}
           >
             <Table className="h-4 w-4" />
-            Rite Mng
+            DP Mng
           </button>
           <button
             onClick={() => setSubTab("users")}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
-              subTab === "users" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${subTab === "users" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
+              }`}
           >
             <Users className="h-4 w-4" />
             Users
           </button>
           <button
             onClick={() => setSubTab("settings")}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
-              subTab === "settings" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${subTab === "settings" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
+              }`}
           >
             <Settings className="h-4 w-4" />
             Settings
           </button>
           <button
             onClick={() => setSubTab("import")}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
-              subTab === "import" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${subTab === "import" ? "bg-orange-600 text-white shadow-lg shadow-orange-600/30" : "text-slate-400 hover:text-white"
+              }`}
           >
             <Upload className="h-4 w-4" />
             Data Import
@@ -84,7 +80,7 @@ export function AccountManagement() {
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
         {subTab === "tblmng" && (
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Rite Table Management (MUI React JS)</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">DP Table Management (MUI React JS)</h3>
             <TableList title="Dynamic Account Tables" columns={sampleColumns} rows={sampleRows} />
           </div>
         )}

@@ -3,14 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-// MasterTable Component inspired by Rite Mng style
+// MasterTable Component inspired by DP Mng style
 // Supports: Axios, Loading State, Success/Error Messages, Adaptive Responsive Design
-export default function MasterTable({ 
-  title, 
-  apiEndpoint, 
-  columns, 
-  onEdit, 
-  onDelete 
+export default function MasterTable({
+  title,
+  apiEndpoint,
+  columns,
+  onEdit,
+  onDelete
 }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -51,17 +51,17 @@ export default function MasterTable({
       {/* Header Section */}
       <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <h2 className="text-xl font-bold text-slate-800 uppercase tracking-wider">{title}</h2>
-        
+
         <form onSubmit={handleSearch} className="flex w-full sm:w-auto">
-          <input 
-            type="text" 
-            placeholder="Search..." 
+          <input
+            type="text"
+            placeholder="Search..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="px-4 py-2 border border-slate-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64"
           />
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-lg transition-colors"
           >
             Search

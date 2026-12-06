@@ -183,7 +183,7 @@ class TableList extends Component {
           mb={2}
         >
           <Typography variant="h6" component="div">
-            {this.props.title || "Table Management (Rite Mng)"}
+            {this.props.title || "Table Management (DP Mng)"}
           </Typography>
           <Box>
             <Tooltip title="Toggle Search">
@@ -202,7 +202,7 @@ class TableList extends Component {
         </Box>
 
         <TableContainer sx={{ maxHeight: 600 }}>
-          <Table stickyHeader aria-label="rite table management">
+          <Table stickyHeader aria-label="DP table management">
             <TableHead>
               <TableRow>
                 {columns
