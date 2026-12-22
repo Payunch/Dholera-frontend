@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { HomeClient } from "./HomeClient";
 import { Translate } from "@/components/i18n/Translate";
@@ -57,12 +58,12 @@ export default async function HomePage({ searchParams }) {
           <li><Translate id="compliance_verification" /></li>
         </ul>
         <div className="mt-10 flex flex-wrap gap-4">
-          <a href="/projects" className="inline-flex items-center rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+          <Link href="/projects" className="inline-flex items-center rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
             <Translate id="view_verified_projects" fallback="View Verified Projects" />
-          </a>
-          <a href="/investment-guide" className="inline-flex items-center rounded-xl border-2 border-slate-200 px-6 py-3 font-semibold text-slate-900 transition-colors hover:border-slate-300 dark:border-slate-800 dark:text-white dark:hover:border-slate-700">
+          </Link>
+          <Link href="/investment-guide" className="inline-flex items-center rounded-xl border-2 border-slate-200 px-6 py-3 font-semibold text-slate-900 transition-colors hover:border-slate-300 dark:border-slate-800 dark:text-white dark:hover:border-slate-700">
             <Translate id="read_investment_guide" fallback="Read the Investment Guide" />
-          </a>
+          </Link>
         </div>
       </section>
     </div>

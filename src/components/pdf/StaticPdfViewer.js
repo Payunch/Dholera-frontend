@@ -14,11 +14,12 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/b
 
 export const StaticPdfViewer = ({ url }) => {
   const [numPages, setNumPages] = useState(1);
-  const [windowWidth, setWindowWidth] = useState(800);
+  const [windowWidth, setWindowWidth] = useState(() =>
+    typeof window !== 'undefined' ? Math.min(window.innerWidth - 64, 1200) : 800
+  );
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setWindowWidth(Math.min(window.innerWidth - 64, 1200));
       const handleResize = () => setWindowWidth(Math.min(window.innerWidth - 64, 1200));
       window.addEventListener('resize', handleResize);
       return () => window.removeEventListener('resize', handleResize);

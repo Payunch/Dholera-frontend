@@ -51,7 +51,21 @@ export function UpdatesManagement() {
  };
 
  React.useEffect(() => {
- loadUpdates();
+ let cancelled = false;
+ async function initUpdates() {
+ try {
+ const res = await apiClient.get("/updates?all=true");
+ if (!cancelled) setUpdates(Array.isArray(res.data) ? res.data : []);
+ } catch (err) {
+ console.error("Failed to load updates:", err);
+ } finally {
+ if (!cancelled) setLoading(false);
+ }
+ }
+ initUpdates();
+ return () => {
+ cancelled = true;
+ };
  }, []);
 
  const handleEdit = (update) => {

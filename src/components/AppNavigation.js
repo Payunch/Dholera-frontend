@@ -307,6 +307,8 @@ class AppNavigation extends Component {
 }
 // export default AppNavigation;
 
-export default (props) => (
+const AppNavigationWithMediaQuery = (props) => (
   <WithMediaQuery component={AppNavigation} {...props} />
 );
+
+export default AppNavigationWithMediaQuery;

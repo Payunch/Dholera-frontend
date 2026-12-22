@@ -7,7 +7,7 @@ import {
   mapStatetoProps,
   mapSetActiveMenu_MenuVisibility_ToProps,
 } from "../store/mapReduxProps";
-import { apiURL, fetchGeneralSetting } from "./api";
+import { apiURL, fetchGeneralSetting } from "./API";
 import { withRouter } from "../components/hoc/withRouter";
 import HOCVerifyIsUser from "../components/hoc/HOCVerifyIsUser";
 import HoCtToastContainer from "../components/hoc/HoCtToastContainer";
@@ -18,7 +18,7 @@ import {
 } from "../utils/SystemUtility";
 import readXlsxFile from "read-excel-file/browser";
 import TableList from "../components/custom-tool/TableList";
-import { fetchBillSetting, fetchImportDetails } from "./api";
+import { fetchBillSetting, fetchImportDetails } from "./API";
 import Progress from "./custom-tool/Progress";
 
 class ImportBankData extends Component {

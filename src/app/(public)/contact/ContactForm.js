@@ -16,22 +16,14 @@ export function ContactForm() {
  const { t } = useLanguage();
 
  const [formData, setFormData] = React.useState({ 
- name: "", 
- phone: "", 
+ name: null, 
+ phone: null, 
  email: "",
  notes: "" 
  });
 
- // Pre-fill form if lead is already verified
- React.useEffect(() => {
- if (verifiedLead) {
- setFormData(prev => ({
- ...prev,
- name: verifiedLead.name || prev.name,
- phone: verifiedLead.phone || prev.phone
- }));
- }
- }, [verifiedLead]);
+ const resolvedName = formData.name ?? verifiedLead?.name ?? "";
+ const resolvedPhone = formData.phone ?? verifiedLead?.phone ?? "";
 
  const [status, setStatus] = React.useState("idle");
  const [errorMessage, setErrorMessage] = React.useState("");
@@ -51,15 +43,15 @@ export function ContactForm() {
  const handleSubmit = async (e) => {
     e.preventDefault();
     const phoneRegex = /^[6-9]\d{9}$/;
-    if (!formData.name || !phoneRegex.test(formData.phone)) {
+    if (!resolvedName || !phoneRegex.test(resolvedPhone)) {
       setStatus("error");
-      setErrorMessage(!formData.name ? "Please enter your full name." : "Please enter a valid 10-digit mobile number.");
+      setErrorMessage(!resolvedName ? "Please enter your full name." : "Please enter a valid 10-digit mobile number.");
       return;
     }
 
     setStatus("loading");
-    const submittedName = formData.name.trim();
-    const submittedPhone = formData.phone.trim();
+    const submittedName = resolvedName.trim();
+    const submittedPhone = resolvedPhone.trim();
     const submittedEmail = formData.email.trim();
     const submittedNotes = formData.notes || "";
 
@@ -147,7 +139,7 @@ export function ContactForm() {
  type="text" 
  placeholder={t('full_name')} 
  required 
- value={formData.name}
+ value={resolvedName}
  onChange={(e) => setFormData({...formData, name: e.target.value})}
  className="w-full pl-12 pr-5 py-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all"
  />
@@ -163,12 +155,12 @@ export function ContactForm() {
  required 
  pattern="[0-9]{10}"
  maxLength={10}
- value={formData.phone}
+ value={resolvedPhone}
  onChange={handlePhoneChange}
- className={`w-full pl-12 pr-5 py-4 rounded-xl bg-white dark:bg-slate-950 border ${formData.phone.length > 0 && formData.phone.length < 10 ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'} text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all`}
+ className={`w-full pl-12 pr-5 py-4 rounded-xl bg-white dark:bg-slate-950 border ${resolvedPhone.length > 0 && resolvedPhone.length < 10 ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'} text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all`}
  />
  </div>
- {formData.phone.length > 0 && formData.phone.length < 10 && (
+ {resolvedPhone.length > 0 && resolvedPhone.length < 10 && (
  <p className="text-[9px] font-bold text-red-500 uppercase tracking-widest ml-1 animate-pulse">
  {t('phone_too_short') || "MUST BE 10 DIGITS"}
  </p>

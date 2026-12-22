@@ -7,7 +7,7 @@ import {
   mapStatetoProps,
   mapSetActiveMenu_MenuVisibility_ToProps,
 } from "../store/mapReduxProps";
-import { apiURL, fetchGeneralSetting } from "./api";
+import { apiURL, fetchGeneralSetting } from "./API";
 import { withRouter } from "../components/hoc/withRouter";
 import HOCVerifyIsUser from "../components/hoc/HOCVerifyIsUser";
 import HoCtToastContainer from "../components/hoc/HoCtToastContainer";

@@ -13,7 +13,7 @@ import {
 import AlertResponsiveDialog from "./custom-tool/AlertResponsiveDialog";
 import HoCtToastContainer from "../components/hoc/HoCtToastContainer";
 import CtTextFieldPWD from "./custom-tool/CtTxtPWD";
-import { fetchUser } from "./api";
+import { fetchUser } from "./API";
 import HOCVerifyIsUser from "../components/hoc/HOCVerifyIsUser";
 import CtTxtNum from "./custom-tool/CtTxtNum";
 import CheckboxTree from "react-checkbox-tree";

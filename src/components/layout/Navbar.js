@@ -3,11 +3,31 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Languages, Sun, Moon, AlignLeft, Phone } from "lucide-react";
+import { ChevronDown, Languages, Sun, Moon, AlignLeft, Phone, UserCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SplitLogo } from "@/components/common/DynamicImages";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { SidebarDrawer } from "@/components/layout/SidebarDrawer";
+import { USER_TOKEN_STORAGE_KEY } from "@/lib/api";
+
+function subscribeUserAuth(callback) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener("dholera-user-auth-changed", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("dholera-user-auth-changed", callback);
+  };
+}
+
+function getUserAuthSnapshot() {
+  if (typeof window === "undefined") return false;
+  try {
+    return Boolean(window.localStorage.getItem(USER_TOKEN_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -15,6 +35,11 @@ export function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [isLangOpen, setIsLangOpen] = React.useState(false);
   const [isInsightsOpen, setIsInsightsOpen] = React.useState(false);
+  const hasUserToken = React.useSyncExternalStore(
+    subscribeUserAuth,
+    getUserAuthSnapshot,
+    () => false
+  );
 
   const primaryNavItems = [
     { label: t('nav_home') || 'Home', href: '/' },
@@ -103,8 +128,8 @@ export function Navbar() {
             </div>
 
             {/* MIDDLE SECTION: Single-row Clean Navigation with Intelligence Dropdown */}
-            <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-2 xl:px-4">
-              <nav className="flex items-center gap-0.5 lg:gap-1 xl:gap-2 2xl:gap-2.5 font-display">
+            <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 overflow-hidden px-2 xl:px-3">
+              <nav className="flex items-center gap-0.5 lg:gap-1 xl:gap-1.5 2xl:gap-2 font-display max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {primaryNavItems.slice(0, 5).map((item) => {
                   const active = isItemActive(item.href);
                   return (
@@ -247,15 +272,30 @@ export function Navbar() {
                 )}
               </div>
 
-              {/* Direct Call Button */}
+              {/* Direct Call Button (2xl+ to prevent xl navbar crowding; number is always in top banner) */}
               <a
                 href="tel:+918200448270"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-white text-[9.5px] font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-600/20 shrink-0"
+                className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-white text-[9.5px] font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-600/20 shrink-0"
                 aria-label="Call Land Advisor"
               >
                 <Phone className="h-3 w-3 fill-current" />
                 <span>+91 82004 48270</span>
               </a>
+
+              {/* Investor Portal / My Account */}
+              <Link
+                href="/account"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-[9px] md:text-[9.5px] font-black uppercase tracking-wider transition-all shrink-0 border",
+                  isItemActive("/account")
+                    ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white shadow-sm"
+                    : "bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400"
+                )}
+              >
+                <UserCheck className="h-3 w-3 text-orange-600 dark:text-orange-400" />
+                <span className="hidden sm:inline">{hasUserToken ? "My Account" : "Investor Portal"}</span>
+                <span className="sm:hidden">{hasUserToken ? "Account" : "Portal"}</span>
+              </Link>
 
               {/* Contact Us */}
               <Link

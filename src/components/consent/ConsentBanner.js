@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from"react";
-import { setCookie, getCookie } from"@/utils/cookies";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { setCookie, getCookie } from "@/utils/cookies";
 
-
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
 const CONSENT_STORAGE_KEY ="analytics_consent_choice";
 const OPEN_CONSENT_EVENT ="open-consent-banner";
@@ -24,10 +26,15 @@ function updateGoogleConsent(choice) {
 }
 
 export default function ConsentBanner() {
- const [isVisible, setIsVisible] = useState(false);
- const [mounted, setMounted] = useState(false);
+ const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
+ const [overrideVisible, setOverrideVisible] = useState(null);
  const [statusMessage, setStatusMessage] = useState(null);
  const feedbackTimerRef = useRef(null);
+
+ const storedChoice = mounted ? getCookie(CONSENT_STORAGE_KEY) : null;
+ const isVisible = overrideVisible !== null
+   ? overrideVisible
+   : (mounted && storedChoice !== "accepted" && storedChoice !== "rejected");
 
  const clearFeedbackTimer = () => {
  if (feedbackTimerRef.current) {
@@ -37,18 +44,12 @@ export default function ConsentBanner() {
  };
 
  useEffect(() => {
- setMounted(true);
- const storedChoice = getCookie(CONSENT_STORAGE_KEY);
- 
- // Only show if no choice has been made
- if (storedChoice !=="accepted" && storedChoice !=="rejected") {
- setIsVisible(true);
+ if (!mounted) return;
+ const choice = getCookie(CONSENT_STORAGE_KEY);
+ if (choice ==="accepted" || choice ==="rejected") {
+ updateGoogleConsent(choice);
  }
-
- if (storedChoice ==="accepted" || storedChoice ==="rejected") {
- updateGoogleConsent(storedChoice);
- }
- }, []);
+ }, [mounted]);
 
  useEffect(() => {
  return () => {
@@ -57,7 +58,7 @@ export default function ConsentBanner() {
  }, []);
 
  useEffect(() => {
- const handleOpenBanner = () => setIsVisible(true);
+ const handleOpenBanner = () => setOverrideVisible(true);
 
  window.addEventListener(OPEN_CONSENT_EVENT, handleOpenBanner);
 
@@ -71,7 +72,7 @@ export default function ConsentBanner() {
  updateGoogleConsent(choice);
  clearFeedbackTimer();
  setStatusMessage(choice ==="accepted" ?"Preferences saved. Analytics enabled." :"Preferences saved. Analytics disabled.");
- setIsVisible(false);
+ setOverrideVisible(false);
 
  feedbackTimerRef.current = window.setTimeout(() => {
  setStatusMessage(null);

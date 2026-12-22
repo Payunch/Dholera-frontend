@@ -28,28 +28,31 @@ export default function ProjectsPage() {
     { label: t('industrial'), key: "Industrial" }
   ];
 
-  const fetchProjects = useCallback(async () => {
-    try {
-      const response = await apiClient.get("/content/projects");
-      const backendProjects = response.data || [];
-      const merged = [...backendProjects];
-      staticProjects.forEach(sp => {
-        if (!merged.find(bp => bp.slug === sp.slug)) {
-          merged.push(sp);
-        }
-      });
-      setProjects(merged);
-    } catch (err) {
-      console.error("Failed to fetch projects:", err);
-      setProjects(staticProjects);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchProjects();
-  }, [fetchProjects]);
+    let cancelled = false;
+    async function loadProjects() {
+      try {
+        const response = await apiClient.get("/content/projects");
+        const backendProjects = response.data || [];
+        const merged = [...backendProjects];
+        staticProjects.forEach(sp => {
+          if (!merged.find(bp => bp.slug === sp.slug)) {
+            merged.push(sp);
+          }
+        });
+        if (!cancelled) setProjects(merged);
+      } catch (err) {
+        console.error("Failed to fetch projects:", err);
+        if (!cancelled) setProjects(staticProjects);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadProjects();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Safe translation with fallback to project data
   const getProjectText = (key, fallback) => {

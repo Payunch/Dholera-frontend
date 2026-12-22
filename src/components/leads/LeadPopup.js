@@ -74,15 +74,17 @@ export const LeadPopup = ({
   }, []);
 
   // Auto-close on verifiedLead availability
+  const effectiveStep = verifiedLead ? 'success' : step;
+
   useEffect(() => {
-    if (verifiedLead && step !== 'success') {
-      setStep('success');
-      setTimeout(() => {
+    if (verifiedLead) {
+      const timer = setTimeout(() => {
         setOpen(false);
         if (onClose) onClose();
       }, 1000);
+      return () => clearTimeout(timer);
     }
-  }, [verifiedLead, step, onClose]);
+  }, [verifiedLead, onClose]);
 
   const initRecaptcha = () => {
     if (!auth || recaptchaVerifierRef.current) return;
@@ -240,19 +242,19 @@ export const LeadPopup = ({
             </div>
             
             <div>
-              {step === 'details' && (compulsory || showCountdown) && (
+              {effectiveStep === 'details' && (compulsory || showCountdown) && (
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/50 bg-orange-500/20 px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#FF7A00] mb-6 animate-pulse shadow-[0_0_15px_rgba(255,122,0,0.3)]">
                   {t('exclusive_10_day_offer')}
                 </div>
               )}
               <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white mb-3">
-                {step === 'success' ? t('access_granted') || 'Access Granted' : (step === 'otp' ? t('verify_code') : (title || t('start_here')))}
+                {effectiveStep === 'success' ? t('access_granted') || 'Access Granted' : (effectiveStep === 'otp' ? t('verify_code') : (title || t('start_here')))}
               </h2>
               <p className="text-[10px] md:text-xs font-bold text-slate-300 dark:text-slate-400 uppercase tracking-widest leading-relaxed">
-                {step === 'otp' ? t('enter_verification_code') : (subtitle || t('verify_desc'))}
+                {effectiveStep === 'otp' ? t('enter_verification_code') : (subtitle || t('verify_desc'))}
               </p>
               
-              {step === 'details' && (compulsory || showCountdown) && timeLeft && (
+              {effectiveStep === 'details' && (compulsory || showCountdown) && timeLeft && (
                 <>
                   <div className="mt-8 flex justify-center md:justify-start gap-3">
                     {[
@@ -285,7 +287,7 @@ export const LeadPopup = ({
               </div>
             )}
 
-          {step === 'details' && (
+          {effectiveStep === 'details' && (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div className="relative">
                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
@@ -329,7 +331,7 @@ export const LeadPopup = ({
             </form>
           )}
 
-          {step === 'otp' && (
+          {effectiveStep === 'otp' && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div className="text-center mb-4">
                 <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
@@ -382,7 +384,7 @@ export const LeadPopup = ({
             </form>
           )}
 
-          {step === 'success' && (
+          {effectiveStep === 'success' && (
             <div className="flex flex-col items-center py-6 space-y-6 animate-in fade-in zoom-in-90 duration-500">
               <div className="h-24 w-24 rounded-full bg-green-500/10 dark:bg-green-950/30 flex items-center justify-center text-green-400 border border-green-500/20">
                 <CheckCircle2 className="h-12 w-12" />

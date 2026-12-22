@@ -92,7 +92,7 @@ export function BlogPopupTrigger({ blogTitle = "Dholera Investment Update" }) {
             onClick={handleClose}
             className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors border-0 bg-transparent outline-none cursor-pointer"
           >
-            I'll continue reading first
+            I&apos;ll continue reading first
           </button>
         </div>
       </div>

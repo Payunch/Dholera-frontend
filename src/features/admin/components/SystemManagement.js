@@ -15,6 +15,7 @@ import {
 } from'lucide-react';
 import { API_BASE_URL, apiClient } from'@/lib/api';
 import { fetchCsrfToken } from"@/utils/csrf";
+import { cn } from"@/lib/utils";
 export const SystemManagement = () => {
  const [loading, setLoading] = useState(false);
  const [status, setStatus] = useState(null);
@@ -188,7 +189,7 @@ export const SystemManagement = () => {
  <RefreshCcw className="h-8 w-8" />
  </div>
  <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">PDF Intelligence Sync</h3>
- <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Automatically scan server'uploads' folder and register new PDF files into the database.</p>
+ <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Automatically scan server &apos;uploads&apos; folder and register new PDF files into the database.</p>
  </div>
  <button 
  onClick={handleSyncPdfs}

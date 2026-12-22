@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, useRef, useSyncExternalStore } from 'react';
 import { X, FileText, Loader2, Lock, ShieldCheck, ExternalLink, AlertCircle, ArrowRight, Download } from 'lucide-react';
 import { API_BASE_URL, SITE_BASE_URL, apiClient } from '@/lib/api';
 import { getCookie } from '@/utils/cookies';
@@ -17,23 +17,33 @@ import { ZoomIn, ZoomOut, Maximize } from 'lucide-react';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
+function detectClientData() {
+  if (typeof window === 'undefined') {
+    return { token: '', fingerprint: '', leadPhone: 'ENTER MOBILE NO', isMobile: false };
+  }
+  const token = getCookie('lead_token') || '';
+  const fingerprint = getCookie('visitorFingerprint') || '';
+  const leadPhone = getCookie('lead_phone') || 'ENTER MOBILE NO';
+  const isMobile =
+    typeof navigator !== 'undefined' &&
+    (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 0 && /Macintosh/i.test(navigator.userAgent)));
+  return { token, fingerprint, leadPhone, isMobile };
+}
 
 export const SecurePdfViewer = ({ pdfId, onClose, refreshToken, initialType = 'view' }) => {
   const { t } = useLanguage();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
   const [blobUrl, setBlobUrl] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [requiresPayment, setRequiresPayment] = useState(false);
   const [showVerifyPopup, setShowVerifyPopup] = useState(false);
-
-  const [clientData, setClientData] = useState({
-    token: '',
-    fingerprint: '',
-    leadPhone: 'ENTER MOBILE NO',
-    isMobile: false
-  });
+  const [clientData] = useState(detectClientData);
 
   const [numPages, setNumPages] = useState(1);
 
@@ -89,27 +99,10 @@ export const SecurePdfViewer = ({ pdfId, onClose, refreshToken, initialType = 'v
   }, [pdfId]);
 
   useEffect(() => {
-    setMounted(true);
-    const token = getCookie('lead_token') || '';
-    const fingerprint = getCookie('visitorFingerprint') || '';
-    const leadPhone = getCookie('lead_phone') || 'ENTER MOBILE NO';
-
-    const checkMobile = () => {
-      if (typeof navigator === 'undefined') return false;
-      return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
-        (navigator.maxTouchPoints > 0 && /Macintosh/i.test(navigator.userAgent));
-    };
-
-    setClientData({
-      token,
-      fingerprint,
-      leadPhone,
-      isMobile: checkMobile()
-    });
-
-    // Initial fetch
     if (pdfId) {
-      fetchPdf();
+      queueMicrotask(() => {
+        fetchPdf();
+      });
     }
   }, [pdfId, fetchPdf]);
 
@@ -140,7 +133,9 @@ export const SecurePdfViewer = ({ pdfId, onClose, refreshToken, initialType = 'v
 
   useEffect(() => {
     if (refreshToken && mounted && pdfId) {
-      fetchPdf();
+      queueMicrotask(() => {
+        fetchPdf();
+      });
     }
   }, [refreshToken, mounted, pdfId, fetchPdf]);
 

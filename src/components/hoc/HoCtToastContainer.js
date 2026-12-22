@@ -219,7 +219,7 @@ const HoCtToastContainer = (CtToast) => {
     }
   };
 
-  return (props) => {
+  const WrappedToastContainer = (props) => {
     return (
       <div className="ToastContainer">
         <CtToast
@@ -234,6 +234,8 @@ const HoCtToastContainer = (CtToast) => {
       </div>
     );
   };
+  WrappedToastContainer.displayName = "HoCtToastContainer";
+  return WrappedToastContainer;
 };
 
 export default HoCtToastContainer;

@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from"react";
+import React, { useState, useMemo, useSyncExternalStore } from"react";
 import { X, ShieldCheck, Copy, Check, Loader2, ArrowRight } from"lucide-react";
 import { QRCodeSVG } from"qrcode.react";
 
-
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
 export const UpiQrModal = ({
  upiId,
@@ -15,7 +17,7 @@ export const UpiQrModal = ({
  onVerifyUtr
 }) => {
  const [copied, setCopied] = useState(false);
- const [mounted, setMounted] = useState(false);
+ const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
  const [count, setCount] = useState(1);
  const [utr, setUtr] = useState("");
  const [isVerifying, setIsVerifying] = useState(false);
@@ -32,10 +34,6 @@ export const UpiQrModal = ({
  params.set('cu','INR');
  return`upi://pay?${params.toString()}`;
  }, [upiId, merchantName, totalAmount]);
-
- useEffect(() => {
- setMounted(true);
- }, []);
 
  const handleCopy = () => {
  navigator.clipboard.writeText(upiId);

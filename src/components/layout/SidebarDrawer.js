@@ -1,20 +1,45 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  X, Home, Map, FileText, ShieldCheck, Grid, Plane, 
-  Construction, Sparkles, Users, PhoneCall, 
-  Languages, Sun, Moon, Smartphone, ChevronRight, Calculator, Landmark
+import {
+  X, Home, Map, FileText, ShieldCheck, Grid, Plane,
+  Construction, Sparkles, Users, PhoneCall,
+  Sun, Moon, Smartphone, ChevronRight, Calculator, Landmark, UserCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { SplitLogo } from "@/components/common/DynamicImages";
+import { USER_TOKEN_STORAGE_KEY } from "@/lib/api";
+
+function subscribeUserAuth(callback) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener("dholera-user-auth-changed", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("dholera-user-auth-changed", callback);
+  };
+}
+
+function getUserAuthSnapshot() {
+  if (typeof window === "undefined") return false;
+  try {
+    return Boolean(window.localStorage.getItem(USER_TOKEN_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
 
 export function SidebarDrawer({ isOpen, onClose }) {
   const pathname = usePathname();
   const { lang, setLang, t, theme, toggleTheme } = useLanguage();
+  const hasUserToken = useSyncExternalStore(
+    subscribeUserAuth,
+    getUserAuthSnapshot,
+    () => false
+  );
 
   // Close on Escape key
   useEffect(() => {
@@ -40,6 +65,7 @@ export function SidebarDrawer({ isOpen, onClose }) {
   }, [isOpen]);
 
   const navItems = [
+    { label: hasUserToken ? "My Account" : "Investor Portal", href: "/account", icon: UserCheck },
     { label: t("nav_home"), href: "/", icon: Home },
     { label: t("nav_blogs"), href: "/blogs", icon: Sparkles },
     { label: t("nav_tp_maps"), href: "/tp-maps", icon: Map },
@@ -66,24 +92,24 @@ export function SidebarDrawer({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-[200] flex justify-start">
       {/* Backdrop */}
-      <div 
+      <div
         className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-300"
         onClick={onClose}
       />
 
       {/* Drawer Container */}
-      <aside 
+      <aside
         className={cn(
           "relative z-10 flex h-full w-[310px] sm:w-[340px] flex-col border-r border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl transition-transform duration-300 animate-in slide-in-from-left font-sans"
         )}
       >
-        {/* Header - Matching Flutter SideMenu Header */}
+        {/* Header */}
         <div className="p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
           <div className="flex items-center justify-between mb-4">
             <Link href="/" onClick={onClose} className="flex items-center gap-2">
               <SplitLogo height={38} isFull={false} />
             </Link>
-            <button 
+            <button
               onClick={onClose}
               className="p-2 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all"
               aria-label="Close menu"
@@ -93,19 +119,24 @@ export function SidebarDrawer({ isOpen, onClose }) {
           </div>
 
           {/* Platform Portal Header Card */}
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/20 dark:bg-orange-950/30 dark:border-orange-500/30">
+          <Link
+            href="/account"
+            onClick={onClose}
+            className="flex items-center gap-3 p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/20 dark:bg-orange-950/30 dark:border-orange-500/30 hover:border-orange-500 transition-all"
+          >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-white font-black text-xs shadow-md shadow-orange-600/30">
               SIR
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-black text-slate-900 dark:text-white truncate uppercase tracking-tight">
-                Dholera Smart City
+                {hasUserToken ? "Investor Workspace" : "Dholera Smart City"}
               </p>
               <p className="text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest">
-                Independent Platform
+                {hasUserToken ? "Open My Account" : "Sign In / Join Portal"}
               </p>
             </div>
-          </div>
+            <ChevronRight className="h-4 w-4 text-orange-600 shrink-0" />
+          </Link>
         </div>
 
         {/* Navigation Items List */}
@@ -115,10 +146,10 @@ export function SidebarDrawer({ isOpen, onClose }) {
           </p>
 
           {navItems.map((item) => {
-            const isActive = item.href === "/" 
-              ? pathname === "/" 
-              : pathname.startsWith(item.href.split('?')[0]);
-            
+            const isActive = item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href.split("?")[0]);
+
             const Icon = item.icon;
 
             return (
@@ -157,7 +188,7 @@ export function SidebarDrawer({ isOpen, onClose }) {
                 Dholera Mobile App
               </h4>
               <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
-                Access exclusive GIS map layers, offline PDFs & instant push alerts.
+                Access exclusive GIS map layers, offline PDFs &amp; instant push alerts.
               </p>
               <Link
                 href="/download"
@@ -179,8 +210,8 @@ export function SidebarDrawer({ isOpen, onClose }) {
               onClick={toggleTheme}
               className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider transition-all hover:border-orange-500"
             >
-              {theme === 'light' ? <Sun className="h-4 w-4 text-orange-500" /> : <Moon className="h-4 w-4 text-amber-400" />}
-              <span>{theme === 'light' ? 'Light Mode' : 'Dark Mode'}</span>
+              {theme === "light" ? <Sun className="h-4 w-4 text-orange-500" /> : <Moon className="h-4 w-4 text-amber-400" />}
+              <span>{theme === "light" ? "Light Mode" : "Dark Mode"}</span>
             </button>
           </div>
 
@@ -192,13 +223,13 @@ export function SidebarDrawer({ isOpen, onClose }) {
             <div className="flex gap-1">
               {languages.map((l) => {
                 let currentPath = pathname;
-                if (currentPath.startsWith('/hi/') || currentPath === '/hi') {
-                  currentPath = currentPath.replace(/^\/hi/, '') || '/';
-                } else if (currentPath.startsWith('/gu/') || currentPath === '/gu') {
-                  currentPath = currentPath.replace(/^\/gu/, '') || '/';
+                if (currentPath.startsWith("/hi/") || currentPath === "/hi") {
+                  currentPath = currentPath.replace(/^\/hi/, "") || "/";
+                } else if (currentPath.startsWith("/gu/") || currentPath === "/gu") {
+                  currentPath = currentPath.replace(/^\/gu/, "") || "/";
                 }
-                const localizedPath = l.code === 'en' ? currentPath : `/${l.code}${currentPath === '/' ? '' : currentPath}`;
-                
+                const localizedPath = l.code === "en" ? currentPath : `/${l.code}${currentPath === "/" ? "" : currentPath}`;
+
                 return (
                   <Link
                     key={l.code}

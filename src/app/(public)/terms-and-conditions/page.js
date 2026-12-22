@@ -69,7 +69,7 @@ export default function TermsAndConditions() {
   <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">7. User-Generated Content & Safe Harbor</h2>
   <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
   <p>
-  <strong>Safe Harbor Protection:</strong> The Dholera Platform acts strictly as a neutral hosting provider and intermediary under the Digital Millennium Copyright Act (DMCA) and equivalent global laws ("Safe Harbor"). Users (including dealers, agents, and the general public) are solely responsible for the legality, accuracy, and ownership of any content, listings, or information they upload, share, or transmit through our platform.
+  <strong>Safe Harbor Protection:</strong> The Dholera Platform acts strictly as a neutral hosting provider and intermediary under the Digital Millennium Copyright Act (DMCA) and equivalent global laws (&quot;Safe Harbor&quot;). Users (including dealers, agents, and the general public) are solely responsible for the legality, accuracy, and ownership of any content, listings, or information they upload, share, or transmit through our platform.
   </p>
   <p>
   The platform, its creators, and administrators strictly disclaim any and all liability for fraudulent, illegal, or misused information uploaded by third parties. We do not endorse or verify the legal standing of user-generated claims. We reserve the right to remove or moderate content at our discretion without prior notice.
@@ -80,7 +80,7 @@ export default function TermsAndConditions() {
   <section>
   <h2 className="text-2xl font-black uppercase mb-4 text-slate-900 dark:text-white">8. Indemnification</h2>
   <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-  You agree to indemnify, defend, and hold harmless the Dholera Platform, its owners, developers, and affiliates from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms or your use of the platform, including but not limited to, your User Contributions and any use of the platform's content, services, and products.
+  You agree to indemnify, defend, and hold harmless the Dholera Platform, its owners, developers, and affiliates from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys&apos; fees) arising out of or relating to your violation of these Terms or your use of the platform, including but not limited to, your User Contributions and any use of the platform&apos;s content, services, and products.
   </p>
   </section>
   </div>

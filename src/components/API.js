@@ -1,3 +1,5 @@
+import axios from "axios";
+
 export const apiURL = process.env.REACT_APP_API_URL;
 
 export const apiTransportURL = apiURL + "Transport/";
@@ -8,7 +10,7 @@ export const apiFarmerURL = apiURL + "Farmer/";
 
 export const loginPath = "./";
 
-const axios = require("axios");
+// legacy axios import replaced by top-level ES import
 const axiosInstance = axios.create({
   baseURL: apiURL,
 });

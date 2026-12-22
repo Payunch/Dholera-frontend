@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { fetchUser, loginPath } from "../components/api";
+import { fetchUser, loginPath } from "../components/API";
 import { toast } from "react-toastify";
 import { setMenuPrivileges } from "../utils/MenuUtility";
 
@@ -60,12 +60,14 @@ const HOCVerifyIsUser = (UserArea) => {
     localStorage.removeItem("UI");
   };
 
-  return (props) => {
+  const WrappedVerifyUser = (props) => {
     return (
       <div className="UserArea">
         <UserArea {...props} verifyUserID={verifyUserID} />
       </div>
     );
   };
+  WrappedVerifyUser.displayName = "HOCVerifyIsUser";
+  return WrappedVerifyUser;
 };
 export default HOCVerifyIsUser;

@@ -31,7 +31,23 @@ export function CommentSection({ updateId }) {
 
 
   useEffect(() => {
-    fetchComments();
+    let cancelled = false;
+    async function initComments() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/comments/${updateId}`);
+        if (res.ok) {
+          const payload = await res.json();
+          const loadedComments = payload.data || payload || [];
+          if (!cancelled) setComments(loadedComments);
+        }
+      } catch (err) {
+        console.error("Failed to fetch comments", err);
+      }
+    }
+    initComments();
+    return () => {
+      cancelled = true;
+    };
   }, [updateId]);
 
   const handleSubmit = async (e) => {

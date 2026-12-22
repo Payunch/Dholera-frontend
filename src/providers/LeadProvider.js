@@ -37,7 +37,7 @@ export const LeadProvider = ({ children }) => {
  useEffect(() => {
  // DO NOT run lead verification on admin pages to avoid state loops
  if (isadminPath) {
- setLoading(false);
+ queueMicrotask(() => setLoading(false));
  return;
  }
 

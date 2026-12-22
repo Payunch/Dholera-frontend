@@ -63,8 +63,32 @@ export const EmailMarketingPanel = () => {
   }, []);
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let cancelled = false;
+    async function initData() {
+      try {
+        const [audRes, campRes] = await Promise.all([
+          fetch(`${API_BASE_URL}/email-marketing/audience`, { credentials: 'include' }),
+          fetch(`${API_BASE_URL}/email-marketing/campaigns`, { credentials: 'include' }),
+        ]);
+        const audData = await audRes.json();
+        const campData = await campRes.json();
+        if (!cancelled && audData.success) {
+          setAudience({ counts: audData.counts, preview: audData.preview || [] });
+        }
+        if (!cancelled && campData.success) {
+          setCampaigns(campData.campaigns || []);
+        }
+      } catch (err) {
+        console.error('Failed to load mail marketing data:', err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    initData();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSendTest = async (e) => {
     e.preventDefault();

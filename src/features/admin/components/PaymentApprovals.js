@@ -6,10 +6,6 @@ import { API_BASE_URL } from'@/lib/api';
 import { fetchCsrfToken } from"@/utils/csrf";
 import { cn } from"@/lib/utils";
 
-;
- items;
-}
-
 export const PaymentApprovals = () => {
  const [records, setRecords] = useState([]);
  const [loading, setLoading] = useState(true);
@@ -28,9 +24,24 @@ export const PaymentApprovals = () => {
  };
 
  useEffect(() => {
- fetchRecords();
+ let cancelled = false;
+ async function loadInitial() {
+ try {
+ const res = await fetch(`${API_BASE_URL}/payment/admin/pending`, { credentials:'include' });
+ const data = await res.json();
+ if (!cancelled) setRecords(Array.isArray(data) ? data : []);
+ } catch (err) {
+ console.error('Fetch records error:', err);
+ } finally {
+ if (!cancelled) setLoading(false);
+ }
+ }
+ loadInitial();
  const interval = setInterval(fetchRecords, 30000); // Live sync history
- return () => clearInterval(interval);
+ return () => {
+ cancelled = true;
+ clearInterval(interval);
+ };
  }, []);
 
  const handleApprove = async (txnId) => {

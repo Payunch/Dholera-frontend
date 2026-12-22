@@ -35,21 +35,21 @@ export function HomeClient({ recentUpdates }) {
   const { t } = useLanguage();
   const { verifiedLead } = useLead();
   const { variant: heroCtaVariant, trackConversion: trackHeroCtaConversion } = useABTest("hero_cta_copy_v1", ["A", "B"]);
-  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  // Site Visit Form State
-  const [visitForm, setVisitForm] = React.useState({ name: "", phone: "", date: tomorrow });
-  const [visitError, setVisitError] = React.useState("");
+  const [dateWindow] = React.useState(() => {
+    const now = Date.now();
+    return {
+      today: new Date(now).toISOString().split('T')[0],
+      tomorrow: new Date(now + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+      nextWeek: new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    };
+  });
+  const { today, tomorrow, nextWeek } = dateWindow;
 
-  // Pre-fill form if lead is already verified
-  React.useEffect(() => {
-    if (verifiedLead) {
-      setVisitForm(prev => ({
-        ...prev,
-        name: verifiedLead.name || prev.name,
-        phone: verifiedLead.phone || prev.phone
-      }));
-    }
-  }, [verifiedLead]);
+  // Site Visit Form State
+  const [visitForm, setVisitForm] = React.useState(() => ({ name: null, phone: null, date: tomorrow }));
+  const [visitError, setVisitError] = React.useState("");
+  const resolvedVisitName = visitForm.name ?? verifiedLead?.name ?? "";
+  const resolvedVisitPhone = visitForm.phone ?? verifiedLead?.phone ?? "";
   const [visitStatus, setVisitFormStatus] = React.useState("idle");
   const [hoveredGrid, setHoveredGrid] = React.useState(null);
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
@@ -68,9 +68,6 @@ export function HomeClient({ recentUpdates }) {
     return () => clearInterval(timer);
   }, []);
 
-  const today = new Date().toISOString().split('T')[0];
-  const nextWeek = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-
   const handlePhoneChange = (e) => {
     const val = e.target.value.replace(/\D/g, '').slice(0, 10);
     setVisitForm({ ...visitForm, phone: val });
@@ -83,9 +80,9 @@ export function HomeClient({ recentUpdates }) {
   const handleVisitSubmit = async (e) => {
     e.preventDefault();
     const phoneRegex = /^[6-9]\d{9}$/;
-    if (!visitForm.name || !phoneRegex.test(visitForm.phone)) {
+    if (!resolvedVisitName || !phoneRegex.test(resolvedVisitPhone)) {
       setVisitFormStatus("error");
-      setVisitError(!visitForm.name ? "Please enter your full name." : "Please enter a valid 10-digit mobile number.");
+      setVisitError(!resolvedVisitName ? "Please enter your full name." : "Please enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -104,7 +101,9 @@ export function HomeClient({ recentUpdates }) {
     try {
       const attribution = getLeadAttributionPayload("organic");
       await apiClient.post("/leads", {
-        ...visitForm,
+        name: resolvedVisitName,
+        phone: resolvedVisitPhone,
+        date: visitForm.date,
         source: "Website Site Visit Request",
         ...attribution,
         notes: `Requested site visit for: ${visitForm.date}`
@@ -113,15 +112,15 @@ export function HomeClient({ recentUpdates }) {
       
       // Track conversion ONLY after confirmed backend persistence
       trackFormSubmission({
-        name: visitForm.name,
-        phone: visitForm.phone,
+        name: resolvedVisitName,
+        phone: resolvedVisitPhone,
         source: "home_page_site_visit",
         property_name: "Site Visit Request",
         investor_type: "Physical Visit Request",
       });
       trackHeroCtaConversion("home_site_visit_submit");
 
-      const targetUrl = `/thank-you/home?name=${encodeURIComponent(visitForm.name)}&date=${encodeURIComponent(visitForm.date)}`;
+      const targetUrl = `/thank-you/home?name=${encodeURIComponent(resolvedVisitName)}&date=${encodeURIComponent(visitForm.date)}`;
       setVisitForm({ name: "", phone: "", date: tomorrow });
       router.push(targetUrl);
     } catch (err) {
@@ -504,7 +503,7 @@ export function HomeClient({ recentUpdates }) {
                         type="text"
                         placeholder={t('full_name')}
                         required
-                        value={visitForm.name}
+                        value={resolvedVisitName}
                         onChange={(e) => setVisitForm({ ...visitForm, name: e.target.value })}
                         className="w-full px-5 py-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all"
                       />
@@ -517,11 +516,11 @@ export function HomeClient({ recentUpdates }) {
                         required
                         pattern="[0-9]{10}"
                         maxLength={10}
-                        value={visitForm.phone}
+                        value={resolvedVisitPhone}
                         onChange={handlePhoneChange}
-                        className={`w-full px-5 py-4 rounded-xl bg-white dark:bg-slate-950 border ${visitForm.phone.length > 0 && visitForm.phone.length < 10 ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'} text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all`}
+                        className={`w-full px-5 py-4 rounded-xl bg-white dark:bg-slate-950 border ${resolvedVisitPhone.length > 0 && resolvedVisitPhone.length < 10 ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'} text-xs font-bold uppercase tracking-widest placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] transition-all`}
                       />
-                      {visitForm.phone.length > 0 && visitForm.phone.length < 10 && (
+                      {resolvedVisitPhone.length > 0 && resolvedVisitPhone.length < 10 && (
                         <p className="text-[9px] font-bold text-red-500 uppercase tracking-widest ml-1 animate-pulse">
                           {t('phone_too_short') || "MUST BE 10 DIGITS"}
                         </p>
@@ -544,7 +543,7 @@ export function HomeClient({ recentUpdates }) {
                     </div>
                     <button
                       type="submit"
-                      disabled={visitStatus === 'loading' || visitForm.phone.length !== 10}
+                      disabled={visitStatus === 'loading' || resolvedVisitPhone.length !== 10}
                       className="w-full h-14 mt-4 rounded-xl bg-[#FF7A00] text-white text-xs font-black uppercase tracking-[0.2em] hover:bg-orange-600 disabled:bg-slate-700 disabled:text-slate-400 transition-all shadow-xl shadow-orange-600/10 flex items-center justify-center active:scale-95"
                     >
                       {visitStatus === 'loading' ? (

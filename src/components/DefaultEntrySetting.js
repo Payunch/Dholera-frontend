@@ -18,7 +18,7 @@ import { CtCmb } from "./custom-tool/CtCmb";
 import { CtTxtAmt } from "./custom-tool/CtTxtAmt";
 import HoCtToastContainer from "../components/hoc/HoCtToastContainer";
 import HOCVerifyIsUser from "../components/hoc/HOCVerifyIsUser";
-import { fetchDefaultEntrySetting } from "./api";
+import { fetchDefaultEntrySetting } from "./API";
 import { getRowData } from "../utils/SystemUtility";
 
 class DefaultEntrySetting extends Component {

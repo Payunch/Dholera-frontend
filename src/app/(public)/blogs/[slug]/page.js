@@ -183,7 +183,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
 
   const expectedSlug = getBlogSlug(update);
   if (slug !== expectedSlug) {
-    permanentRedirect(`${require("@/lib/blogSlug").getBlogPath(update)}${audience === "app" ? "?audience=app" : ""}`);
+    permanentRedirect(`${getBlogPath(update)}${audience === "app" ? "?audience=app" : ""}`);
   }
 
   const DEFAULT_FALLBACK_IMG = "https://res.cloudinary.com/dhf36t4vw/image/upload/v1794806547/dholera/images/dholera-expressway-land-2026-corridor-cover-nov16.jpg";

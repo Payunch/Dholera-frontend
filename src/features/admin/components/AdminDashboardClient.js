@@ -26,7 +26,7 @@ import { EmailMarketingPanel } from "./EmailMarketingPanel";
 import { SystemManagement } from "./SystemManagement";
 import { cn } from"@/lib/utils";
 import { apiClient, API_BASE_URL } from"@/lib/api";
-import { fetchCsrfToken } from "@/utils/csrf";
+import { fetchCsrfToken, clearCsrfCache } from "@/utils/csrf";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Sun, Moon } from "lucide-react";
 
@@ -34,7 +34,7 @@ import { AccountManagement } from "./AccountManagement";
 
 
 
-export function adminDashboardClient({ initialLeads, initialWaStats }) {
+export function AdminDashboardClient({ initialLeads, initialWaStats }) {
  const router = useRouter();
   const [activeTab, setActiveTab] = React.useState(0);
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
@@ -54,10 +54,12 @@ export function adminDashboardClient({ initialLeads, initialWaStats }) {
  if (isLoggingOut) return;
  setIsLoggingOut(true);
  try {
- await apiClient.post("/auth/logout");
+ const csrf = await fetchCsrfToken();
+ await apiClient.post("/auth/logout", {}, { headers: csrf ? { "X-CSRF-Token": csrf } : {} });
  } catch (err) {
  console.error("admin logout failed:", err);
  } finally {
+ clearCsrfCache();
  window.location.href ="/admin/login";
  }
  };

@@ -18,14 +18,14 @@ export default function MasterTable({
   const [success, setSuccess] = useState(null);
   const [search, setSearch] = useState('');
 
-  const fetchData = async () => {
+  const fetchData = async (currentSearch = search) => {
     setLoading(true);
     setError(null);
     try {
       const token = localStorage.getItem('adminToken') || '';
       const response = await axios.get(apiEndpoint, {
         headers: { Authorization: `Bearer ${token}` },
-        params: { search }
+        params: { search: currentSearch }
       });
       // Handle standard response formats { data: [] } or just []
       setData(response.data?.data || response.data || []);
@@ -38,8 +38,31 @@ export default function MasterTable({
   };
 
   useEffect(() => {
-    fetchData();
-  }, [apiEndpoint]); // Re-fetch if endpoint changes
+    let cancelled = false;
+    async function loadInitial() {
+      try {
+        const token = localStorage.getItem('adminToken') || '';
+        const response = await axios.get(apiEndpoint, {
+          headers: { Authorization: `Bearer ${token}` },
+          params: { search: '' }
+        });
+        if (!cancelled) {
+          setData(response.data?.data || response.data || []);
+          setError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.response?.data?.error || 'Failed to fetch data from server.');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadInitial();
+    return () => {
+      cancelled = true;
+    };
+  }, [apiEndpoint]);
 
   const handleSearch = (e) => {
     e.preventDefault();

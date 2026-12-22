@@ -100,20 +100,23 @@ export default function TpMapsPage() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedScheme, setSelectedScheme] = useState(DEFAULT_TP_SCHEMES[0]);
 
-  const fetchMaps = useCallback(async () => {
-    try {
-      const response = await apiClient.get("/content/tp-maps");
-      if (Array.isArray(response.data) && response.data.length > 0) {
-        setTpList(response.data);
-      }
-    } catch (err) {
-      console.error("Failed to fetch TP Maps:", err);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchMaps();
-  }, [fetchMaps]);
+    let cancelled = false;
+    async function loadMaps() {
+      try {
+        const response = await apiClient.get("/content/tp-maps");
+        if (!cancelled && Array.isArray(response.data) && response.data.length > 0) {
+          setTpList(response.data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch TP Maps:", err);
+      }
+    }
+    loadMaps();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filters = ["All", "Activation Area", "Residential", "Industrial", "Logistics"];
 

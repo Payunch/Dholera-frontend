@@ -60,8 +60,25 @@ export const AbTestingInsights = () => {
   }, []);
 
   useEffect(() => {
-    loadResults(false);
-  }, [loadResults]);
+    let cancelled = false;
+    async function initResults() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/analytics/ab-results`, { credentials: 'include' });
+        const data = await res.json();
+        if (!cancelled && data.success && Array.isArray(data.experiments)) {
+          setExperiments(data.experiments);
+        }
+      } catch (err) {
+        console.error('Failed to load A/B experiment results:', err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    initResults();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   if (loading) {
     return (

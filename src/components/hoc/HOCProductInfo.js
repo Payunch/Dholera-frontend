@@ -23,7 +23,7 @@ const HOCProductInfo = (ProductInfoLoader) => {
         setProductInfo(ProductInfo, true)
     }
 
-    return (props) => {
+    const WrappedProductInfo = (props) => {
         return (
             <div className='ProductInfoLoader'>
                 <ProductInfoLoader
@@ -33,5 +33,7 @@ const HOCProductInfo = (ProductInfoLoader) => {
             </div>
         )
     }
+    WrappedProductInfo.displayName = 'HOCProductInfo';
+    return WrappedProductInfo;
 }
 export default HOCProductInfo

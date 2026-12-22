@@ -12,7 +12,7 @@ import {
 } from "../store/mapReduxProps";
 import { Box, Grid } from "@mui/material";
 import HOCVerifyIsUser from "../components/hoc/HOCVerifyIsUser";
-import { fetchBillSetting } from "./api";
+import { fetchBillSetting } from "./API";
 import HoCtToastContainer from "../components/hoc/HoCtToastContainer";
 import { Delete, Edit } from "@mui/icons-material";
 import AlertResponsiveDialog from "./custom-tool/AlertResponsiveDialog";

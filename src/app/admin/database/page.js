@@ -1,8 +1,8 @@
 "use client";
-import React from 'react';
-import { DatabaseExplorer } from '@/features/admin/components/DatabaseExplorer';
+import React from "react";
+import { DatabaseExplorer } from "@/features/admin/components/DatabaseExplorer";
 
-export default function adminDatabasePage() {
+export default function AdminDatabasePage() {
   return (
     <div className="w-full">
       <div className="mb-6">

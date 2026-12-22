@@ -35,8 +35,11 @@ export function AnalyticsProvider({ children }) {
 
     // 2. Track returning visitor vs new visitor (Exp 5)
     const session = recordVisitorSession();
-    setVisitorSession(session);
-    setPreferences(getUserPreferences());
+    const userPrefs = getUserPreferences();
+    queueMicrotask(() => {
+      setVisitorSession(session);
+      setPreferences(userPrefs);
+    });
 
     // 3. Measure Page Load Speed (Exp 2)
     if (document.readyState === "complete") {
@@ -156,7 +159,8 @@ export function useABTest(experimentName, variants = ["A", "B"]) {
   const [variant, setVariant] = useState(variants[0] || "A");
 
   useEffect(() => {
-    setVariant(resolveVariant(experimentName, variants));
+    const resolved = resolveVariant(experimentName, variants);
+    queueMicrotask(() => setVariant(resolved));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [experimentName]);
 

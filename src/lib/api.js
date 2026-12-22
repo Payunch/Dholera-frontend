@@ -1,7 +1,7 @@
-import axios from"axios";
-import { getCookie } from"@/utils/cookies";
+import axios from "axios";
+import { getCookie } from "@/utils/cookies";
 
-const trimTrailingSlash = (value) => value.replace(/\/+$/,"");
+const trimTrailingSlash = (value) => value.replace(/\/+$/, "");
 
 const resolveApiBaseUrl = () => {
  const envValue =
@@ -20,53 +20,94 @@ const resolveApiBaseUrl = () => {
 };
 
 export const API_BASE_URL = resolveApiBaseUrl();
-export const SITE_BASE_URL = API_BASE_URL.replace(/\/api$/,"");
+export const SITE_BASE_URL = API_BASE_URL.replace(/\/api$/, "");
+
+export const USER_TOKEN_STORAGE_KEY = "dholera_user_token";
+
+export function getStoredUserToken() {
+  if (typeof window === "undefined") return "";
+  try {
+    return window.localStorage.getItem(USER_TOKEN_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function setStoredUserToken(token) {
+  if (typeof window === "undefined") return;
+  try {
+    if (token) {
+      window.localStorage.setItem(USER_TOKEN_STORAGE_KEY, token);
+      window.dispatchEvent(new Event("dholera-user-auth-changed"));
+    } else {
+      window.localStorage.removeItem(USER_TOKEN_STORAGE_KEY);
+      window.dispatchEvent(new Event("dholera-user-auth-changed"));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export const apiClient = axios.create({
  baseURL: API_BASE_URL,
  withCredentials: true,
- timeout: 6000,
+ timeout: 8000,
  headers: {
-"Content-Type":"application/json",
+  "Content-Type": "application/json",
  },
 });
+
+function setHeader(headers, name, value) {
+  if (!headers) return;
+  if (typeof headers.set === "function") {
+    headers.set(name, value);
+  } else {
+    headers[name] = value;
+  }
+}
+
+function getHeader(headers, name) {
+  if (!headers) return undefined;
+  if (typeof headers.get === "function") {
+    return headers.get(name);
+  }
+  return headers[name];
+}
 
 // ROADMAP PHASE 6 APP CHECK SHIELD
 apiClient.interceptors.request.use(async (config) => {
   // If data is FormData, ensure Content-Type is multipart/form-data so Axios attaches boundary properly
   if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
-    if (config.headers?.set) {
-      config.headers.set('Content-Type', 'multipart/form-data');
-    } else if (config.headers) {
-      config.headers['Content-Type'] = 'multipart/form-data';
+    setHeader(config.headers, 'Content-Type', 'multipart/form-data');
+  }
+
+  // 1. Attach isolated User JWT vs Lead Token without cross-role collision
+  if (typeof window !== "undefined") {
+    const requestUrl = config.url || "";
+    const isAdminRoute = window.location.pathname.startsWith('/admin');
+    const isApiAdminRequest = requestUrl.includes('/admin/') || requestUrl.includes('/auth/') || isAdminRoute;
+    const isUserAuthEndpoint = requestUrl.includes('/user-auth/');
+    const isPreferencesEndpoint = requestUrl.includes('/preferences/');
+    const hasAuth = Boolean(getHeader(config.headers, 'Authorization'));
+
+    if (!isApiAdminRequest && !hasAuth) {
+      const userToken = getStoredUserToken();
+      if (isUserAuthEndpoint) {
+        // Never leak lead_token into /user-auth/* endpoints
+        if (userToken) {
+          setHeader(config.headers, 'Authorization', userToken.startsWith('Bearer ') ? userToken : `Bearer ${userToken}`);
+        }
+      } else if (isPreferencesEndpoint && userToken) {
+        setHeader(config.headers, 'Authorization', userToken.startsWith('Bearer ') ? userToken : `Bearer ${userToken}`);
+      } else {
+        const leadToken = getCookie('lead_token');
+        if (leadToken) {
+          const finalToken = leadToken.startsWith('Bearer') ? leadToken : `Bearer ${leadToken}`;
+          setHeader(config.headers, 'Authorization', finalToken);
+        }
+      }
     }
   }
- // 1. Attach Lead Token if present in browser (ONLY for non-admin requests)
- if (typeof window !=="undefined") {
- const requestUrl = config.url || "";
- 
- // Identify if the TARGET is an admin API or if we are on an AUTH request
- const isApiadminRequest = requestUrl.includes('/admin/') || (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin'));
- const isAuthRequest = requestUrl.includes('/auth/');
- 
- // We attach lead_token to any request that is NOT an admin task and NOT an auth task.
- // This ensures public syncs (like language preferences) work even if the user is on an admin page.
- if (!isApiadminRequest && !isAuthRequest) {
- const leadToken = getCookie('lead_token');
- 
- // Use config.headers.get/set for Axios 1.x compatibility
- const hasAuth = config.headers.get ? config.headers.get('Authorization') : config.headers['Authorization'];
- 
- if (leadToken && !hasAuth) {
- const finalToken = leadToken.startsWith('Bearer') ? leadToken :`Bearer ${leadToken}`;
- if (config.headers.set) {
- config.headers.set('Authorization', finalToken);
- } else {
- config.headers['Authorization'] = finalToken;
- }
- }
- }
- }
 
   // 2. Attach App Check token in the browser environment
   if (typeof window !== "undefined") {
@@ -87,7 +128,7 @@ apiClient.interceptors.request.use(async (config) => {
           
           const tokenResult = await Promise.race([tokenPromise, timeoutPromise]);
           if (tokenResult?.token) {
-            config.headers['X-Firebase-AppCheck'] = tokenResult.token;
+            setHeader(config.headers, 'X-Firebase-AppCheck', tokenResult.token);
           }
         } else {
           console.warn('[App Check] getAppCheck or getToken function resolved as undefined from import.');
@@ -101,32 +142,27 @@ apiClient.interceptors.request.use(async (config) => {
  return config;
 });
 
-// Interceptor for handling errors (e.g., redirect to login on 401)
+// Interceptor for handling errors (strictly redirect ONLY admin operations to /admin/login)
 apiClient.interceptors.response.use(
  (response) => response,
  (error) => {
- if (typeof window !=="undefined") {
+ if (typeof window !== "undefined") {
  const pathname = window.location.pathname;
- const requestUrl = error.config?.url ||"";
+ const requestUrl = error.config?.url || "";
  
- // Determine if this is an administrative request
- const isadminTask = pathname.startsWith('/admin') || 
+ // Determine if this is an administrative request (never redirect /user-auth/* or public pages)
+ const isAdminTask = pathname.startsWith('/admin') || 
  requestUrl.includes('/admin/') || 
  requestUrl.includes('/auth/login');
 
- if (isadminTask && (error.response?.status === 401 || error.response?.status === 403)) {
- const isLoginPage = pathname ==="/admin/login";
+ if (isAdminTask && (error.response?.status === 401 || error.response?.status === 403)) {
+ const isLoginPage = pathname === "/admin/login";
  if (!isLoginPage) {
- // Delay redirect slightly to ensure backend'Set-Cookie' (clearCookie) is processed
  setTimeout(() => {
- window.location.href ="/admin/login";
+ window.location.href = "/admin/login";
  }, 300);
  }
  }
- 
- // For non-admin tasks (like PDF viewing), we do NOT redirect.
- // The individual components (e.g., SecurePdfViewer) handle 401/403 errors
- // by showing the appropriate user-login or payment UI.
  }
  return Promise.reject(error);
  }

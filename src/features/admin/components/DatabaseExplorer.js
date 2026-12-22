@@ -42,7 +42,22 @@ export const DatabaseExplorer = () => {
  };
 
  useEffect(() => {
- fetchTables();
+ let cancelled = false;
+ async function initTables() {
+ try {
+ const res = await fetch(`${API_BASE_URL}/admin/db/tables`, { credentials:'include' });
+ const list = await res.json();
+ if (!cancelled) setTables(Array.isArray(list) ? list : []);
+ } catch (err) {
+ console.error('Fetch tables failed', err);
+ } finally {
+ if (!cancelled) setLoading(false);
+ }
+ }
+ initTables();
+ return () => {
+ cancelled = true;
+ };
  }, []);
 
  const filteredData = data.filter(row => 

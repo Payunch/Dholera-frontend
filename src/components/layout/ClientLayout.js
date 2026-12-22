@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect } from"react";
+import { useEffect } from "react";
 import * as React from "react";
-import { usePathname, useSearchParams } from"next/navigation";
-import { Navbar } from"@/components/layout/Navbar";
-
+import { usePathname, useSearchParams } from "next/navigation";
+import { Navbar } from "@/components/layout/Navbar";
 import { captureTrafficAttribution } from "@/lib/webAnalytics";
+import { Footer } from "@/components/layout/Footer";
+import { ClientProviders } from "@/providers/ClientProviders";
+import { VisitorTracker } from "@/components/common/VisitorTracker";
+import ConsentBanner from "@/components/consent/ConsentBanner";
+import { LanguageGate } from "@/components/i18n/LanguageGate";
+import { FloatingActions } from "@/components/layout/FloatingActions";
+import LeadCaptureModal from "@/components/common/LeadCaptureModal";
 
 function UtmTracker() {
   const searchParams = useSearchParams();
@@ -15,7 +21,7 @@ function UtmTracker() {
       for (const key of keys) {
         const val = searchParams?.get(key);
         if (val) {
-          try { sessionStorage.setItem(`dholera_${key}`, val); } catch (_) {}
+          try { sessionStorage.setItem(`dholera_${key}`, val); } catch {}
         }
       }
       captureTrafficAttribution();
@@ -23,32 +29,21 @@ function UtmTracker() {
   }, [searchParams]);
   return null;
 }
-import { Footer } from"@/components/layout/Footer";
-import { ClientProviders } from"@/providers/ClientProviders";
-import { VisitorTracker } from"@/components/common/VisitorTracker";
-import ConsentBanner from"@/components/consent/ConsentBanner";
-import { LanguageGate } from"@/components/i18n/LanguageGate";
-import { FloatingActions } from"@/components/layout/FloatingActions";
-import LeadCaptureModal from "@/components/common/LeadCaptureModal";
-
-import { getCookie } from"@/utils/cookies";
 
 export default function ClientLayout({
  children,
 }) {
  const pathname = usePathname();
 
-  // Robust admin check-based + Cookie-based
-  const isadminPath = pathname?.startsWith('/admin');
+  // Enforce strict route-based role separation so ambient admin cookies never hide public UI
+  const isAdminPath = pathname?.startsWith('/admin');
   const isLandingPath = pathname === '/landing' || pathname?.startsWith('/landing/');
   const isNavagamProjectPath = pathname === '/navagam_project';
-  const hasadminCookie = typeof window !=="undefined" && (getCookie('admin_access_token') || getCookie('admin_refresh_token'));
-  const isActuallyadmin = isadminPath || hasadminCookie;
 
  useEffect(() => {
   import("bootstrap/dist/js/bootstrap.bundle.min.js");
 
-  if (typeof window !=="undefined" &&"serviceWorker" in navigator) {
+  if (typeof window !== "undefined" && "serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then((registrations) => {
   for (const registration of registrations) {
   registration.unregister();
@@ -57,11 +52,11 @@ export default function ClientLayout({
   }
   }, []);
 
- // Return clean layout for admin
- if (isActuallyadmin) {
+ // Return isolated layout strictly for /admin routes
+ if (isAdminPath) {
  return (
  <ClientProviders>
- <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+ <div className="min-h-screen bg-slate-950 text-slate-100">
  {children}
  </div>
  </ClientProviders>

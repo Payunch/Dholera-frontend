@@ -25,7 +25,7 @@ export default function BlogPost() {
 
         <article className="prose prose-lg dark:prose-invert max-w-none space-y-6">
           <p className="text-xl leading-relaxed">
-            The real estate landscape in India is undergoing a monumental shift, and at the epicenter of this transformation is Dholera Special Investment Region (SIR). Touted 's first platinum-rated greenfield smart city, Dholera is no longer just a blueprint on paper—it is rapidly becoming a reality. For savvy real estate investors, 2026 marks a critical window of opportunity.
+            The real estate landscape in India is undergoing a monumental shift, and at the epicenter of this transformation is Dholera Special Investment Region (SIR). Touted as India&apos;s first platinum-rated greenfield smart city, Dholera is no longer just a blueprint on paper—it is rapidly becoming a reality. For savvy real estate investors, 2026 marks a critical window of opportunity.
           </p>
 
           <p className="text-lg leading-relaxed">
@@ -34,7 +34,7 @@ export default function BlogPost() {
 
           <img src="/images/blogs/1.1.jpg" alt="Dholera Investment Destination" className="w-full rounded-xl shadow-lg my-8" />
 
-          <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">The Vision Behind India's Largest Smart City</h2>
+          <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">The Vision Behind India&apos;s Largest Smart City</h2>
           <p className="text-lg leading-relaxed">
             To understand the investment potential of Dholera, you must first understand the scale of the project. Spanning an astonishing 920 square kilometers, Dholera SIR is larger than Singapore and twice the size of Mumbai. It is a key node on the ambitious Delhi-Mumbai Industrial Corridor (DMIC), designed to be a global manufacturing and trading hub.
           </p>
@@ -49,7 +49,7 @@ export default function BlogPost() {
             One of the most critical factors investors look for is government stability and support. Dholera SIR enjoys unparalleled backing from both the State Government of Gujarat and the Central Government of India.
           </p>
           <p className="text-lg leading-relaxed">
-            The project is governed by the Dholera Special Investment Region Development Authority (DSIRDA), which ensures a single-window clearance system for businesses and investors. This eliminates the bureaucratic red tape that often plagues real estate transactions in India. Furthermore, the government has already injected thousands of crores into the trunk infrastructure, sending a clear signal to private investors that the state is deeply committed to the city's success.
+            The project is governed by the Dholera Special Investment Region Development Authority (DSIRDA), which ensures a single-window clearance system for businesses and investors. This eliminates the bureaucratic red tape that often plagues real estate transactions in India. Furthermore, the government has already injected thousands of crores into the trunk infrastructure, sending a clear signal to private investors that the state is deeply committed to the city&apos;s success.
           </p>
           <p className="text-lg leading-relaxed">
             When you invest in a government-backed initiative of this magnitude, the risk profile of your investment decreases significantly while the potential for high returns remains exceptionally high.

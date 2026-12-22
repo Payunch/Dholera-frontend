@@ -71,8 +71,10 @@ export const useVisitorTracking = () => {
       setCookie('visitorFingerprint', nextFingerprint, 365);
     }
 
-    setSessionId(nextSessionId);
-    setFingerprint(nextFingerprint);
+    queueMicrotask(() => {
+      setSessionId(nextSessionId);
+      setFingerprint(nextFingerprint);
+    });
 
   }, [isAdminPath]);
 
