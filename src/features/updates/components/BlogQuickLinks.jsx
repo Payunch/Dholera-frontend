@@ -56,9 +56,9 @@ export function BlogQuickLinks({ blogTitle = "Dholera Smart City Update" }) {
               <span className="text-[#FF7A00] text-xl sm:text-3xl font-black shrink-0 leading-none" aria-hidden="true">
                 →
               </span>
-              <h3 className="text-lg sm:text-2xl font-bold text-inherit m-0 inline">
+              <span className="text-lg sm:text-2xl font-bold text-inherit m-0 inline">
                 {item.title}
-              </h3>
+              </span>
             </span>
           );
 

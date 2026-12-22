@@ -180,6 +180,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/about",
+        destination: "/about-us",
+        permanent: true,
+      },
+      {
+        source: "/about-me",
+        destination: "/about-us",
+        permanent: true,
+      },
+      {
         source: "/blogs/ahmedabad-metro-phase-3-cleared-a-major-boost-for-dholera-airport-link",
         destination: "/blogs/ahmedabad-metro-phase-3-pib-clearance-boosting-connectivity-to-dholera-smart-city",
         permanent: true,

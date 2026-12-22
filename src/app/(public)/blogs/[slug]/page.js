@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ChevronLeft, Calendar, Share2, Clock, Lock, Smartphone } from "lucide-react";
+import { ChevronLeft, Calendar, Clock, Lock } from "lucide-react";
 import { format } from "date-fns";
 import { getUpdateByRouteKey, getUpdates } from "@/features/updates/api";
 import { ArticleBody } from "@/features/updates/components/ArticleBody";
@@ -34,9 +34,13 @@ export async function generateMetadata({ params, searchParams, explicitLang: pro
 
   const expectedSlug = getBlogSlug(update);
   const localizedPath = lang && lang !== 'en' ? `/${lang}/blogs/${expectedSlug}` : `/blogs/${expectedSlug}`;
+  const canonicalUrl = `${siteConfig.url}${localizedPath}`;
   const hasTranslation = lang && lang !== 'en' && Boolean(update.original_title);
   const resolvedTitle = hasTranslation ? update.title : (update.seoTitle || update.title);
-  const resolvedDescription = update.seoDescription || update.content.slice(0, 160).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const resolvedDescription = update.seoDescription || (update.content || "").slice(0, 160).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const titleMetadata = resolvedTitle && (resolvedTitle.length >= 45 || resolvedTitle.toLowerCase().includes("dholera platform"))
+    ? { absolute: resolvedTitle }
+    : resolvedTitle;
 
   const previousImages = (await parent).openGraph?.images || [];
   const DEFAULT_FALLBACK_IMG = "https://res.cloudinary.com/dhf36t4vw/image/upload/v1794806547/dholera/images/dholera-expressway-land-2026-corridor-cover-nov16.jpg";
@@ -54,33 +58,42 @@ export async function generateMetadata({ params, searchParams, explicitLang: pro
     imgSrc = (contentMatch && !contentMatch[1].includes("dholerahub.com")) ? contentMatch[1] : DEFAULT_FALLBACK_IMG;
   }
 
+  const imageAlt = update.imageAltText || resolvedTitle;
+  const ogImages = imgSrc
+    ? [{ url: imgSrc, width: 1200, height: 630, alt: imageAlt }, ...previousImages]
+    : previousImages;
+
   return {
-    title: resolvedTitle,
+    title: titleMetadata,
     description: resolvedDescription,
     alternates: { 
-      canonical: `https://www.dholeraplatform.com${localizedPath}`,
+      canonical: canonicalUrl,
       languages: {
-        'en': `https://www.dholeraplatform.com/blogs/${expectedSlug}`,
-        'gu': `https://www.dholeraplatform.com/gu/blogs/${expectedSlug}`,
-        'hi': `https://www.dholeraplatform.com/hi/blogs/${expectedSlug}`,
-        'x-default': `https://www.dholeraplatform.com/blogs/${expectedSlug}`,
+        'en': `${siteConfig.url}/blogs/${expectedSlug}`,
+        'gu': `${siteConfig.url}/gu/blogs/${expectedSlug}`,
+        'hi': `${siteConfig.url}/hi/blogs/${expectedSlug}`,
+        'x-default': `${siteConfig.url}/blogs/${expectedSlug}`,
       }
     },
-    authors: [{ name: "Naresh Gohel", url: "/author/naresh-gohel" }],
-    keywords: update.seoKeywords || "Dholera, Real Estate, Investment",
+    authors: [{ name: update.author || "Naresh Gohel", url: "/author/naresh-gohel" }],
+    keywords: update.seoKeywords || update.tags || "Dholera, Real Estate, Investment",
     openGraph: {
       title: resolvedTitle,
       description: resolvedDescription,
-      images: imgSrc ? [imgSrc, ...previousImages] : previousImages,
+      url: canonicalUrl,
+      siteName: siteConfig.name,
+      locale: lang === "gu" ? "gu_IN" : lang === "hi" ? "hi_IN" : "en_IN",
+      images: ogImages,
       type: "article",
       publishedTime: update.publishedAt || update.createdAt,
-      authors: ["Naresh Gohel"],
+      modifiedTime: update.updatedAt || update.publishedAt || update.createdAt,
+      authors: [update.author || "Naresh Gohel"],
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
       description: resolvedDescription,
-      images: imgSrc ? [imgSrc] : [],
+      images: imgSrc ? [{ url: imgSrc, alt: imageAlt }] : [],
     }
   };
 }
@@ -203,16 +216,32 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
   const imgPos = update.imagePosition || "top";
   const catColor = CATEGORY_COLORS[update.category] || CATEGORY_COLORS.General;
   const publishedAt = update.publishedAt || update.createdAt;
-  const localizedPath = (lang && lang !== "en") ? `/${lang}/blogs/${expectedSlug}` : `/blogs/${expectedSlug}`;
+  const langPrefix = (lang && lang !== "en") ? `/${lang}` : "";
+  const localizedPath = `${langPrefix}/blogs/${expectedSlug}`;
+  const hasTranslation = Boolean(lang && lang !== "en" && update.original_title);
+  const resolvedHeadline = hasTranslation ? update.title : (update.seoTitle || update.title);
+  const resolvedDescription = update.seoDescription || (update.content || "").slice(0, 160).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const plainText = (update.content || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
+  const homeBreadcrumbName = lang === "hi" ? "मुख्य पृष्ठ" : lang === "gu" ? "મુખ્ય પૃષ્ઠ" : "Home";
+  const blogsBreadcrumbName = lang === "hi" ? "ब्लॉग" : lang === "gu" ? "બ્લોગ્સ" : "Blogs";
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": update.category === "News" ? "NewsArticle" : "Article",
     inLanguage: lang === "gu" ? "gu-IN" : lang === "hi" ? "hi-IN" : "en-IN",
-    headline: update.title,
+    headline: resolvedHeadline,
+    description: resolvedDescription,
+    ...(update.seoKeywords || update.tags ? { keywords: update.seoKeywords || update.tags } : {}),
+    articleSection: update.category || "Intelligence",
+    ...(wordCount > 0 ? { wordCount } : {}),
     datePublished: publishedAt,
     dateModified: update.updatedAt || publishedAt,
-    mainEntityOfPage: `${siteConfig.url}${localizedPath}`,
-    author: { "@type": "Person", name: "Naresh Gohel", url: `${siteConfig.url}/author/naresh-gohel` },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteConfig.url}${localizedPath}`,
+    },
+    author: { "@type": "Person", name: update.author || "Naresh Gohel", url: `${siteConfig.url}/author/naresh-gohel` },
     publisher: { "@type": "Organization", name: "Dholera Platform", url: siteConfig.url },
     ...(imgSrc ? { image: [imgSrc] } : {}),
   };
@@ -222,7 +251,13 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
 
   return (
     <article className="bg-white dark:bg-slate-900 pt-8 md:pt-12 pb-24">
-      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Blogs", path: "/blogs" }, { name: update.title, path: `/blogs/${expectedSlug}` }]} />
+      <BreadcrumbSchema
+        items={[
+          { name: homeBreadcrumbName, path: langPrefix || "/" },
+          { name: blogsBreadcrumbName, path: `${langPrefix}/blogs` },
+          { name: resolvedHeadline, path: localizedPath },
+        ]}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
       {faqSchema && (
         <script
@@ -235,7 +270,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
         <div className="mx-auto max-w-4xl">
           {/* Back Navigation */}
           <Link
-            href="/blogs"
+            href={`${langPrefix}/blogs`}
             className="mb-4 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-slate-400 transition-colors hover:text-orange-600"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -259,7 +294,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
             </div>
 
             <h1 className="text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white md:text-5xl uppercase">
-              {(lang && lang !== "en" && update.original_title) ? update.title : (update.seoTitle || update.title)}
+              {resolvedHeadline}
             </h1>
 
             {update.tags && (
@@ -283,9 +318,9 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
                 </div>
               </div>
               <ShareButton 
-                title={update.title} 
-                text={`Read this article on Dholera Platform: ${update.title}`} 
-                url={`${siteConfig.url}/blogs/${expectedSlug}${update.isExclusive ? "?audience=app" : ""}`}
+                title={resolvedHeadline} 
+                text={`Read this article on Dholera Platform: ${resolvedHeadline}`} 
+                url={`${siteConfig.url}${localizedPath}${update.isExclusive ? "?audience=app" : ""}`}
               />
             </div>
           </header>
@@ -295,7 +330,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
             <div className="relative mt-6 aspect-[21/9] max-h-[420px] w-full overflow-hidden rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800">
               <Image
                 src={imgSrc}
-                alt={update.title}
+                alt={update.imageAltText || resolvedHeadline}
                 fill
                 className="object-cover"
                 priority
@@ -313,9 +348,9 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
                 <span className="inline-block px-3 py-1 rounded-full bg-orange-600 text-white text-[10px] font-black uppercase tracking-widest">
                   📱 Mobile App Exclusive Content
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
                   Unlock Full Insight in Dholera App
-                </h3>
+                </h2>
                 <p className="text-sm text-slate-400 font-medium leading-relaxed">
                   This spatial report and investor analysis is reserved exclusively for Dholera app users. Download the app to access interactive GIS maps, real-time plot updates, and offline PDF reports.
                 </p>
@@ -344,7 +379,6 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
               <ArticleBody content={update.content} />
               <BlogLeadMagnets blogTitle={update.title} relatedBlogs={relatedBlogs} lang={lang} />
               <BlogQuickLinks blogTitle={update.title} />
-              <FaqSchema content={update.content} />
               <CommentSection updateId={update.id} />
             </>
           )}
@@ -354,7 +388,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
             <div className="relative mt-12 aspect-[21/9] w-full overflow-hidden rounded-[2rem] shadow-2xl">
               <Image
                 src={imgSrc}
-                alt={update.title}
+                alt={update.imageAltText || resolvedHeadline}
                 fill
                 className="object-cover"
               />
@@ -362,9 +396,9 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
           )}
 
           <footer className="mt-16 border-t border-slate-100 pt-12 text-center">
-            <h4 className="mb-6 text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mb-6 text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
               <Translate id="explore_intelligence_hubs" fallback="Explore Core Intelligence Hubs" />
-            </h4>
+            </h2>
             <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
               <Link
                 href="/smart-city"
@@ -385,9 +419,9 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
                 <Translate id="topic_tp_maps" fallback="TP Maps Guide" />
               </Link>
             </div>
-            <h4 className="mb-6 text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mb-6 text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
               <Translate id="ready_to_invest" fallback="Ready to invest in Dholera SIR?" />
-            </h4>
+            </h2>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/#site-visit"
@@ -406,39 +440,5 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
         </div>
       </div>
     </article>
-  );
-}
-
-export function FaqSchema({ content }) {
-  if (!content) return null;
-  const regex = /<h3>Q:\s*(.*?)<\/h3>[\s\S]*?<p>A:\s*(.*?)<\/p>/g;
-  const faqs = [];
-  let match;
-  while ((match = regex.exec(content)) !== null) {
-    faqs.push({ question: match[1].trim(), answer: match[2].trim() });
-  }
-
-  if (faqs.length < 2) return null;
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question.replace(/<[^>]*>?/gm, ''),
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer.replace(/<[^>]*>?/gm, '')
-      }
-    }))
-  };
-
-  const jsonLdString = JSON.stringify(schema).replace(/</g, '\\u003c');
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: jsonLdString }}
-    />
   );
 }

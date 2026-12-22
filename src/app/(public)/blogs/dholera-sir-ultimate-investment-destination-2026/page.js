@@ -1,15 +1,96 @@
 import React from "react";
-import Head from "next/head";
+import Image from "next/image";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import { siteConfig } from "@/config/site";
+
+const PAGE_PATH = "/blogs/dholera-sir-ultimate-investment-destination-2026";
+const CANONICAL_URL = `${siteConfig.url}${PAGE_PATH}`;
+const PAGE_TITLE = "Why Dholera SIR is the Ultimate Investment Destination in 2026";
+const PAGE_DESCRIPTION =
+  "Discover why Dholera SIR is India's most promising real estate investment. Learn about the ROI, land appreciation, and massive government backing in 2026.";
 
 export const metadata = {
-  title: "Why Dholera SIR is the Ultimate Investment Destination in 2026",
-  description: "Discover why Dholera SIR is India's most promising real estate investment. Learn about the ROI, land appreciation, and massive government backing in 2026.",
-  keywords: ["Dholera SIR investment", "Dholera smart city", "Gujarat real estate", "land appreciation in Dholera", "ROI in Dholera", "smart city investment"],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    "Dholera SIR investment",
+    "Dholera smart city",
+    "Gujarat real estate",
+    "land appreciation in Dholera",
+    "ROI in Dholera",
+    "smart city investment",
+  ],
+  alternates: {
+    canonical: CANONICAL_URL,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: CANONICAL_URL,
+    siteName: siteConfig.name,
+    type: "article",
+    publishedTime: "2026-07-10T00:00:00.000Z",
+    authors: ["Naresh Gohel"],
+    images: [
+      {
+        url: `${siteConfig.url}/images/blogs/1.1.jpg`,
+        width: 1200,
+        height: 675,
+        alt: "Dholera SIR Investment Destination",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [`${siteConfig.url}/images/blogs/1.1.jpg`],
+  },
 };
 
 export default function BlogPost() {
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    inLanguage: "en-IN",
+    datePublished: "2026-07-10T00:00:00.000Z",
+    dateModified: "2026-07-10T00:00:00.000Z",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": CANONICAL_URL,
+    },
+    author: {
+      "@type": "Person",
+      name: "Naresh Gohel",
+      url: `${siteConfig.url}/author/naresh-gohel`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    image: [`${siteConfig.url}/images/blogs/1.1.jpg`],
+  };
+
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen pt-32 pb-16 md:pb-24 font-sans text-slate-800 dark:text-slate-200">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Blogs", path: "/blogs" },
+          { name: PAGE_TITLE, path: PAGE_PATH },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="max-w-4xl mx-auto px-4 md:px-8">
         <header className="mb-10 text-center">
           <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#FF7A00] px-3 py-1 bg-orange-50 dark:bg-orange-950/10 rounded-lg border border-orange-100/50 dark:border-orange-500/20 mb-4 inline-block">
@@ -32,7 +113,13 @@ export default function BlogPost() {
             If you are looking for high-return investment opportunities that offer safety, transparency, and massive growth potential, Dholera SIR should be at the top of your list. But what exactly makes this mega-project the ultimate investment destination? In this comprehensive guide, we will explore the core reasons why Dholera SIR is attracting billions in investment and how you can capitalize on its unprecedented growth.
           </p>
 
-          <img src="/images/blogs/1.1.jpg" alt="Dholera Investment Destination" className="w-full rounded-xl shadow-lg my-8" />
+          <Image
+            src="/images/blogs/1.1.jpg"
+            alt="Dholera SIR Investment Destination"
+            width={1200}
+            height={675}
+            className="w-full h-auto rounded-xl shadow-lg my-8"
+          />
 
           <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">The Vision Behind India&apos;s Largest Smart City</h2>
           <p className="text-lg leading-relaxed">
@@ -42,7 +129,13 @@ export default function BlogPost() {
             Unlike traditional Indian cities that have expanded haphazardly over decades, Dholera is a planned greenfield city. This means every inch of infrastructure—from underground utilities to wide arterial roads—is being built before the population arrives. For investors, this meticulous planning translates to zero encroachment issues, clear land titles, and a structured zoning system that guarantees the sustained value of the property.
           </p>
 
-          <img src="/images/blogs/1.4.jpg" alt="Dholera Smart City Vision" className="w-full rounded-xl shadow-lg my-8" />
+          <Image
+            src="/images/blogs/1.4.jpg"
+            alt="Dholera Smart City Vision"
+            width={1200}
+            height={675}
+            className="w-full h-auto rounded-xl shadow-lg my-8"
+          />
 
           <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Unmatched Government Backing and Policy Support</h2>
           <p className="text-lg leading-relaxed">
@@ -55,7 +148,13 @@ export default function BlogPost() {
             When you invest in a government-backed initiative of this magnitude, the risk profile of your investment decreases significantly while the potential for high returns remains exceptionally high.
           </p>
 
-          <img src="/images/blogs/1.5.jpg" alt="Dholera Infrastructure" className="w-full rounded-xl shadow-lg my-8" />
+          <Image
+            src="/images/blogs/1.5.jpg"
+            alt="Dholera Infrastructure"
+            width={1200}
+            height={675}
+            className="w-full h-auto rounded-xl shadow-lg my-8"
+          />
 
           <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Infrastructure That Guarantees Land Appreciation</h2>
           <p className="text-lg leading-relaxed">
@@ -93,7 +192,7 @@ export default function BlogPost() {
             <li><strong>Residential Zone:</strong> Ideal for those looking for steady rental income and long-term appreciation as the workforce moves into the city.</li>
             <li><strong>Commercial Zone:</strong> Perfect for high-net-worth individuals aiming for premium lease agreements with corporate offices and retail chains.</li>
             <li><strong>Industrial Zone:</strong> A goldmine for institutional investors and businesses looking to set up manufacturing units with tax incentives.</li>
-            <li><strong>Knowledge & IT Zone:</strong> Designed to attract global tech giants, offering massive potential for commercial real estate growth.</li>
+            <li><strong>Knowledge &amp; IT Zone:</strong> Designed to attract global tech giants, offering massive potential for commercial real estate growth.</li>
           </ul>
 
           <h2 className="text-3xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Conclusion Time to Act is Now</h2>

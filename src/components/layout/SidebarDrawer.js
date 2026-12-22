@@ -64,21 +64,23 @@ export function SidebarDrawer({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
+  const normalizedPathname = pathname.replace(/^\/(hi|gu)(?=\/|$)/, "") || "/";
+
   const navItems = [
     { label: hasUserToken ? "My Account" : "Investor Portal", href: "/account", icon: UserCheck },
-    { label: t("nav_home"), href: "/", icon: Home },
-    { label: t("nav_blogs"), href: "/blogs", icon: Sparkles },
-    { label: t("nav_tp_maps"), href: "/tp-maps", icon: Map },
-    { label: t("nav_pdf"), href: "/pdf?trigger=true", icon: FileText },
+    { label: t("nav_home") || "Home", href: "/", icon: Home },
+    { label: t("nav_about") || "About Us", href: "/about-us", icon: Users },
+    { label: t("nav_blogs") || "Blogs", href: "/blogs", icon: Sparkles },
+    { label: t("nav_tp_maps") || "Maps", href: "/tp-maps", icon: Map },
+    { label: t("nav_pdf") || "Documents", href: "/pdf?trigger=true", icon: FileText },
     { label: "Our App", href: "/download", icon: Smartphone },
-    { label: t("nav_portals"), href: "/portals", icon: ShieldCheck },
-    { label: t("nav_projects"), href: "/projects", icon: Grid },
+    { label: t("nav_portals") || "Portals", href: "/portals", icon: ShieldCheck },
+    { label: t("nav_projects") || "Projects", href: "/projects", icon: Grid },
     { label: t("nav_investment_guide") || "Investment Guide", href: "/investment-guide", icon: Landmark },
-    { label: t("nav_airport"), href: "/airport", icon: Plane },
-    { label: t("nav_infrastructure"), href: "/infrastructure", icon: Construction },
+    { label: t("nav_airport") || "Airport", href: "/airport", icon: Plane },
+    { label: t("nav_infrastructure") || "Infrastructure", href: "/infrastructure", icon: Construction },
     { label: "Clearance Engine", href: "/clearance-engine", icon: Calculator },
-    { label: t("nav_about"), href: "/about-us", icon: Users },
-    { label: t("nav_contact"), href: "/contact", icon: PhoneCall },
+    { label: t("nav_contact") || "Contact Us", href: "/contact", icon: PhoneCall },
   ];
 
   const languages = [
@@ -147,8 +149,8 @@ export function SidebarDrawer({ isOpen, onClose }) {
 
           {navItems.map((item) => {
             const isActive = item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href.split("?")[0]);
+              ? normalizedPathname === "/"
+              : normalizedPathname.startsWith(item.href.split("?")[0]);
 
             const Icon = item.icon;
 

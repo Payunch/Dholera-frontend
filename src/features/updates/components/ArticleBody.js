@@ -41,7 +41,7 @@ function expandShortcodes(html) {
       <span class="w-2 h-2 rounded-full bg-orange-500"></span>
       Investor Intelligence • Ready Possession Plots
     </div>
-    <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Compare TP1 vs TP2 Plug-and-Play Plot Rates</h3>
+    <p class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Compare TP1 vs TP2 Plug-and-Play Plot Rates</p>
     <p class="text-xs sm:text-sm text-slate-300 max-w-xl m-0 leading-relaxed">
       Request the verified 2026 per-sq-yard valuation index, duct connectivity verification, and approved NA/NOC inventory delivered directly to you.
     </p>
@@ -63,7 +63,7 @@ function expandShortcodes(html) {
     <span class="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#FF7A00] text-[10px] font-black uppercase tracking-wider">
       Complimentary Ground Service
     </span>
-    <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Book Free Dholera SIR Site Visit (Cab Provided)</h3>
+    <p class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Book Free Dholera SIR Site Visit (Cab Provided)</p>
     <p class="text-xs sm:text-sm text-slate-300 max-w-xl m-0 leading-relaxed">
       Inspect trunk utility ducts, ABCD building, expressway interchanges, and vetted TP plots with our ground development team. Pick-up from Ahmedabad / Vadodara.
     </p>
@@ -82,7 +82,7 @@ function expandShortcodes(html) {
     <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider">
       Direct Advisory
     </span>
-    <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Consult Directly with Naresh Gohel on WhatsApp</h3>
+    <p class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white m-0">Consult Directly with Naresh Gohel on WhatsApp</p>
     <p class="text-xs sm:text-sm text-slate-300 max-w-xl m-0 leading-relaxed">
       Get immediate title search verification, plot demarcation coordinates, and off-market commercial/industrial opportunities.
     </p>
@@ -130,6 +130,9 @@ export function ArticleBody({ content }) {
 
   // Custom parser to handle LLM markdown artifacts and excessive bolding
   let parsedContent = content;
+
+  // Demote any accidental <h1> tags inside article body to <h2> so the page keeps a single <h1>
+  parsedContent = parsedContent.replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/gi, '<h2$1>$2</h2>');
 
   // Convert markdown bold to HTML if any leaked through
   parsedContent = parsedContent.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');

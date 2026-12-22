@@ -7,7 +7,6 @@ import Image from "next/image";
 import { SITE_BASE_URL } from "@/lib/api";
 import { format } from "date-fns";
 import { useLanguage } from '@/providers/LanguageProvider';
-import { cn } from "@/lib/utils";
 import { getBlogPath } from "@/lib/blogSlug";
 import { trackSearchIntent } from "@/lib/webAnalytics";
 
@@ -43,10 +42,19 @@ const CATEGORIES = [
   { label: 'Connectivity', slug: 'connectivity' },
 ];
 
-export default function BlogsClient({ initialUpdates, hasError }) {
+export default function BlogsClient({ initialUpdates, hasError, lang = 'en' }) {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const topicQuickLinks = [
+    { label: t('topic_tp_maps') || 'TP Maps', href: '/tp-maps' },
+    { label: t('topic_dholera_facts') || 'Dholera SIR Facts', href: '/smart-city' },
+    { label: t('topic_infrastructure') || 'Infrastructure', href: '/infrastructure' },
+    { label: t('topic_airport') || 'Airport', href: '/airport' },
+    { label: t('nav_investment_guide') || 'Investment Guide', href: '/investment-guide' },
+    { label: t('topic_editorial_standards') || 'Editorial Standards', href: '/editorial-policy' },
+  ];
 
   const filteredBlogs = (initialUpdates || []).filter((blog) => {
     const postCategory = (blog.category || '').toLowerCase();
@@ -96,7 +104,35 @@ export default function BlogsClient({ initialUpdates, hasError }) {
   }, [searchQuery, selectedCategory, filteredBlogs.length]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans pt-20">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans">
+      {/* SEO Hero Header */}
+      <section className="bg-white dark:bg-slate-900/70 border-b border-slate-100 dark:border-slate-800 pt-10 pb-8 md:pt-14 md:pb-10">
+        <div className="container mx-auto px-4 md:px-8 max-w-[1600px] space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/50 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#FF7A00]">
+            <span>{t('intelligence_feed_title') || 'Intelligence Feed'}</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight max-w-4xl">
+            {t('blogs_header_title') || 'Dholera news, infrastructure updates and planning analysis'}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+            {t('blogs_header_desc') || 'Follow dated coverage of Dholera SIR infrastructure, industrial announcements, planning, policy and property due diligence.'}
+          </p>
+
+          {/* Topic Quick-Links */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {topicQuickLinks.map((topic) => (
+              <Link
+                key={topic.href}
+                href={topic.href}
+                className="rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:border-[#FF7A00] hover:text-[#FF7A00] transition-colors"
+              >
+                {topic.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Filter & Search Bar */}
       <section className="sticky top-20 z-[140] bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 py-4 sm:py-5">
         <div className="container mx-auto px-4 md:px-8 max-w-[1600px] flex flex-row items-center justify-between gap-2.5 sm:gap-4">
@@ -129,8 +165,16 @@ export default function BlogsClient({ initialUpdates, hasError }) {
       </section>
 
       {/* Grid Content */}
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4 md:px-8 max-w-[1600px]">
+          <div className="flex items-center justify-between gap-4 mb-8">
+            <h2 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
+              {t('intelligence_feed_subtitle') || 'Live updates from India\'s first smart city'}
+            </h2>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {filteredBlogs.length} {filteredBlogs.length === 1 ? 'Report' : 'Reports'}
+            </span>
+          </div>
           
           {hasError ? (
             <div className="py-24 text-center">
@@ -171,18 +215,21 @@ export default function BlogsClient({ initialUpdates, hasError }) {
 
                 const excerpt = sanitizeExcerpt(post.content);
                 const badge = cleanCategoryBadge(post.category);
+                const postHref = post.lang
+                  ? getBlogPath(post)
+                  : getBlogPath({ ...post, lang });
 
                 return (
                   <Link 
                     key={post.id} 
-                    href={getBlogPath(post)}
+                    href={postHref}
                     className="group flex flex-col bg-white dark:bg-slate-900 rounded-[2rem] md:rounded-[2.5rem] border border-slate-100 dark:border-slate-800 transition-all duration-500 hover:shadow-2xl dark:hover:shadow-black/100 hover:border-[#FF7A00] hover:-translate-y-2 overflow-hidden"
                   >
                     {imgSrc && (
                       <div className="relative h-72 md:h-80 w-full bg-white dark:bg-slate-950 overflow-hidden">
                         <Image 
                           src={imgSrc}
-                          alt={post.title}
+                          alt={post.imageAltText || post.title}
                           fill
                           className="object-cover group-hover:scale-110 transition-transform duration-1000"
                           sizes="(max-width: 768px) 100vw, 50vw"

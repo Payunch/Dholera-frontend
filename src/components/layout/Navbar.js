@@ -58,9 +58,12 @@ export function Navbar() {
     { label: 'Clearance Engine', href: '/clearance-engine', desc: 'Verify plot survey & RERA clearance' },
   ];
 
-  const navItems = [
-    ...primaryNavItems,
-    ...intelligenceItems.map(i => ({ label: i.label, href: i.href }))
+  const mobileQuickItems = [
+    { label: t('nav_home') || 'Home', href: '/' },
+    { label: t('nav_projects') || 'Projects', href: '/projects' },
+    { label: t('nav_tp_maps') || 'Maps', href: '/tp-maps' },
+    { label: t('nav_blogs') || 'Blogs', href: '/blogs' },
+    { label: t('nav_about') || 'About Us', href: '/about-us' },
   ];
 
   const languages = [
@@ -72,10 +75,12 @@ export function Navbar() {
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
   const toggleLang = () => setIsLangOpen(!isLangOpen);
 
+  const normalizedPathname = pathname.replace(/^\/(hi|gu)(?=\/|$)/, '') || '/';
+
   const isItemActive = (href) => {
-    if (href === "/") return pathname === "/";
+    if (href === "/") return normalizedPathname === "/";
     const basePath = href.split('?')[0];
-    return pathname.startsWith(basePath);
+    return normalizedPathname.startsWith(basePath);
   };
 
   return (
@@ -99,14 +104,14 @@ export function Navbar() {
       </div>
 
       <header className="sticky top-0 z-[150] w-full border-b border-slate-100 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 backdrop-blur-md transition-colors shadow-sm">
-        <div className="w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 py-2.5">
-          <div className="flex w-full items-center justify-between gap-2 md:gap-3 lg:gap-4">
+        <div className="w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-5 xl:px-6 py-2.5">
+          <div className="flex w-full items-center justify-between gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-4">
             
             {/* LEFT SIDE (Constant): Menu Icon + Logo */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 onClick={toggleSidebar}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 hover:border-orange-500 hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all shadow-sm group"
+                className="flex h-10 w-10 xl:h-11 xl:w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 hover:border-orange-500 hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] transition-all shadow-sm group"
                 title="Open Side Menu"
                 aria-label="Side menu"
                 aria-expanded={isSidebarOpen}
@@ -115,10 +120,10 @@ export function Navbar() {
               </button>
 
               <Link href="/" className="flex items-center shrink-0">
-                <div className="hidden lg:block">
+                <div className="hidden xl:block">
                   <SplitLogo height={42} isFull />
                 </div>
-                <div className="hidden md:block lg:hidden">
+                <div className="hidden md:block xl:hidden">
                   <SplitLogo height={34} isFull />
                 </div>
                 <div className="block md:hidden">
@@ -128,8 +133,8 @@ export function Navbar() {
             </div>
 
             {/* MIDDLE SECTION: Single-row Clean Navigation with Intelligence Dropdown */}
-            <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 overflow-hidden px-2 xl:px-3">
-              <nav className="flex items-center gap-0.5 lg:gap-1 xl:gap-1.5 2xl:gap-2 font-display max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-1 xl:px-2">
+              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 font-display">
                 {primaryNavItems.slice(0, 5).map((item) => {
                   const active = isItemActive(item.href);
                   return (
@@ -137,7 +142,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "px-2 py-1 rounded-lg text-[10px] lg:text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap",
+                        "px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0",
                         active
                           ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                           : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -151,7 +156,7 @@ export function Navbar() {
 
                 {/* Intelligence Dropdown */}
                 <div
-                  className="relative"
+                  className="relative shrink-0"
                   onKeyDown={(e) => {
                     if (e.key === "Escape") setIsInsightsOpen(false);
                   }}
@@ -161,7 +166,7 @@ export function Navbar() {
                     aria-expanded={isInsightsOpen}
                     onClick={() => setIsInsightsOpen((prev) => !prev)}
                     className={cn(
-                      "flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] lg:text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]",
+                      "flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]",
                       intelligenceItems.some((i) => isItemActive(i.href))
                         ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                         : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -203,7 +208,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "px-2 py-1 rounded-lg text-[10px] lg:text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap",
+                        "px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0",
                         active
                           ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                           : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -218,7 +223,7 @@ export function Navbar() {
             </div>
 
             {/* RIGHT SIDE (Constant): Mode Select + Language + Contact Us */}
-            <div className="flex items-center justify-end gap-1 sm:gap-1.5 md:gap-2 shrink-0">
+            <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0">
               {/* Mode Select (Theme Toggle) */}
               <button
                 onClick={toggleTheme}
@@ -286,27 +291,51 @@ export function Navbar() {
               <Link
                 href="/account"
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-[9px] md:text-[9.5px] font-black uppercase tracking-wider transition-all shrink-0 border",
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-[9px] md:text-[9.5px] font-black uppercase tracking-wider transition-all shrink-0 border",
                   isItemActive("/account")
                     ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white shadow-sm"
                     : "bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400"
                 )}
               >
                 <UserCheck className="h-3 w-3 text-orange-600 dark:text-orange-400" />
-                <span className="hidden sm:inline">{hasUserToken ? "My Account" : "Investor Portal"}</span>
-                <span className="sm:hidden">{hasUserToken ? "Account" : "Portal"}</span>
+                <span className="hidden xl:inline">{hasUserToken ? "My Account" : "Investor Portal"}</span>
+                <span className="xl:hidden">{hasUserToken ? "Account" : "Portal"}</span>
               </Link>
 
               {/* Contact Us */}
               <Link
                 href="/contact"
-                className="hidden sm:inline-flex rounded-full bg-orange-600 hover:bg-orange-500 px-2.5 sm:px-3 md:px-3.5 py-1.5 text-white text-[9px] md:text-[9.5px] font-black uppercase tracking-wider transition-all shadow-md shadow-orange-600/10 shrink-0"
+                className="hidden sm:inline-flex rounded-full bg-orange-600 hover:bg-orange-500 px-2.5 xl:px-3.5 py-1.5 text-white text-[9px] md:text-[9.5px] font-black uppercase tracking-wider transition-all shadow-md shadow-orange-600/10 shrink-0 whitespace-nowrap"
               >
                 {t('nav_contact')}
               </Link>
             </div>
 
           </div>
+
+          {/* MOBILE NAVIGATION BAR (< lg): Single-row quick links including About Us */}
+          <nav
+            aria-label="Mobile navigation"
+            className="lg:hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-1 font-display overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {mobileQuickItems.map((item) => {
+              const active = isItemActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide whitespace-nowrap shrink-0 transition-all",
+                    active
+                      ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
+                      : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </header>
 

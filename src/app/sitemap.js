@@ -10,6 +10,9 @@ const publicRoutes = [
   { path: "/airport", changeFrequency: "weekly", priority: 0.8 },
   { path: "/author/naresh-gohel", changeFrequency: "monthly", priority: 0.6 },
   { path: "/blogs", changeFrequency: "daily", priority: 0.9 },
+  { path: "/hi/blogs", changeFrequency: "daily", priority: 0.8 },
+  { path: "/gu/blogs", changeFrequency: "daily", priority: 0.8 },
+  { path: "/blogs/dholera-sir-ultimate-investment-destination-2026", lastModified: new Date("2026-07-10"), changeFrequency: "monthly", priority: 0.7 },
   { path: "/clearance-engine", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
   { path: "/download", changeFrequency: "monthly", priority: 0.5 },
@@ -40,7 +43,7 @@ export default async function sitemap() {
   const blogEntries = [];
   for (const update of updates) {
     if (!update?.id) continue;
-    const lastModified = new Date(update.publishedAt || update.createdAt || Date.now());
+    const lastModified = new Date(update.updatedAt || update.publishedAt || update.createdAt || Date.now());
     const slug = getBlogSlug(update);
 
     blogEntries.push({
