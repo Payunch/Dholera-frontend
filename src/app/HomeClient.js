@@ -128,7 +128,7 @@ export function HomeClient({ recentUpdates }) {
       setVisitFormStatus("error");
       setVisitError(
         err?.response?.data?.error ||
-        "Unable to schedule right now. Please retry or call/WhatsApp +91 82004 48270."
+        "Unable to schedule right now. Please retry or call/WhatsApp +91 82004 48270 / +91 92654 96846."
       );
     }
   };
@@ -232,10 +232,17 @@ export function HomeClient({ recentUpdates }) {
                 </button>
                 <a
                   href="tel:+918200448270"
-                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-7 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-600/20 active:scale-95"
+                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-600/20 active:scale-95"
                 >
                   <Phone className="h-4 w-4 fill-current" />
                   <span>Call: +91 82004 48270</span>
+                </a>
+                <a
+                  href="tel:+919265496846"
+                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-700/20 active:scale-95"
+                >
+                  <Phone className="h-4 w-4 fill-current" />
+                  <span>Call: +91 92654 96846</span>
                 </a>
                 <Link
                   href="/projects"

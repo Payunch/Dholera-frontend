@@ -101,6 +101,12 @@ export function Navbar() {
           <Phone className="h-3 w-3 fill-current" />
           Call +91 82004 48270
         </a>
+        <a
+          href="tel:+919265496846"
+          className="underline font-black hover:text-slate-900 shrink-0 inline-flex items-center gap-1"
+        >
+          <span className="hidden sm:inline">/</span> +91 92654 96846
+        </a>
       </div>
 
       <header className="sticky top-0 z-[150] w-full border-b border-slate-100 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 backdrop-blur-md transition-colors shadow-sm">

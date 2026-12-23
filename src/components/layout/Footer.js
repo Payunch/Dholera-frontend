@@ -90,10 +90,15 @@ export function Footer() {
               <span>{ownerDetails.email}</span>
             </div>
             <div className="flex items-start space-x-3 text-sm font-semibold text-slate-300 dark:text-slate-600">
-              <Phone className="h-5 w-5 text-orange-600 shrink-0" />
-              <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-[#FF7A00] transition-colors">
-                {ownerDetails.phoneDisplay}
-              </a>
+              <Phone className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
+              <div className="flex flex-col space-y-1">
+                <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-[#FF7A00] transition-colors">
+                  {ownerDetails.phoneDisplay}
+                </a>
+                <a href={`tel:${siteConfig.contact.phoneSecondary}`} className="hover:text-[#FF7A00] transition-colors">
+                  {siteConfig.contact.phoneSecondaryDisplay}
+                </a>
+              </div>
             </div>
           </div>
         </div>
