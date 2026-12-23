@@ -180,7 +180,7 @@ export default function InvestmentGuidePage() {
                     </span>
                   </div>
                   <a
-                    href={`https://wa.me/918200448270?text=${encodeURIComponent(`Hi Naresh, I calculated an acquisition cost of ₹${totalCost.toLocaleString('en-IN')} for a ${plotSize} sq. yd plot at ₹${ratePerSqYd}/sq.yd. Please share matching title-clear plots.`)}`}
+                    href={`https://wa.me/919265496846?text=${encodeURIComponent(`Hi Naresh, I calculated an acquisition cost of ₹${totalCost.toLocaleString('en-IN')} for a ${plotSize} sq. yd plot at ₹${ratePerSqYd}/sq.yd. Please share matching title-clear plots.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-lg"
@@ -320,7 +320,7 @@ export default function InvestmentGuidePage() {
               Start Clearance Verification
             </Link>
             <a
-              href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20would%20like%20to%20request%20a%20legal%20Title%20Clearance%20Due%20Diligence%20Check%20for%20a%20survey%20plot%20in%20Dholera."
+              href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20would%20like%20to%20request%20a%20legal%20Title%20Clearance%20Due%20Diligence%20Check%20for%20a%20survey%20plot%20in%20Dholera."
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase tracking-widest text-center transition-all border border-white/20"

@@ -109,7 +109,7 @@ function ThankYouContactContent() {
     ? `Hi Naresh, I am ${cleanName}. I just submitted an inquiry on Dholera Platform regarding verified plot availability, TP master plans, and investment options. Please share the details.`
     : `Hi Naresh, I just submitted an inquiry on Dholera Platform regarding verified plot availability, TP master plans, and investment options. Please share the details.`;
 
-  const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919265496846?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 

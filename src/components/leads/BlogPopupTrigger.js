@@ -40,7 +40,7 @@ export function BlogPopupTrigger({ blogTitle = "Dholera Investment Update" }) {
     const message = encodeURIComponent(
       `Hi Naresh, I am reading "${blogTitle}" on Dholera Platform. I would like to connect on WhatsApp for verified plot rates, legal title clearance, and current inventory in Dholera SIR.`
     );
-    window.open(`https://wa.me/918200448270?text=${message}`, '_blank');
+    window.open(`https://wa.me/919265496846?text=${message}`, '_blank');
   };
 
   if (!showPopup) return null;

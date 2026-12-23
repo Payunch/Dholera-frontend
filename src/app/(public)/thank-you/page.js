@@ -83,7 +83,7 @@ export default function ThankYouPage() {
     }
   }, []);
 
-  const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919265496846?text=${encodeURIComponent(
     "Hi Naresh, I just submitted an inquiry on Dholera Platform. Please share the TP1/TP2 land rate card and investment guide on WhatsApp."
   )}`;
 

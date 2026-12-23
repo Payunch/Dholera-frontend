@@ -84,7 +84,7 @@ export default function AirportPage() {
               See the Airport TP Map <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href="https://wa.me/918200448270?text=Hi%20Naresh,%20please%20share%20the%20Airport%20Influence%20Zone%20Plot%20Guide%20and%20proximity%20matrix."
+              href="https://wa.me/919265496846?text=Hi%20Naresh,%20please%20share%20the%20Airport%20Influence%20Zone%20Plot%20Guide%20and%20proximity%20matrix."
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2"
@@ -215,7 +215,7 @@ export default function AirportPage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <a
-              href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20am%20interested%20in%20acquiring%20land%20in%20the%20Dholera%20Airport%20Influence%20Zone.%20Please%20share%20available%20survey%20numbers%20and%20rates."
+              href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20am%20interested%20in%20acquiring%20land%20in%20the%20Dholera%20Airport%20Influence%20Zone.%20Please%20share%20available%20survey%20numbers%20and%20rates."
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all flex items-center justify-center gap-2"

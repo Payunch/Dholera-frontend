@@ -473,7 +473,7 @@ export function InvestorDashboard({
             {/* Direct Advisor Desk */}
             <div className="pt-2 grid grid-cols-2 gap-3">
               <a
-                href={`https://wa.me/918200448270?text=${advisorMsg}`}
+                href={`https://wa.me/919265496846?text=${advisorMsg}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-3 px-3 text-xs font-black uppercase tracking-wider text-white transition-all shadow-sm"

@@ -93,10 +93,10 @@ export function Footer() {
               <Phone className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
               <div className="flex flex-col space-y-1">
                 <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-[#FF7A00] transition-colors">
-                  {ownerDetails.phoneDisplay}
+                  Call: {ownerDetails.phoneDisplay}
                 </a>
-                <a href={`tel:${siteConfig.contact.phoneSecondary}`} className="hover:text-[#FF7A00] transition-colors">
-                  {siteConfig.contact.phoneSecondaryDisplay}
+                <a href={siteConfig.links.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF7A00] transition-colors">
+                  WhatsApp: {siteConfig.contact.whatsappDisplay}
                 </a>
               </div>
             </div>

@@ -21,12 +21,12 @@ export function BlogQuickLinks({ blogTitle = "Dholera Smart City Update" }) {
     },
     {
       title: "Chat on WhatsApp with Advisory Desk",
-      href: `https://wa.me/918200448270?text=${whatsappMessage}`,
+      href: `https://wa.me/919265496846?text=${whatsappMessage}`,
       isExternal: true,
     },
     {
       title: "Call / WhatsApp: +91 8200448270",
-      href: "https://wa.me/918200448270",
+      href: "https://wa.me/919265496846",
       isExternal: true,
     },
     {

@@ -199,7 +199,7 @@ export default function TpMapsPage() {
                 Download Verified Naksha (PDF)
               </Link>
               <a
-                href={`https://wa.me/918200448270?text=${encodeURIComponent(`Hi Naresh, please share high-res TP Map and FP allocation list for ${selectedScheme.title}`)}`}
+                href={`https://wa.me/919265496846?text=${encodeURIComponent(`Hi Naresh, please share high-res TP Map and FP allocation list for ${selectedScheme.title}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-widest text-center shadow-lg transition-all"
@@ -323,7 +323,7 @@ export default function TpMapsPage() {
                         Access Scheme Naksha (PDF) <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <a
-                        href={`https://wa.me/918200448270?text=${waText}`}
+                        href={`https://wa.me/919265496846?text=${waText}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase tracking-widest text-[9px] transition-all flex items-center justify-center gap-2 shadow-sm"

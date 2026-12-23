@@ -17,7 +17,7 @@ export const metadata = {
 };
 
 export default function LandingPage() {
-  const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919265496846?text=${encodeURIComponent(
     "Hi Naresh, I am interested in Dholera TP1/TP2 plots. Please send me the latest price guide and master plan."
   )}`;
 

@@ -119,7 +119,7 @@ function ThankYouHomeContent() {
     ? `Hi Naresh, I am ${cleanName}. I just booked a Dholera Site Visit on the homepage for ${formattedDate}. Please confirm my itinerary and share the TP1/TP2 maps.`
     : `Hi Naresh, I just booked a Dholera Site Visit on the homepage for ${formattedDate}. Please confirm my itinerary and share the TP1/TP2 maps.`;
 
-  const whatsappUrl = `https://wa.me/918200448270?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919265496846?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 

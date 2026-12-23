@@ -232,17 +232,18 @@ export function HomeClient({ recentUpdates }) {
                 </button>
                 <a
                   href="tel:+918200448270"
-                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-600/20 active:scale-95"
+                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl active:scale-95"
                 >
                   <Phone className="h-4 w-4 fill-current" />
                   <span>Call: +91 82004 48270</span>
                 </a>
                 <a
-                  href="tel:+919265496846"
-                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-700/20 active:scale-95"
+                  href="https://wa.me/919265496846"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-14 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 text-xs font-black uppercase tracking-widest text-white transition-all shadow-xl shadow-emerald-600/20 active:scale-95"
                 >
-                  <Phone className="h-4 w-4 fill-current" />
-                  <span>Call: +91 92654 96846</span>
+                  <span>WhatsApp: +91 92654 96846</span>
                 </a>
                 <Link
                   href="/projects"

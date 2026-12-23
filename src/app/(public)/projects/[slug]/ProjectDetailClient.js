@@ -179,7 +179,7 @@ export function ProjectDetailClient({ project }) {
                                     </a>
                                 )}
                                 <a
-                                    href={`https://wa.me/918200448270?text=${encodeURIComponent(project.whatsappText)}`}
+                                    href={`https://wa.me/919265496846?text=${encodeURIComponent(project.whatsappText)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] text-white text-xs font-black uppercase tracking-widest hover:bg-[#128C7E] transition-all shadow-lg shadow-green-500/10"

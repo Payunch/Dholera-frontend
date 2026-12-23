@@ -50,7 +50,7 @@ function expandShortcodes(html) {
     <a href="/contact?intent=rate-sheet" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-wider text-center shadow-lg shadow-orange-600/30 transition-all font-sans">
       Request Rate Sheet
     </a>
-    <a href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20am%20reading%20about%20Dholera%20utility%20ducts%20and%20would%20like%20to%20compare%20TP1%20vs%20TP2%20plot%20rates." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wider text-center transition-all font-sans">
+    <a href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20am%20reading%20about%20Dholera%20utility%20ducts%20and%20would%20like%20to%20compare%20TP1%20vs%20TP2%20plot%20rates." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wider text-center transition-all font-sans">
       WhatsApp Instant
     </a>
   </div>
@@ -88,7 +88,7 @@ function expandShortcodes(html) {
     </p>
   </div>
   <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
-    <a href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20would%20like%20a%20one-to-one%20consultation%20regarding%20Dholera%20SIR%20plots." target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wider text-center shadow-lg transition-all font-sans">
+    <a href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20would%20like%20a%20one-to-one%20consultation%20regarding%20Dholera%20SIR%20plots." target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wider text-center shadow-lg transition-all font-sans">
       Chat on WhatsApp
     </a>
   </div>

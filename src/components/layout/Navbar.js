@@ -100,14 +100,16 @@ export function Navbar() {
             className="underline font-black hover:text-slate-900 inline-flex items-center gap-1"
           >
             <Phone className="h-3 w-3 fill-current" />
-            +91 82004 48270
+            Call +91 82004 48270
           </a>
-          <span>/</span>
+          <span>&bull;</span>
           <a
-            href="tel:+919265496846"
+            href="https://wa.me/919265496846"
+            target="_blank"
+            rel="noopener noreferrer"
             className="underline font-black hover:text-slate-900 inline-flex items-center gap-1"
           >
-            +91 92654 96846
+            WhatsApp +91 92654 96846
           </a>
         </span>
       </div>

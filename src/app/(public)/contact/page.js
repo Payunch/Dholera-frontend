@@ -63,9 +63,9 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-2 pt-2">
                   <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Direct Hotline</h4>
-                  <p className="font-display text-2xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight space-y-1">
-                    <a href="https://wa.me/918200448270" target="_blank" rel="noopener noreferrer" className="block hover:text-[#FF7A00] transition-colors">+91 82004 48270</a>
-                    <a href="https://wa.me/919265496846" target="_blank" rel="noopener noreferrer" className="block hover:text-[#FF7A00] transition-colors">+91 92654 96846</a>
+                  <p className="font-display text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-tight space-y-1.5">
+                    <a href="tel:+918200448270" className="block hover:text-[#FF7A00] transition-colors">Call: +91 82004 48270</a>
+                    <a href="https://wa.me/919265496846" target="_blank" rel="noopener noreferrer" className="block text-emerald-600 dark:text-emerald-400 hover:text-[#FF7A00] transition-colors">WhatsApp: +91 92654 96846</a>
                   </p>
                 </div>
               </div>

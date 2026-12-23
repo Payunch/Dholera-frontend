@@ -8,8 +8,8 @@ import { siteConfig } from "@/config/site";
 export function FloatingActions({ hidePdfAction = false }) {
     const { t } = useLanguage();
 
-    const phoneDigits = siteConfig.contact.phone.replace(/\D/g, "");
-    const whatsappUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent("Hi Nareshji, I am inquiring about available title-clear plots and 2026 price per sq yard in Dholera SIR. Please share current rates and project brochure.")}`;
+    const whatsappDigits = (siteConfig.contact.whatsapp || "919265496846").replace(/\D/g, "");
+    const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent("Hi Nareshji, I am inquiring about available title-clear plots and 2026 price per sq yard in Dholera SIR. Please share current rates and project brochure.")}`;
     const callUrl = `tel:${siteConfig.contact.phone}`;
 
     const handleCallClick = () => {

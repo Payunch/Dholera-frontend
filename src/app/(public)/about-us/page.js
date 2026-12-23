@@ -167,7 +167,7 @@ export default function AboutPage() {
 
               <div className="flex flex-wrap gap-4 pt-4">
                 <a
-                  href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20would%20like%20to%20connect%20regarding%20land%20advisory%20in%20Dholera."
+                  href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20would%20like%20to%20connect%20regarding%20land%20advisory%20in%20Dholera."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-widest transition-all shadow-lg flex items-center gap-2"
@@ -203,7 +203,7 @@ export default function AboutPage() {
           </div>
           <div className="relative z-10 shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <a
-              href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20would%20like%20to%20book%20a%201-on-1%20strategic%20land%20consultation%20with%20you%20regarding%20Dholera%20investments."
+              href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20would%20like%20to%20book%20a%201-on-1%20strategic%20land%20consultation%20with%20you%20regarding%20Dholera%20investments."
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-xl bg-[#FF7A00] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-widest transition-all shadow-xl shadow-orange-600/20 text-center flex items-center justify-center gap-2 group active:scale-95"

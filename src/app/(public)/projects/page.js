@@ -244,7 +244,7 @@ export default function ProjectsPage() {
                       </Link>
 
                       <a
-                        href={`https://wa.me/918200448270?text=${waText}`}
+                        href={`https://wa.me/919265496846?text=${waText}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
@@ -286,7 +286,7 @@ export default function ProjectsPage() {
                       Read Full Intelligence Report
                     </button>
                     <a
-                      href="https://wa.me/918200448270?text=Hi%20Naresh,%20I%20would%20like%20to%20request%20the%20Final%20Dholera%20Ground%20Reality%20%26%20Land%20Matrix%20Dossier."
+                      href="https://wa.me/919265496846?text=Hi%20Naresh,%20I%20would%20like%20to%20request%20the%20Final%20Dholera%20Ground%20Reality%20%26%20Land%20Matrix%20Dossier."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[10px] font-black uppercase tracking-widest transition-all text-center"

@@ -8,15 +8,14 @@ export const siteConfig = {
         twitter: "https://x.com/dholeraplatform",
         instagram: "https://www.instagram.com/dholeraplatform",
         youtube: "https://www.youtube.com/@dholeraplatform",
-        whatsapp: "https://wa.me/918200448270",
-        whatsappSecondary: "https://wa.me/919265496846",
+        whatsapp: "https://wa.me/919265496846",
     },
     contact: {
         email: "gohelnaresh7707@gmail.com",
         phone: "+91-8200448270",
         phoneDisplay: "+91 82004 48270",
-        phoneSecondary: "+91-9265496846",
-        phoneSecondaryDisplay: "+91 92654 96846",
+        whatsapp: "919265496846",
+        whatsappDisplay: "+91 92654 96846",
     },
     keywords: [
         "Dholera Platform",
