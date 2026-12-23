@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-const apkVersion = process.env.NEXT_PUBLIC_APK_VERSION || "1.0.3+6";
+const apkVersion = process.env.NEXT_PUBLIC_APK_VERSION || "1.0.5+8";
 const apkFileVersion = apkVersion.replace(/\+/g, "-");
 const apkVersionedUrl = `/downloads/dholera-${apkFileVersion}.apk`;
 
