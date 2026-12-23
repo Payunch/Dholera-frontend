@@ -86,27 +86,30 @@ export function Navbar() {
   return (
     <>
       {/* Top Direct Call & Free Site Visit Urgency Banner */}
-      <div className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 text-white text-[10.5px] sm:text-xs font-black uppercase tracking-wider py-1.5 px-3 text-center flex items-center justify-center gap-2 sm:gap-4 shadow-sm z-[160] relative">
+      <div className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 text-white text-[10.5px] sm:text-xs font-black uppercase tracking-wider py-1.5 px-3 text-center flex flex-wrap items-center justify-center gap-x-3 gap-y-1 shadow-sm z-[160] relative">
         <span className="flex h-2 w-2 relative shrink-0">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
         </span>
-        <span className="truncate">
+        <span className="truncate max-w-full">
           Free Guided Dholera Site Visit Cabs from Ahmedabad &bull; Collector NA Clear Plots
         </span>
-        <a
-          href="tel:+918200448270"
-          className="underline font-black hover:text-slate-900 shrink-0 ml-1 inline-flex items-center gap-1"
-        >
-          <Phone className="h-3 w-3 fill-current" />
-          Call +91 82004 48270
-        </a>
-        <a
-          href="tel:+919265496846"
-          className="underline font-black hover:text-slate-900 shrink-0 inline-flex items-center gap-1"
-        >
-          <span className="hidden sm:inline">/</span> +91 92654 96846
-        </a>
+        <span className="inline-flex items-center gap-2 shrink-0">
+          <a
+            href="tel:+918200448270"
+            className="underline font-black hover:text-slate-900 inline-flex items-center gap-1"
+          >
+            <Phone className="h-3 w-3 fill-current" />
+            +91 82004 48270
+          </a>
+          <span>/</span>
+          <a
+            href="tel:+919265496846"
+            className="underline font-black hover:text-slate-900 inline-flex items-center gap-1"
+          >
+            +91 92654 96846
+          </a>
+        </span>
       </div>
 
       <header className="sticky top-0 z-[150] w-full border-b border-slate-100 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 backdrop-blur-md transition-colors shadow-sm">
@@ -127,7 +130,7 @@ export function Navbar() {
 
               <Link href="/" className="flex items-center shrink-0">
                 <div className="hidden xl:block">
-                  <SplitLogo height={42} isFull />
+                  <SplitLogo height={36} isFull />
                 </div>
                 <div className="hidden md:block xl:hidden">
                   <SplitLogo height={34} isFull />
@@ -139,8 +142,8 @@ export function Navbar() {
             </div>
 
             {/* MIDDLE SECTION: Single-row Clean Navigation with Intelligence Dropdown */}
-            <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-1 xl:px-2">
-              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 font-display">
+            <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-2">
+              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-1 2xl:gap-2 font-display">
                 {primaryNavItems.slice(0, 5).map((item) => {
                   const active = isItemActive(item.href);
                   return (
@@ -148,7 +151,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0",
+                        "px-1.5 2xl:px-2 py-1 rounded-lg text-[11px] 2xl:text-xs font-black uppercase tracking-wide transition-all whitespace-nowrap shrink-0",
                         active
                           ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                           : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -172,7 +175,7 @@ export function Navbar() {
                     aria-expanded={isInsightsOpen}
                     onClick={() => setIsInsightsOpen((prev) => !prev)}
                     className={cn(
-                      "flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]",
+                      "flex items-center gap-0.5 px-1.5 2xl:px-2 py-1 rounded-lg text-[11px] 2xl:text-xs font-black uppercase tracking-wide transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]",
                       intelligenceItems.some((i) => isItemActive(i.href))
                         ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                         : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -214,7 +217,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "px-1.5 xl:px-2 py-1 rounded-lg text-[10px] xl:text-xs font-black uppercase tracking-normal xl:tracking-wider transition-all whitespace-nowrap shrink-0",
+                        "px-1.5 2xl:px-2 py-1 rounded-lg text-[11px] 2xl:text-xs font-black uppercase tracking-wide transition-all whitespace-nowrap shrink-0",
                         active
                           ? "text-orange-600 dark:text-orange-500 bg-orange-50 dark:bg-orange-950/30"
                           : "text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900"
@@ -282,16 +285,6 @@ export function Navbar() {
                   </div>
                 )}
               </div>
-
-              {/* Direct Call Button (2xl+ to prevent xl navbar crowding; number is always in top banner) */}
-              <a
-                href="tel:+918200448270"
-                className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-white text-[9.5px] font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-600/20 shrink-0"
-                aria-label="Call Land Advisor"
-              >
-                <Phone className="h-3 w-3 fill-current" />
-                <span>+91 82004 48270</span>
-              </a>
 
               {/* Investor Portal / My Account */}
               <Link
