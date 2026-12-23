@@ -142,8 +142,8 @@ export function Navbar() {
             </div>
 
             {/* MIDDLE SECTION: Single-row Clean Navigation with Intelligence Dropdown */}
-            <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-2 overflow-hidden">
-              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-1 2xl:gap-2 font-display max-w-full overflow-x-auto no-scrollbar">
+            <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-2">
+              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-1 2xl:gap-2 font-display">
                 {primaryNavItems.slice(0, 5).map((item) => {
                   const active = isItemActive(item.href);
                   return (
