@@ -113,8 +113,8 @@ export function Navbar() {
       </div>
 
       <header className="sticky top-0 z-[150] w-full border-b border-slate-100 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 backdrop-blur-md transition-colors shadow-sm">
-        <div className="w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-5 xl:px-6 py-2.5">
-          <div className="flex w-full items-center justify-between gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-6 py-2.5">
+          <div className="flex w-full items-center justify-between gap-2 xl:gap-4">
             
             {/* LEFT SIDE (Constant): Menu Icon + Logo */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -142,8 +142,8 @@ export function Navbar() {
             </div>
 
             {/* MIDDLE SECTION: Single-row Clean Navigation with Intelligence Dropdown */}
-            <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-2">
-              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-1 2xl:gap-2 font-display">
+            <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-2 overflow-hidden">
+              <nav aria-label="Primary navigation" className="flex flex-nowrap items-center justify-center gap-1 2xl:gap-2 font-display max-w-full overflow-x-auto no-scrollbar">
                 {primaryNavItems.slice(0, 5).map((item) => {
                   const active = isItemActive(item.href);
                   return (
