@@ -7,11 +7,11 @@ export async function getUpdates(search, lang, audience) {
  if (lang) params.append("lang", lang);
  if (audience) params.append("audience", audience);
  
- const query = params.toString() ?`?${params.toString()}` :"";
- const res = await fetch(`${API_BASE_URL}/updates${query}`, {
- next: { tags: ["updates"] },
- cache:"no-store",
- });
+ const query = params.toString() ? `?${params.toString()}` : "";
+ const fetchOptions = search
+  ? { cache: "no-store" }
+  : { next: { revalidate: 120, tags: ["updates"] } };
+ const res = await fetch(`${API_BASE_URL}/updates${query}`, fetchOptions);
 
  if (!res.ok) {
  throw new Error("Failed to fetch updates");
@@ -27,7 +27,7 @@ export async function getUpdateById(id, lang, audience) {
  if (audience) params.set("audience", audience);
  const query = params.toString() ? `?${params.toString()}` : "";
  const res = await fetch(`${API_BASE_URL}/updates/${id}${query}`, {
-    cache: "no-store",
+    next: { revalidate: 120, tags: ["updates"] },
   });
 
  if (!res.ok) {
