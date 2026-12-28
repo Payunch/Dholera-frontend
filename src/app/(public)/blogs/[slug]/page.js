@@ -379,7 +379,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
             <>
               <ArticleBody content={update.content} />
               <BlogConversionSection
-                blogSlug={canonicalSlug}
+                blogSlug={expectedSlug}
                 blogTitle={resolvedHeadline}
                 blogTags={update.tags || ""}
                 lang={lang}
