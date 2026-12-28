@@ -155,6 +155,10 @@ export default function ProjectsPage() {
                   project.whatsappText || `Hi Naresh, I am inquiring about plotted land availability for ${project.name} in Dholera SIR.`
                 );
 
+                const safeImage = project.image
+                  ? (project.image.startsWith('/') || project.image.startsWith('http') ? project.image : `/images/${project.image}`)
+                  : '/images/dholera-smart-city-residential-tp-2026.jpg';
+
                 return (
                   <div
                     key={project.slug}
@@ -164,7 +168,7 @@ export default function ProjectsPage() {
                       {/* Project Image */}
                       <div className="relative w-full h-64 bg-slate-100 dark:bg-slate-800 overflow-hidden">
                         <Image
-                          src={project.image.startsWith('/') ? project.image : `/images/${project.image}`}
+                          src={safeImage}
                           alt={project.name}
                           fill
                           className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -177,9 +181,13 @@ export default function ProjectsPage() {
                           {project.category}
                         </span>
 
-                        {project.reraApproved && (
+                        {project.verificationStatus === 'verified' && project.reraApproved ? (
                           <span className="absolute top-5 right-5 bg-emerald-500 text-white text-[8px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg z-10 flex items-center gap-1">
                             <ShieldCheck className="h-3 w-3" /> RERA VERIFIED
+                          </span>
+                        ) : (
+                          <span className="absolute top-5 right-5 bg-amber-400 text-slate-950 text-[8px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg z-10">
+                            UNVERIFIED LISTING
                           </span>
                         )}
                       </div>
