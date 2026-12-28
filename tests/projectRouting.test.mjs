@@ -41,6 +41,11 @@ test('Frontend /projects/[slug] dynamic DB routing, 404 handling, metadata, carp
     assert.match(mHtml, /242–323 sq\. yd\. SBU/);
     assert.match(mHtml, /Multipurpose Use NA/);
     assert.match(mHtml, /Residential Use NA/);
+    assert.match(mHtml, /Verification Evidence/);
+    assert.match(mHtml, /Not Yet Independently Verified/);
+    assert.match(mHtml, /Pending Independent Review/);
+    assert.match(mHtml, /project-buyer-enquiry/);
+    assert.match(mHtml, /does not confirm current plot availability/);
     assert.doesNotMatch(mHtml, /"lowPrice":1850000/);
 
     // 2. All 4 existing static project URLs remain 200 OK

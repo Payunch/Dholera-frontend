@@ -1,19 +1,27 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/providers/LanguageProvider";
+import { ProjectBuyerEnquiry } from "@/features/projects/components/ProjectBuyerEnquiry";
 import {
   ChevronLeft,
   ShieldCheck,
   MapPin,
-  MessageSquare,
   Info,
   AlertTriangle,
   FileCheck2,
   ExternalLink,
+  CalendarClock,
 } from "lucide-react";
+
+function formatDateOnly(dateValue) {
+  if (!dateValue) return null;
+  const d = new Date(dateValue);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
 
 function formatInr(amount) {
   const num = Number(amount);
@@ -53,9 +61,24 @@ export function ProjectDetailClient({ project }) {
   const naPermissions = Array.isArray(project.naPermissions)
     ? project.naPermissions
     : [];
-  const waText =
-    project.whatsappText ||
-    `Hi Dholera Platform, I would like current details and verification status for ${project.name}.`;
+  const evidenceItems = Array.isArray(project.verificationEvidence)
+    ? project.verificationEvidence
+    : [];
+  const lastVerifiedLabel = formatDateOnly(project.lastVerifiedAt);
+  const lastPriceLabel = formatDateOnly(project.lastPriceUpdatedAt);
+  const hasEvidenceSection =
+    evidenceItems.length > 0 || Boolean(lastVerifiedLabel) || Boolean(lastPriceLabel);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && typeof window.gtag === "function" && project?.slug) {
+      window.gtag("event", "project_view", {
+        event_category: "project_detail",
+        project_slug: project.slug,
+        project_id: project.id || "",
+        verification_status: project.verificationStatus || "unverified",
+      });
+    }
+  }, [project?.slug, project?.id, project?.verificationStatus]);
 
   return (
     <div className="bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen pt-12 pb-32">
@@ -282,6 +305,79 @@ export function ProjectDetailClient({ project }) {
                 )
               )}
             </div>
+
+            {/* Evidence & Last-Updated Section (rendered only when actual data exists) */}
+            {hasEvidenceSection && (
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
+                    Verification Evidence &amp; Record Dates
+                  </h2>
+                  <span
+                    className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider ${
+                      isVerified
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-50 text-amber-800 border border-amber-200"
+                    }`}
+                  >
+                    {isVerified ? "Independently Verified" : "Not Yet Independently Verified"}
+                  </span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-4 space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <CalendarClock className="h-3.5 w-3.5" />
+                      Last Legal Verification
+                    </span>
+                    <p className="text-sm font-black text-slate-900 dark:text-white">
+                      {lastVerifiedLabel || "Pending Independent Review"}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-4 space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <CalendarClock className="h-3.5 w-3.5" />
+                      Last Price Verification
+                    </span>
+                    <p className="text-sm font-black text-slate-900 dark:text-white">
+                      {lastPriceLabel || "Not Verified"}
+                    </p>
+                  </div>
+                </div>
+
+                {evidenceItems.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                      {isVerified
+                        ? "Independently Verified Supporting Documents"
+                        : "Developer-Provided & Referenced Documents (Pending Independent Verification)"}
+                    </div>
+                    <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                      {evidenceItems.map((doc, idx) => (
+                        <li
+                          key={`${doc.pdfId || doc.sourceFilename || idx}`}
+                          className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                        >
+                          <div>
+                            <div className="font-bold text-slate-900 dark:text-white">
+                              {doc.purpose || doc.title}
+                            </div>
+                            {doc.sourceFilename && (
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                                Source: {doc.sourceFilename}
+                              </div>
+                            )}
+                          </div>
+                          <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-[10px] font-bold uppercase text-slate-600 dark:text-slate-300">
+                            {isVerified ? "Verified" : "Document on File"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right Map & Action Column */}
@@ -321,46 +417,28 @@ export function ProjectDetailClient({ project }) {
               </div>
             </div>
 
-            {/* CTAs Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-8 text-slate-900 dark:text-white space-y-6 shadow-sm">
-              <div className="space-y-2">
-                <h3 className="font-display text-2xl font-black uppercase tracking-tight">
-                  Advisory Desk
-                </h3>
-                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Connect directly with our desk to request developer confirmation on current pricing, plot availability, and RERA status.
-                </p>
-              </div>
+            {/* Project Enquiry Form */}
+            <ProjectBuyerEnquiry project={project} />
 
-              <div className="space-y-4 pt-2">
-                {project.slug === "final-dholera-report" && (
-                  <a
-                    href="/Final_Dholera_Report.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-orange-600 text-white text-xs font-black uppercase tracking-widest hover:bg-orange-700 transition-all"
-                  >
-                    <ExternalLink className="h-5 w-5" />
-                    View PDF Report
-                  </a>
-                )}
+            {/* Utility Links Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-6 space-y-3 shadow-sm">
+              {project.slug === "final-dholera-report" && (
                 <a
-                  href={`https://wa.me/919265496846?text=${encodeURIComponent(waText)}`}
+                  href="/Final_Dholera_Report.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] text-white text-xs font-black uppercase tracking-widest hover:bg-[#128C7E] transition-all"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-orange-600 text-white text-xs font-black uppercase tracking-widest hover:bg-orange-700 transition-all"
                 >
-                  <MessageSquare className="h-5 w-5" />
-                  Inquire on WhatsApp
+                  <ExternalLink className="h-4 w-4" />
+                  View PDF Report
                 </a>
-
-                <Link
-                  href="/clearance-engine"
-                  className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
-                >
-                  Verify via Clearance Engine
-                </Link>
-              </div>
+              )}
+              <Link
+                href="/clearance-engine"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
+              >
+                Verify via Clearance Engine
+              </Link>
             </div>
           </div>
         </div>
