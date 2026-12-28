@@ -62,7 +62,7 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
     onNotice("");
 
     const cleanPhone = sanitizeDigits(phone, 10);
-    const cleanPin = sanitizeDigits(password, 4);
+    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,72}$/;
 
     if (!name.trim()) {
       onError("Please enter your full name.");
@@ -72,8 +72,8 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
       onError("Enter a valid 10-digit Indian mobile number.");
       return;
     }
-    if (!/^\d{4}$/.test(cleanPin)) {
-      onError("PIN must be exactly 4 digits.");
+    if (!strongPasswordRegex.test(password) || password !== password.trim()) {
+      onError("Password must be 8–72 characters with uppercase, lowercase, number, and special character.");
       return;
     }
     if (!acceptedTerms || !acceptedPrivacy) {
@@ -88,7 +88,7 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
         name: name.trim(),
         email: email.trim(),
         phone: cleanPhone,
-        password: cleanPin,
+        password: password,
         acceptedTerms,
         acceptedPrivacy,
         accepted_terms: acceptedTerms,
@@ -117,9 +117,8 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
     onError("");
     onNotice("");
 
-    const cleanPin = sanitizeDigits(loginPin, 4);
-    if (!identifier.trim() || !/^\d{4}$/.test(cleanPin)) {
-      onError("Enter your registered email/mobile and 4-digit PIN.");
+    if (!identifier.trim() || loginPin.length < 4 || loginPin.length > 72) {
+      onError("Enter your registered email/mobile and password.");
       return;
     }
 
@@ -127,7 +126,7 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
     try {
       const res = await apiClient.post("/user-auth/login", {
         identifier: identifier.trim(),
-        password: cleanPin,
+        password: loginPin,
       });
       const data = res.data;
       onAuthenticated({
@@ -171,14 +170,14 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
     onNotice("");
 
     const cleanOtp = sanitizeDigits(resetOtp, 6);
-    const cleanPin = sanitizeDigits(resetPin, 4);
+    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,72}$/;
 
     if (!/^\d{6}$/.test(cleanOtp)) {
       onError("Enter the 6-digit verification code sent to your email.");
       return;
     }
-    if (!/^\d{4}$/.test(cleanPin)) {
-      onError("New PIN must be exactly 4 digits.");
+    if (!strongPasswordRegex.test(resetPin) || resetPin !== resetPin.trim()) {
+      onError("New password must be 8–72 characters with uppercase, lowercase, number, and special character.");
       return;
     }
 
@@ -187,13 +186,13 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
       const res = await apiClient.post("/user-auth/reset-password", {
         email: resetEmail.trim(),
         otp: cleanOtp,
-        password: cleanPin,
+        password: resetPin,
       });
       const data = res.data;
       onAuthenticated({
         token: data.token,
         user: data.user,
-        notice: "PIN updated and signed in successfully.",
+        notice: "Password updated and signed in successfully.",
       });
     } catch (err) {
       onError(err?.response?.data?.error || "Invalid or expired reset code.");
@@ -352,18 +351,19 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
 
               <div>
                 <label className="block text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-                  4-Digit Security PIN
+                  Password (8+ chars, A-Z, a-z, 0-9, symbol)
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                   <input
                     type="password"
                     required
-                    maxLength={4}
-                    inputMode="numeric"
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
                     value={password}
-                    onChange={(e) => setPassword(sanitizeDigits(e.target.value, 4))}
-                    placeholder="4 digits"
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Strong password (8+ chars)"
                     className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] focus:bg-white dark:focus:bg-slate-900 transition-all"
                   />
                 </div>
@@ -455,14 +455,14 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  4-Digit Security PIN
+                  Password
                 </label>
                 <button
                   type="button"
                   onClick={() => switchMode("forgot")}
                   className="text-xs font-bold text-[#FF7A00] hover:underline"
                 >
-                  Forgot PIN?
+                  Forgot Password?
                 </button>
               </div>
               <div className="relative">
@@ -470,11 +470,12 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
                 <input
                   type="password"
                   required
-                  maxLength={4}
-                  inputMode="numeric"
+                  minLength={4}
+                  maxLength={72}
+                  autoComplete="current-password"
                   value={loginPin}
-                  onChange={(e) => setLoginPin(sanitizeDigits(e.target.value, 4))}
-                  placeholder="Enter 4-digit PIN"
+                  onChange={(e) => setLoginPin(e.target.value)}
+                  placeholder="Enter your password"
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#FF7A00] focus:bg-white dark:focus:bg-slate-900 transition-all"
                 />
               </div>
@@ -496,7 +497,7 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
               <form onSubmit={handleRequestReset} className="space-y-4">
                 <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   Enter the email address associated with your Investor Portal account. We will send a
-                  6-digit verification code to reset your 4-digit PIN.
+                  6-digit verification code to reset your password.
                 </p>
                 <div>
                   <label className="block text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
@@ -526,7 +527,7 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
               <form onSubmit={handleConfirmReset} className="space-y-4">
                 <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   Enter the 6-digit verification code sent to <strong>{resetEmail}</strong> and choose
-                  your new 4-digit security PIN.
+                  your new strong password.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -546,16 +547,17 @@ export function InvestorAuthCard({ onAuthenticated, onNotice, onError }) {
                   </div>
                   <div>
                     <label className="block text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-                      New 4-Digit PIN
+                      New Strong Password
                     </label>
                     <input
                       type="password"
                       required
-                      maxLength={4}
-                      inputMode="numeric"
+                      minLength={8}
+                      maxLength={72}
+                      autoComplete="new-password"
                       value={resetPin}
-                      onChange={(e) => setResetPin(sanitizeDigits(e.target.value, 4))}
-                      placeholder="4 digits"
+                      onChange={(e) => setResetPin(e.target.value)}
+                      placeholder="8+ chars (A-Z, a-z, 0-9, symbol)"
                       className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#FF7A00]"
                     />
                   </div>
