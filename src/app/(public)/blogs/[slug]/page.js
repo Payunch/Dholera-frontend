@@ -16,6 +16,7 @@ import { getBlogSlug, getBlogPath } from "@/lib/blogSlug";
 import { CommentSection } from "@/features/updates/components/CommentSection";
 import { BlogQuickLinks } from "@/features/updates/components/BlogQuickLinks";
 import { BlogLeadMagnets } from "@/features/updates/components/BlogLeadMagnets";
+import { BlogConversionSection } from "@/features/updates/components/BlogConversionSection";
 import { Translate } from "@/components/i18n/Translate";
 import { extractFaqSchema } from "@/lib/faqSchema";
 
@@ -377,6 +378,12 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
           ) : (
             <>
               <ArticleBody content={update.content} />
+              <BlogConversionSection
+                blogSlug={canonicalSlug}
+                blogTitle={resolvedHeadline}
+                blogTags={update.tags || ""}
+                lang={lang}
+              />
               <BlogLeadMagnets blogTitle={update.title} relatedBlogs={relatedBlogs} lang={lang} />
               <BlogQuickLinks blogTitle={update.title} />
               <CommentSection updateId={update.id} />
