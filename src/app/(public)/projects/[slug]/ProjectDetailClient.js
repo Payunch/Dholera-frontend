@@ -3,205 +3,368 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Project } from "@/data/projects";
 import { useLanguage } from "@/providers/LanguageProvider";
 import {
-    ChevronLeft,
-    ShieldCheck,
-    MapPin,
-    MessageSquare,
-    Info,
-    CheckCircle2,
-    Calendar,
-    Grid,
-    Building,
-    Landmark,
-    ExternalLink
+  ChevronLeft,
+  ShieldCheck,
+  MapPin,
+  MessageSquare,
+  Info,
+  AlertTriangle,
+  FileCheck2,
+  ExternalLink,
 } from "lucide-react";
 
-
+function formatInr(amount) {
+  const num = Number(amount);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  if (num >= 10000000) return `₹${(num / 10000000).toFixed(2).replace(/\.00$/, "")} Cr`;
+  if (num >= 100000) return `₹${(num / 100000).toFixed(2).replace(/\.00$/, "")} Lakhs`;
+  return `₹${num.toLocaleString("en-IN")}`;
+}
 
 export function ProjectDetailClient({ project }) {
-    const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
-    const title = project.name;
-    const tagline = t(project.taglineKey);
-    const description = t(project.descKey);
+  const title = project.name;
+  const tagline = project.tagline || (project.taglineKey ? t(project.taglineKey) : "");
+  const description =
+    project.description ||
+    (project.descKey ? t(project.descKey) : "") ||
+    `${project.name} in ${project.location || "Dholera SIR"}.`;
 
-    return (
-        <div className="bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen pt-12 pb-32 dark:bg-slate-900">
-            <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+  const isVerified = project.verificationStatus === "verified";
+  const safeImage = project.image
+    ? project.image.startsWith("/") || project.image.startsWith("http")
+      ? project.image
+      : `/images/${project.image}`
+    : "/images/dholera-smart-city-residential-tp-2026.jpg";
 
-                {/* Back Link */}
-                <Link
-                    href="/projects"
-                    className="mb-10 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-orange-600"
-                >
-                    <ChevronLeft className="h-4 w-4" />
-                    Back to Projects Hub
-                </Link>
+  const minPrice = formatInr(project.priceMin);
+  const maxPrice = formatInr(project.priceMax);
+  const priceDisplayText =
+    minPrice && maxPrice
+      ? `${minPrice} – ${maxPrice}`
+      : minPrice || project.priceDisplay || "Unavailable / Price on Request";
 
-                {/* Hero Info Grid */}
-                <div className="grid lg:grid-cols-12 gap-12 items-start">
+  const plotCategories = Array.isArray(project.plotSizeCategories)
+    ? project.plotSizeCategories
+    : [];
+  const naPermissions = Array.isArray(project.naPermissions)
+    ? project.naPermissions
+    : [];
+  const waText =
+    project.whatsappText ||
+    `Hi Dholera Platform, I would like current details and verification status for ${project.name}.`;
 
-                    {/* Left Details Column (8 Cols on large screen) */}
-                    <div className="lg:col-span-7 space-y-8">
+  return (
+    <div className="bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen pt-12 pb-32">
+      <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+        {/* Back Link */}
+        <Link
+          href="/projects"
+          className="mb-10 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-orange-600"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Back to Projects Hub
+        </Link>
 
-                        {/* Header copy */}
-                        <div className="space-y-4">
-                            <div className="flex flex-wrap gap-2 items-center">
-                                <span className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-[9px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-xl shadow-sm">
-                                    {project.category}
-                                </span>
-
-                                {project.reraApproved ? (
-                                    <span className="inline-flex items-center gap-1 bg-green-50 text-green-700 text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border border-green-100 shadow-sm">
-                                        <ShieldCheck className="h-3.5 w-3.5" />
-                                        RERA Approved
-                                    </span>
-                                ) : (
-                                    <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border border-amber-100 shadow-sm">
-                                        <Info className="h-3.5 w-3.5" />
-                                        Clearance Pending
-                                    </span>
-                                )}
-                            </div>
-
-                            <h1 className="font-display text-4xl font-black uppercase tracking-tight text-slate-900 dark:text-white md:text-5xl leading-tight">
-                                {title}
-                            </h1>
-
-                            <p className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                {tagline}
-                            </p>
-                        </div>
-
-                        {/* Project Image */}
-                        <div className="relative h-64 md:h-96 w-full bg-white dark:bg-slate-900 border border-slate-200 rounded-[2.5rem] overflow-hidden shadow-sm">
-                            <Image
-                                src={project.image}
-                                alt={project.name}
-                                fill
-                                className="object-cover"
-                                priority
-                            />
-                            <div className="absolute inset-0 bg-slate-950/10" />
-                        </div>
-
-                        {/* Overview / Story Card */}
-                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-8 md:p-12 shadow-sm space-y-6">
-                            <h2 className="font-display text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                                Project Overview
-                            </h2>
-
-                            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">
-                                {description}
-                            </p>
-
-                            {/* Specs Table List */}
-                            <div className="pt-6 border-t border-slate-100 dark:border-slate-800 grid gap-6 sm:grid-cols-2">
-                                <div className="space-y-1">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Available Sizes</span>
-                                    <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase">{project.plotSizes}</p>
-                                </div>
-                                <div className="space-y-1">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Offering</span>
-                                    <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase">{project.offering}</p>
-                                </div>
-                                <div className="space-y-1">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Internal Roads</span>
-                                    <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase">{project.roadWidth}</p>
-                                </div>
-                                <div className="space-y-1">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Zoning Designation</span>
-                                    <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase">{project.zoning}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    {/* Right Map & Action Column (5 Cols) */}
-                    <div className="lg:col-span-5 space-y-8 sticky top-28">
-
-                        {/* Map Frame Card */}
-                        <div className="bg-white dark:bg-slate-900 border border-slate-100 rounded-[2.5rem] p-6 shadow-sm space-y-6">
-                            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                                <div className="flex items-center gap-2">
-                                    <MapPin className="h-5 w-5 text-orange-600" />
-                                    <span className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white font-display">
-                                        Geographic Alignment
-                                    </span>
-                                </div>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                    TP Coordinates
-                                </span>
-                            </div>
-
-                            {/* Map Embed Frame */}
-                            <div className="relative rounded-2xl overflow-hidden border border-slate-150 shadow-sm bg-white dark:bg-slate-900 h-[300px] flex">
-                                <iframe
-                                    title={`${project.name} Google Map Location`}
-                                    src={project.mapUrl}
-                                    className="w-full h-full border-0"
-                                    loading="lazy"
-                                    allowFullScreen
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Project Location</span>
-                                <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase leading-tight">{project.location}</p>
-                            </div>
-                        </div>
-
-                        {/* CTAs Card */}
-                        <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 text-slate-900 dark:text-white space-y-6 shadow-xl shadow-slate-950/5">
-                            <div className="space-y-2">
-                                <h3 className="font-display text-2xl font-black uppercase tracking-tight">
-                                    Advisory Desk
-                                </h3>
-                                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-relaxed">
-                                    Connect directly with our infrastructure desk to verify survey records, zoning boundaries, and current pricing.
-                                </p>
-                            </div>
-
-                            <div className="space-y-4 pt-4">
-                                {project.slug === "final-dholera-report" && (
-                                    <a
-                                        href="/Final_Dholera_Report.pdf"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-orange-600 text-white text-xs font-black uppercase tracking-widest hover:bg-orange-700 transition-all shadow-lg shadow-orange-500/10"
-                                    >
-                                        <ExternalLink className="h-5 w-5" />
-                                        View PDF Report
-                                    </a>
-                                )}
-                                <a
-                                    href={`https://wa.me/919265496846?text=${encodeURIComponent(project.whatsappText)}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] text-white text-xs font-black uppercase tracking-widest hover:bg-[#128C7E] transition-all shadow-lg shadow-green-500/10"
-                                >
-                                    <MessageSquare className="h-5 w-5" />
-                                    Inquire on WhatsApp
-                                </a>
-
-                                <Link
-                                    href="/clearance-engine"
-                                    className="flex h-16 w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-700 transition-all shadow-sm"
-                                >
-                                    Verify via Clearance Engine
-                                </Link>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
+        {/* Unverified Disclaimer Banner */}
+        {!isVerified && (
+          <div className="mb-8 rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 p-4 sm:p-5 flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="text-xs text-amber-900 dark:text-amber-200 space-y-1">
+              <p className="font-black uppercase tracking-wider">
+                Unverified Listing — Pending Independent Verification
+              </p>
+              <p className="leading-relaxed">
+                This listing has not yet completed independent legal, RERA, and pricing verification. Do not treat unverified figures as confirmed availability or current market transaction prices.
+              </p>
             </div>
+          </div>
+        )}
+
+        {/* Hero Info Grid */}
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          {/* Left Details Column */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-2 items-center">
+                <span className="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-[9px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-xl">
+                  {project.category}
+                </span>
+
+                {isVerified ? (
+                  <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border border-emerald-200">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Verified Property
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border border-amber-300">
+                    <AlertTriangle className="h-3.5 w-3.5" />
+                    Unverified Listing
+                  </span>
+                )}
+
+                <span className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl">
+                  <Info className="h-3.5 w-3.5" />
+                  RERA: {project.reraStatus || "Pending Verification"}
+                </span>
+              </div>
+
+              <h1 className="font-display text-4xl font-black uppercase tracking-tight text-slate-900 dark:text-white md:text-5xl leading-tight">
+                {title}
+              </h1>
+
+              {project.developer && (
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  Developer: {project.developer}
+                  {project.surveyNumbers ? ` • Survey Nos. ${project.surveyNumbers}` : ""}
+                  {project.totalPlannedPlots ? ` • ${project.totalPlannedPlots} Planned Plots` : ""}
+                </p>
+              )}
+
+              {tagline && tagline !== project.taglineKey && (
+                <p className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  {tagline}
+                </p>
+              )}
+            </div>
+
+            {/* Project Image */}
+            <div className="relative h-64 md:h-96 w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] overflow-hidden shadow-sm">
+              <Image
+                src={safeImage}
+                alt={project.name}
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-slate-950/10" />
+            </div>
+
+            {/* Overview Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-6 sm:p-10 shadow-sm space-y-6">
+              <h2 className="font-display text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
+                Project Overview &amp; Status
+              </h2>
+
+              <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">
+                {description}
+              </p>
+
+              {/* Key Commercial & Legal Metadata */}
+              <div className="pt-6 border-t border-slate-100 dark:border-slate-800 grid gap-6 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    Asking Price
+                  </span>
+                  <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                    {priceDisplayText}
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    RERA Status
+                  </span>
+                  <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                    {project.reraStatus || "Pending Verification"}
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    Offering
+                  </span>
+                  <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                    {project.offering || "Plotted Development"}
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    Internal Roads
+                  </span>
+                  <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                    {project.roadWidth || "Per Proposed Layout"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Structured Plot-Size Categories (Carpet vs SBU) */}
+              {plotCategories.length > 0 ? (
+                <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                  <div>
+                    <h3 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white">
+                      Planned Plot-Size Categories (Area Table 03-08-2026)
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      These figures represent the area table&apos;s planned categories, not confirmed currently available plots.
+                    </p>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 dark:bg-slate-800/80 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                        <tr>
+                          <th className="px-4 py-3">Category</th>
+                          <th className="px-4 py-3">Carpet Area (Sq. Yd.)</th>
+                          <th className="px-4 py-3">Super Built-Up / SBU (Sq. Yd.)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {plotCategories.map((cat) => (
+                          <tr key={cat.category} className="bg-white dark:bg-slate-900">
+                            <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
+                              {cat.category}
+                            </td>
+                            <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                              {cat.carpetSqYd} sq. yd. carpet
+                            </td>
+                            <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                              {cat.sbuSqYd} sq. yd. SBU
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ) : (
+                project.plotSizes && (
+                  <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Plot Sizes
+                    </span>
+                    <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                      {project.plotSizes}
+                    </p>
+                  </div>
+                )
+              )}
+
+              {/* Separate Survey-Wise NA Permissions */}
+              {naPermissions.length > 0 ? (
+                <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white flex items-center gap-2">
+                    <FileCheck2 className="h-4 w-4 text-[#FF7A00]" />
+                    Survey-Wise NA Permissions (Recorded Separately)
+                  </h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {naPermissions.map((perm) => (
+                      <div
+                        key={perm.surveyNumber}
+                        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-1"
+                      >
+                        <div className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                          Survey No. {perm.surveyNumber}: {perm.useType}
+                        </div>
+                        <div className="text-xs text-slate-600 dark:text-slate-300">
+                          Order No. {perm.orderNo} ({perm.orderDate})
+                        </div>
+                        {perm.areaSqM && (
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                            Area: {Number(perm.areaSqM).toLocaleString("en-IN")} sq. m.
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                project.zoning && (
+                  <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Zoning Designation
+                    </span>
+                    <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+                      {project.zoning}
+                    </p>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* Right Map & Action Column */}
+          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-6 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-5 w-5 text-orange-600" />
+                  <span className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white font-display">
+                    Location Details
+                  </span>
+                </div>
+                <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  {project.tpZone || "Dholera Region"}
+                </span>
+              </div>
+
+              {project.mapUrl ? (
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900 h-[300px] flex">
+                  <iframe
+                    title={`${project.name} Google Map Location`}
+                    src={project.mapUrl}
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                </div>
+              ) : null}
+
+              <div className="space-y-2">
+                <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  Project Location
+                </span>
+                <p className="text-sm font-black text-slate-800 dark:text-slate-200 uppercase leading-tight">
+                  {project.location || "Dholera SIR, Gujarat"}
+                </p>
+              </div>
+            </div>
+
+            {/* CTAs Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-8 text-slate-900 dark:text-white space-y-6 shadow-sm">
+              <div className="space-y-2">
+                <h3 className="font-display text-2xl font-black uppercase tracking-tight">
+                  Advisory Desk
+                </h3>
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Connect directly with our desk to request developer confirmation on current pricing, plot availability, and RERA status.
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-2">
+                {project.slug === "final-dholera-report" && (
+                  <a
+                    href="/Final_Dholera_Report.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-orange-600 text-white text-xs font-black uppercase tracking-widest hover:bg-orange-700 transition-all"
+                  >
+                    <ExternalLink className="h-5 w-5" />
+                    View PDF Report
+                  </a>
+                )}
+                <a
+                  href={`https://wa.me/919265496846?text=${encodeURIComponent(waText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] text-white text-xs font-black uppercase tracking-widest hover:bg-[#128C7E] transition-all"
+                >
+                  <MessageSquare className="h-5 w-5" />
+                  Inquire on WhatsApp
+                </a>
+
+                <Link
+                  href="/clearance-engine"
+                  className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
+                >
+                  Verify via Clearance Engine
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-    );
+      </div>
+    </div>
+  );
 }

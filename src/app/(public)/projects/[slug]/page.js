@@ -1,100 +1,120 @@
 import { notFound } from "next/navigation";
-import { projects } from "@/data/projects";
+import { getProjectBySlug } from "@/features/projects/api";
 import { ProjectDetailClient } from "./ProjectDetailClient";
+
+export const dynamic = "force-dynamic";
+
+function resolveProjectImage(image) {
+  if (!image) return "/images/dholera-smart-city-residential-tp-2026.jpg";
+  if (image.startsWith("http") || image.startsWith("/")) return image;
+  return `/images/${image}`;
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = await getProjectBySlug(slug);
 
-  if (!project) return {};
+  if (!project) {
+    return {
+      title: "Project Not Found | DholeraPlatform",
+    };
+  }
+
+  const isVerified = project.verificationStatus === "verified";
+  const imageUrl = resolveProjectImage(project.image);
+  const statusPhrase = isVerified
+    ? "Verified Dholera project"
+    : "Unverified listing (pending independent legal and price verification)";
+  const description = `${project.name} in ${project.location || "Dholera SIR"} — ${statusPhrase}. ${project.offering || ""} RERA status: ${project.reraStatus || "Pending Verification"}.`.trim();
 
   return {
-    title: `${project.name} | Dholera Investment Project`,
-    description: `${project.name} offers ${project.offering} in the ${project.category} zone. Plot sizes: ${project.plotSizes}. Zoning: ${project.zoning}.`,
+    title: `${project.name} | Dholera Project Matrix`,
+    description: description.slice(0, 160),
     alternates: {
       canonical: `https://www.dholeraplatform.com/projects/${project.slug}`,
       languages: {
-        'en': `https://www.dholeraplatform.com/projects/${project.slug}`,
-        'gu': `https://www.dholeraplatform.com/gu/projects/${project.slug}`,
-        'hi': `https://www.dholeraplatform.com/hi/projects/${project.slug}`,
-        'x-default': `https://www.dholeraplatform.com/projects/${project.slug}`,
-      }
+        en: `https://www.dholeraplatform.com/projects/${project.slug}`,
+        gu: `https://www.dholeraplatform.com/gu/projects/${project.slug}`,
+        hi: `https://www.dholeraplatform.com/hi/projects/${project.slug}`,
+        "x-default": `https://www.dholeraplatform.com/projects/${project.slug}`,
+      },
     },
     openGraph: {
       title: `${project.name} | Dholera Projects`,
-      description: `${project.name} offers ${project.offering} in the ${project.category} zone. Plot sizes: ${project.plotSizes}. Zoning: ${project.zoning}.`,
-      images: [{ url: project.image }],
+      description: description.slice(0, 160),
+      images: [{ url: imageUrl }],
     },
     twitter: {
       card: "summary_large_image",
       title: project.name,
-      description: `${project.name} offers ${project.offering} in the ${project.category} zone. Plot sizes: ${project.plotSizes}. Zoning: ${project.zoning}.`,
-      images: [project.image],
-    }
+      description: description.slice(0, 160),
+      images: [imageUrl],
+    },
   };
-}
-
-export async function generateStaticParams() {
-  return projects.map((p) => ({
-    slug: p.slug,
-  }));
 }
 
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = await getProjectBySlug(slug);
 
   if (!project) {
     notFound();
   }
 
-  const priceNum = project.priceNumeric || 1850000;
+  const imageUrl = resolveProjectImage(project.image);
+  const fullImageUrl = imageUrl.startsWith("http")
+    ? imageUrl
+    : `https://www.dholeraplatform.com${imageUrl}`;
+
+  const hasVerifiedPrice =
+    project.verificationStatus === "verified" &&
+    Number(project.priceMin) > 0;
+
   const listingSchema = {
     "@context": "https://schema.org",
     "@type": "RealEstateListing",
     name: project.name,
-    description: `${project.name} offers ${project.offering} in Dholera SIR (${project.category} zone). Available plot sizes: ${project.plotSizes}. Zoning: ${project.zoning}.`,
+    description: `${project.name} in ${project.location || "Dholera SIR"}. ${project.offering || ""}`.trim(),
     url: `https://www.dholeraplatform.com/projects/${project.slug}`,
-    image: project.image?.startsWith("http") ? project.image : `https://www.dholeraplatform.com${project.image}`,
+    image: fullImageUrl,
     category: project.category,
-    datePosted: "2026-01-01",
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      lowPrice: priceNum,
-      highPrice: priceNum * 3,
-      price: priceNum,
-      availability: "https://schema.org/InStock",
-      validFrom: "2026-01-01",
-      seller: {
-        "@type": "RealEstateAgent",
-        name: "Dholera Platform",
-        telephone: "+91-8200448270",
-        url: "https://www.dholeraplatform.com"
-      }
-    },
+    ...(hasVerifiedPrice
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "INR",
+            lowPrice: Number(project.priceMin),
+            ...(Number(project.priceMax) > 0
+              ? { highPrice: Number(project.priceMax) }
+              : {}),
+            seller: {
+              "@type": "RealEstateAgent",
+              name: "Dholera Platform",
+              telephone: "+91-8200448270",
+              url: "https://www.dholeraplatform.com",
+            },
+          },
+        }
+      : {}),
     about: {
       "@type": "Place",
       name: `${project.name} Site`,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Dholera SIR",
+        addressLocality: project.location || "Dholera SIR",
         addressRegion: "Gujarat",
-        addressCountry: "IN"
+        addressCountry: "IN",
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "22.2450",
-        longitude: "72.1950"
-      }
-    }
+    },
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(listingSchema).replace(/</g, "\\u003c"),
+        }}
       />
       <ProjectDetailClient project={project} />
     </>
