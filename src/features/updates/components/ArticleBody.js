@@ -1,5 +1,18 @@
 import React from "react";
 
+/**
+ * Strip dangerous tags, event-handler attributes, and javascript:/data: URIs
+ * from HTML before rendering via dangerouslySetInnerHTML.
+ */
+function sanitizeHtml(html) {
+  if (!html) return "";
+  return String(html)
+    .replace(/<\s*(script|iframe|object|embed|svg|math|style|link|meta|base|form)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+    .replace(/<\s*(script|iframe|object|embed|svg|math|style|link|meta|base|form)\b[^>]*\/?>/gi, "")
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s+(href|src|xlink:href|formaction|action)\s*=\s*(["'])\s*(?:javascript|vbscript|data\s*:[^,]*html)[\s\S]*?\2/gi, ' $1="#"');
+}
+
 function makeTablesResponsive(html) {
   if (!html || !html.includes("<table")) return html;
 
@@ -157,10 +170,12 @@ export function ArticleBody({ content }) {
   // Convert FAQ boxes into clean interactive Q&A accordions
   parsedContent = transformFaqAccordions(parsedContent);
 
+  const safeHtml = sanitizeHtml(parsedContent);
+
   return (
     <div
       className="wp-content mt-6 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 md:text-xl md:leading-loose"
-      dangerouslySetInnerHTML={{ __html: parsedContent }}
+      dangerouslySetInnerHTML={{ __html: safeHtml }}
     />
   );
 }

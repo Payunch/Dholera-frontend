@@ -1237,9 +1237,12 @@ export function getRowOfRT(row, keyArray) {
 }
 
 export function stripHtmlTags(htmlString) {
-  const tempDiv = document.createElement("div");
-  tempDiv.innerHTML = htmlString;
-  return tempDiv.textContent || tempDiv.innerText || "";
+  if (!htmlString) return "";
+  if (typeof DOMParser !== "undefined") {
+    const doc = new DOMParser().parseFromString(String(htmlString), "text/html");
+    return doc.body.textContent || "";
+  }
+  return String(htmlString).replace(/<[^>]*>/g, "");
 }
 
 //#endregion
