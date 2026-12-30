@@ -9,7 +9,6 @@ import { ArticleBody } from "@/features/updates/components/ArticleBody";
 import { cn } from "@/lib/utils";
 import { SITE_BASE_URL } from "@/lib/api";
 import { BlogPopupTrigger } from "@/components/leads/BlogPopupTrigger";
-import { ShareButton } from "./ShareButton";
 import { siteConfig } from "@/config/site";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import { getBlogSlug, getBlogPath } from "@/lib/blogSlug";
@@ -17,6 +16,9 @@ import { CommentSection } from "@/features/updates/components/CommentSection";
 import { BlogQuickLinks } from "@/features/updates/components/BlogQuickLinks";
 import { BlogLeadMagnets } from "@/features/updates/components/BlogLeadMagnets";
 import { BlogConversionSection } from "@/features/updates/components/BlogConversionSection";
+import { BlogMobileStickyBar } from "@/features/updates/components/BlogMobileStickyBar";
+import { BlogShareStrip } from "@/features/updates/components/BlogShareStrip";
+import { BlogRateSheetLeadMagnet } from "@/features/updates/components/BlogRateSheetLeadMagnet";
 import { Translate } from "@/components/i18n/Translate";
 import { extractFaqSchema } from "@/lib/faqSchema";
 
@@ -113,7 +115,7 @@ const TOPIC_KEYWORDS = [
   "collector", "legal", "registry", "commercial", "residential", "industrial", "price", "rate"
 ];
 
-function selectRelatedBlogs(allUpdates, currentUpdate, lang, fallbackImg) {
+function selectRelatedBlogs(allUpdates, currentUpdate, lang, fallbackImg, audience = "web") {
   if (!Array.isArray(allUpdates) || allUpdates.length === 0) return [];
 
   const currentTags = (currentUpdate.tags || "")
@@ -161,7 +163,8 @@ function selectRelatedBlogs(allUpdates, currentUpdate, lang, fallbackImg) {
       }
 
       const itemSlug = getBlogSlug(item);
-      const href = (lang && lang !== "en") ? `/${lang}/blogs/${itemSlug}` : `/blogs/${itemSlug}`;
+      const baseHref = (lang && lang !== "en") ? `/${lang}/blogs/${itemSlug}` : `/blogs/${itemSlug}`;
+      const href = audience === "app" || item.isExclusive ? `${baseHref}?audience=app` : baseHref;
 
       return {
         id: item.id,
@@ -248,7 +251,8 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
   };
 
   const faqSchema = extractFaqSchema(update.content);
-  const relatedBlogs = selectRelatedBlogs(allUpdates, update, lang, DEFAULT_FALLBACK_IMG);
+  const relatedBlogs = selectRelatedBlogs(allUpdates, update, lang, DEFAULT_FALLBACK_IMG, audience);
+  const shareUrl = `${siteConfig.url}${localizedPath}${update.isExclusive ? "?audience=app" : ""}`;
 
   return (
     <article className="bg-white dark:bg-slate-900 pt-8 md:pt-12 pb-24">
@@ -267,11 +271,17 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
         />
       )}
       <BlogPopupTrigger blogTitle={update.title} />
+      <BlogMobileStickyBar
+        blogSlug={expectedSlug}
+        blogTitle={resolvedHeadline}
+        canonicalUrl={shareUrl}
+        isExclusive={Boolean(update.isExclusive)}
+      />
       <div className="container mx-auto px-4 md:px-8">
         <div className="mx-auto max-w-4xl">
           {/* Back Navigation */}
           <Link
-            href={`${langPrefix}/blogs`}
+            href={`${langPrefix}/blogs${audience === "app" ? "?audience=app" : ""}`}
             className="mb-4 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-slate-400 transition-colors hover:text-orange-600"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -308,7 +318,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
               </div>
             )}
 
-            <div className="flex items-center justify-between border-y border-slate-100 dark:border-slate-800 py-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-y border-slate-100 dark:border-slate-800 py-3">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white font-black text-xs border border-slate-200 dark:border-slate-700">
                   DP
@@ -318,10 +328,11 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Verified Analysis</span>
                 </div>
               </div>
-              <ShareButton 
-                title={resolvedHeadline} 
-                text={`Read this article on Dholera Platform: ${resolvedHeadline}`} 
-                url={`${siteConfig.url}${localizedPath}${update.isExclusive ? "?audience=app" : ""}`}
+              <BlogShareStrip
+                headline={resolvedHeadline}
+                shareUrl={shareUrl}
+                blogSlug={expectedSlug}
+                position="top"
               />
             </div>
           </header>
@@ -378,13 +389,29 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
           ) : (
             <>
               <ArticleBody content={update.content} />
+              <BlogShareStrip
+                headline={resolvedHeadline}
+                shareUrl={shareUrl}
+                blogSlug={expectedSlug}
+                position="bottom"
+              />
+              <BlogRateSheetLeadMagnet
+                blogSlug={expectedSlug}
+                blogTitle={resolvedHeadline}
+                lang={lang}
+              />
               <BlogConversionSection
                 blogSlug={expectedSlug}
                 blogTitle={resolvedHeadline}
                 blogTags={update.tags || ""}
                 lang={lang}
               />
-              <BlogLeadMagnets blogTitle={update.title} relatedBlogs={relatedBlogs} lang={lang} />
+              <BlogLeadMagnets
+                blogTitle={update.title}
+                relatedBlogs={relatedBlogs}
+                lang={lang}
+                audience={audience}
+              />
               <BlogQuickLinks blogTitle={update.title} />
               <CommentSection updateId={update.id} />
             </>

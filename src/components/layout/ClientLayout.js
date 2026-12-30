@@ -39,6 +39,7 @@ export default function ClientLayout({
   const isAdminPath = pathname?.startsWith('/admin');
   const isLandingPath = pathname === '/landing' || pathname?.startsWith('/landing/');
   const isNavagamProjectPath = pathname === '/navagam_project';
+  const isBlogDetailPath = /^\/(?:(?:hi|gu)\/)?blogs\/(?!dholera-sir-ultimate-investment-destination-2026(?:\/)?$)[^/]+\/?$/.test(pathname || '');
 
  useEffect(() => {
   import("bootstrap/dist/js/bootstrap.bundle.min.js");
@@ -85,7 +86,7 @@ export default function ClientLayout({
  </React.Suspense>
  <ConsentBanner />
  <LanguageGate />
- <FloatingActions hidePdfAction={isNavagamProjectPath} />
+ <FloatingActions hidePdfAction={isNavagamProjectPath} hideMobileBar={isBlogDetailPath} />
  {!isLandingPath && <LeadCaptureModal />}
  </ClientProviders>
  );

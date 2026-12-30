@@ -25,8 +25,11 @@ const LABELS = {
 export function BlogLeadMagnets({
   relatedBlogs = [],
   lang = "en",
+  audience = "web",
 }) {
   const t = LABELS[lang] || LABELS.en;
+  const langPrefix = lang && lang !== "en" ? `/${lang}` : "";
+  const viewAllHref = audience === "app" ? `${langPrefix}/blogs?audience=app` : `${langPrefix}/blogs`;
 
   if (!Array.isArray(relatedBlogs) || relatedBlogs.length === 0) {
     return null;
@@ -45,7 +48,7 @@ export function BlogLeadMagnets({
         </div>
 
         <Link
-          href="/blogs"
+          href={viewAllHref}
           className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#FF7A00] hover:underline"
         >
           <span>{t.viewAll}</span>

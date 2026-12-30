@@ -42,7 +42,7 @@ const CATEGORIES = [
   { label: 'Connectivity', slug: 'connectivity' },
 ];
 
-export default function BlogsClient({ initialUpdates, hasError, lang = 'en' }) {
+export default function BlogsClient({ initialUpdates, hasError, lang = 'en', audience }) {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -215,9 +215,13 @@ export default function BlogsClient({ initialUpdates, hasError, lang = 'en' }) {
 
                 const excerpt = sanitizeExcerpt(post.content);
                 const badge = cleanCategoryBadge(post.category);
-                const postHref = post.lang
+                const baseHref = post.lang
                   ? getBlogPath(post)
                   : getBlogPath({ ...post, lang });
+                const postHref =
+                  audience === "app" || post.isExclusive
+                    ? `${baseHref}?audience=app`
+                    : baseHref;
 
                 return (
                   <Link 

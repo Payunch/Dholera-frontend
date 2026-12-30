@@ -11,7 +11,12 @@ export function BlogPopupTrigger({ blogTitle = "Dholera Investment Update" }) {
     if (hasTriggered) return;
 
     // Check if dismissed in this session
-    const dismissed = sessionStorage.getItem('blog_lead_popup_dismissed');
+    let dismissed = null;
+    try {
+      dismissed = sessionStorage.getItem('blog_lead_popup_dismissed');
+    } catch {
+      dismissed = null;
+    }
     if (dismissed === 'true') return;
 
     // Trigger popup strictly after 18 seconds (15+ seconds)
@@ -25,12 +30,20 @@ export function BlogPopupTrigger({ blogTitle = "Dholera Investment Update" }) {
 
   const handleClose = () => {
     setShowPopup(false);
-    sessionStorage.setItem('blog_lead_popup_dismissed', 'true');
+    try {
+      sessionStorage.setItem('blog_lead_popup_dismissed', 'true');
+    } catch {
+      // Ignore storage errors in restricted browsers/WebViews
+    }
   };
 
   const handleWhatsAppClick = () => {
     setShowPopup(false);
-    sessionStorage.setItem('blog_lead_popup_dismissed', 'true');
+    try {
+      sessionStorage.setItem('blog_lead_popup_dismissed', 'true');
+    } catch {
+      // Ignore storage errors in restricted browsers/WebViews
+    }
 
     // Fire Meta Pixel Contact Event
     if (typeof window !== "undefined" && window.fbq) {
@@ -46,7 +59,10 @@ export function BlogPopupTrigger({ blogTitle = "Dholera Investment Update" }) {
   if (!showPopup) return null;
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/85 backdrop-blur-lg p-4 animate-in fade-in duration-500">
+    <div
+      data-blog-popup-modal="true"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/85 backdrop-blur-lg p-4 animate-in fade-in duration-500"
+    >
       <div className="relative w-full max-w-[420px] overflow-hidden rounded-[2.5rem] bg-slate-900/95 backdrop-blur-2xl shadow-2xl border border-slate-700/60 p-8 animate-in zoom-in-95 duration-300">
         <button
           onClick={handleClose}

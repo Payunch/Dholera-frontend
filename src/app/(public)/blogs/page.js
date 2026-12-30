@@ -93,6 +93,7 @@ export default async function BlogsPage({ searchParams }) {
   const resolvedSearchParams = await searchParams;
   const cookieStore = await cookies();
   const lang = resolveLang(resolvedSearchParams?.explicitLang, cookieStore);
+  const audience = resolvedSearchParams?.audience === "app" ? "app" : undefined;
   const meta = BLOGS_META[lang] || BLOGS_META.en;
   const homePath = lang === "en" ? "/" : `/${lang}`;
   const blogsPath = lang === "en" ? "/blogs" : `/${lang}/blogs`;
@@ -101,11 +102,11 @@ export default async function BlogsPage({ searchParams }) {
   let hasError = false;
 
   try {
-    updates = await getUpdates(undefined, lang);
+    updates = await getUpdates(undefined, lang, audience);
   } catch (error) {
     console.error("Failed to fetch updates:", error);
     try {
-      updates = await getUpdates();
+      updates = await getUpdates(undefined, undefined, audience);
     } catch (fallbackError) {
       console.error("Fallback fetch also failed:", fallbackError);
       hasError = true;
@@ -125,15 +126,16 @@ export default async function BlogsPage({ searchParams }) {
       itemListElement: publishedList.map((post, index) => {
         const slug = getBlogSlug(post);
         const itemPath = lang === "en" ? `/blogs/${slug}` : `/${lang}/blogs/${slug}`;
+        const itemUrl = `${siteConfig.url}${itemPath}${audience === "app" || post.isExclusive ? "?audience=app" : ""}`;
         return {
           "@type": "ListItem",
           position: index + 1,
-          url: `${siteConfig.url}${itemPath}`,
+          url: itemUrl,
           name: post.seoTitle || post.title,
           item: {
             "@type": "Article",
             headline: post.seoTitle || post.title,
-            url: `${siteConfig.url}${itemPath}`,
+            url: itemUrl,
             ...(post.publishedAt || post.createdAt
               ? { datePublished: post.publishedAt || post.createdAt }
               : {}),
@@ -157,7 +159,7 @@ export default async function BlogsPage({ searchParams }) {
           __html: JSON.stringify(collectionSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <BlogsClient initialUpdates={updates} hasError={hasError} lang={lang} />
+      <BlogsClient initialUpdates={updates} hasError={hasError} lang={lang} audience={audience} />
     </>
   );
 }

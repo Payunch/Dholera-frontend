@@ -5,7 +5,7 @@ import { Phone, MessageCircle, FileText } from "lucide-react";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { siteConfig } from "@/config/site";
 
-export function FloatingActions({ hidePdfAction = false }) {
+export function FloatingActions({ hidePdfAction = false, hideMobileBar = false }) {
     const { t } = useLanguage();
 
     const whatsappDigits = (siteConfig.contact.whatsapp || "919265496846").replace(/\D/g, "");
@@ -33,7 +33,8 @@ export function FloatingActions({ hidePdfAction = false }) {
 
     return (
         <>
-            {/* 1. Mobile Sticky Conversion Bar (Visible on mobile screens < 640px) */}
+            {/* 1. Mobile Sticky Conversion Bar (Visible on mobile screens < 640px unless suppressed by page-specific sticky bar) */}
+            {!hideMobileBar && (
             <div className="sm:hidden fixed bottom-0 left-0 right-0 z-[150] bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 pt-2 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
                 {/* Direct Call Button */}
                 <a
@@ -71,6 +72,7 @@ export function FloatingActions({ hidePdfAction = false }) {
                     </button>
                 )}
             </div>
+            )}
 
             {/* 2. Desktop Floating Action Stack (Visible on screens >= 640px) */}
             <div className="hidden sm:flex fixed bottom-6 right-6 z-[140] flex-col gap-2.5 items-end">

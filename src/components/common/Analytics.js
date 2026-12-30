@@ -22,6 +22,7 @@ export default function Analytics() {
   const handleClick = (event) => {
    const link = event.target.closest?.("a[href]");
    if (!link || !window.dataLayer) return;
+   if (link.hasAttribute("data-analytics-skip-global")) return;
 
    const href = link.getAttribute("href") || "";
    let eventName;
