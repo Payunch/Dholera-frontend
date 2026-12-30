@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import { useLanguage } from '@/providers/LanguageProvider';
 import { getBlogPath } from "@/lib/blogSlug";
 import { formatBlogTimestampIst } from "@/lib/dateFormat";
+import { DailyScheduleBanner } from "@/features/updates/components/DailyScheduleBanner";
 import { trackSearchIntent } from "@/lib/webAnalytics";
 
 function sanitizeExcerpt(content) {
@@ -131,6 +132,8 @@ export default function BlogsClient({ initialUpdates, hasError, lang = 'en', aud
               </Link>
             ))}
           </div>
+
+          <DailyScheduleBanner />
         </div>
       </section>
 

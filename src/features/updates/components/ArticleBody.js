@@ -170,6 +170,24 @@ export function ArticleBody({ content }) {
   // Convert FAQ boxes into clean interactive Q&A accordions
   parsedContent = transformFaqAccordions(parsedContent);
 
+  // Add deterministic anchor IDs and scroll margin to H2 headings for TOC & SERP jump links
+  const seenHeadingIds = new Set();
+  parsedContent = parsedContent.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (full, attrs, inner) => {
+    if (/\bid\s*=/.test(attrs)) return full;
+    const text = inner.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    let baseId = text.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 64);
+    if (!baseId) baseId = `section-${seenHeadingIds.size + 1}`;
+    let id = baseId;
+    let idx = 2;
+    while (seenHeadingIds.has(id)) id = `${baseId}-${idx++}`;
+    seenHeadingIds.add(id);
+    const hasClass = /\bclass\s*=/.test(attrs);
+    const updatedAttrs = hasClass
+      ? attrs.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (_, q, cls) => `class=${q}${cls} scroll-mt-28${q}`)
+      : `${attrs} class="scroll-mt-28"`;
+    return `<h2${updatedAttrs} id="${id}">${inner}</h2>`;
+  });
+
   const safeHtml = sanitizeHtml(parsedContent);
 
   return (

@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { getBlogPath } from '@/lib/blogSlug';
 import { formatBlogTimestampIst } from '@/lib/dateFormat';
+import { DailyScheduleBanner } from '@/features/updates/components/DailyScheduleBanner';
 
 function sanitizeExcerpt(content) {
   if (!content) return "";
@@ -51,6 +52,10 @@ export function HomeBlogsList({ updates = [] }) {
             {t('view_all_updates')}
             <ArrowRight className="h-4 w-4 transform group-hover:translate-x-2 transition-transform" />
           </Link>
+        </div>
+
+        <div className="mb-10">
+          <DailyScheduleBanner compact />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">

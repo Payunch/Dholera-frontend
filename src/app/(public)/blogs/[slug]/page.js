@@ -20,6 +20,9 @@ import { BlogConversionSection } from "@/features/updates/components/BlogConvers
 import { BlogMobileStickyBar } from "@/features/updates/components/BlogMobileStickyBar";
 import { BlogShareStrip } from "@/features/updates/components/BlogShareStrip";
 import { BlogRateSheetLeadMagnet } from "@/features/updates/components/BlogRateSheetLeadMagnet";
+import { BlogReadingProgress } from "@/features/updates/components/BlogReadingProgress";
+import { BlogTableOfContents, extractArticleHeadings } from "@/features/updates/components/BlogTableOfContents";
+import { DailyScheduleBanner } from "@/features/updates/components/DailyScheduleBanner";
 import { Translate } from "@/components/i18n/Translate";
 import { extractFaqSchema } from "@/lib/faqSchema";
 
@@ -228,6 +231,8 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
   const resolvedDescription = update.seoDescription || (update.content || "").slice(0, 160).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   const plainText = (update.content || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   const wordCount = plainText ? plainText.split(/\s+/).length : 0;
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
+  const tocHeadings = extractArticleHeadings(update.content);
   const homeBreadcrumbName = lang === "hi" ? "मुख्य पृष्ठ" : lang === "gu" ? "મુખ્ય પૃષ્ઠ" : "Home";
   const blogsBreadcrumbName = lang === "hi" ? "ब्लॉग" : lang === "gu" ? "બ્લોગ્સ" : "Blogs";
 
@@ -239,7 +244,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
     description: resolvedDescription,
     ...(update.seoKeywords || update.tags ? { keywords: update.seoKeywords || update.tags } : {}),
     articleSection: update.category || "Intelligence",
-    ...(wordCount > 0 ? { wordCount } : {}),
+    ...(wordCount > 0 ? { wordCount, timeRequired: `PT${readingMinutes}M` } : {}),
     datePublished: publishedAt,
     dateModified: update.updatedAt || publishedAt,
     mainEntityOfPage: {
@@ -247,16 +252,29 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
       "@id": `${siteConfig.url}${localizedPath}`,
     },
     author: { "@type": "Person", name: update.author || "Naresh Gohel", url: `${siteConfig.url}/author/naresh-gohel` },
-    publisher: { "@type": "Organization", name: "Dholera Platform", url: siteConfig.url },
-    ...(imgSrc ? { image: [imgSrc] } : {}),
+    publisher: {
+      "@type": "Organization",
+      name: "Dholera Platform",
+      url: siteConfig.url,
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/icon.png` },
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".wp-content p.lead"],
+    },
+    ...(imgSrc ? { image: [{ "@type": "ImageObject", url: imgSrc, caption: update.imageAltText || resolvedHeadline }] } : {}),
   };
 
   const faqSchema = extractFaqSchema(update.content);
   const relatedBlogs = selectRelatedBlogs(allUpdates, update, lang, DEFAULT_FALLBACK_IMG, audience);
+  const currentIdx = Array.isArray(allUpdates) ? allUpdates.findIndex((item) => item.id === update.id) : -1;
+  const newerPost = currentIdx > 0 ? allUpdates[currentIdx - 1] : null;
+  const olderPost = currentIdx >= 0 && currentIdx < allUpdates.length - 1 ? allUpdates[currentIdx + 1] : null;
   const shareUrl = `${siteConfig.url}${localizedPath}${update.isExclusive ? "?audience=app" : ""}`;
 
   return (
     <article className="bg-white dark:bg-slate-900 pt-8 md:pt-12 pb-24">
+      <BlogReadingProgress />
       <BreadcrumbSchema
         items={[
           { name: homeBreadcrumbName, path: langPrefix || "/" },
@@ -297,11 +315,11 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
               </span>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <Calendar className="h-3.5 w-3.5" />
-                {formatBlogTimestampIst(update.publishedAt || update.createdAt)}
+                <time dateTime={publishedAt}>{formatBlogTimestampIst(publishedAt)}</time>
               </div>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <Clock className="h-3.5 w-3.5" />
-                5 min read
+                {readingMinutes} min read
               </div>
             </div>
 
@@ -389,7 +407,36 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
             </div>
           ) : (
             <>
+              <BlogTableOfContents headings={tocHeadings} />
               <ArticleBody content={update.content} />
+              <div className="my-8">
+                <DailyScheduleBanner compact />
+              </div>
+              {(newerPost || olderPost) && (
+                <nav
+                  aria-label="Adjacent intelligence briefings"
+                  className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4"
+                >
+                  {newerPost ? (
+                    <Link
+                      href={`${langPrefix}${getBlogPath(newerPost)}${audience === "app" || newerPost.isExclusive ? "?audience=app" : ""}`}
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 hover:border-[#FF7A00] transition-colors"
+                    >
+                      <span className="block text-[10px] font-black uppercase tracking-widest text-[#FF7A00] mb-1">← Newer Briefing</span>
+                      <span className="block text-sm font-bold text-slate-900 dark:text-white line-clamp-2">{newerPost.seoTitle || newerPost.title}</span>
+                    </Link>
+                  ) : <div />}
+                  {olderPost && (
+                    <Link
+                      href={`${langPrefix}${getBlogPath(olderPost)}${audience === "app" || olderPost.isExclusive ? "?audience=app" : ""}`}
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 text-right hover:border-[#FF7A00] transition-colors"
+                    >
+                      <span className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Previous Briefing →</span>
+                      <span className="block text-sm font-bold text-slate-900 dark:text-white line-clamp-2">{olderPost.seoTitle || olderPost.title}</span>
+                    </Link>
+                  )}
+                </nav>
+              )}
               <BlogShareStrip
                 headline={resolvedHeadline}
                 shareUrl={shareUrl}
