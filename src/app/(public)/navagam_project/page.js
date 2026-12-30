@@ -1,7 +1,28 @@
 import { cookies } from "next/headers";
 import { getUpdates } from "@/features/updates/api";
 import { selectMarketPriceGuides } from "@/features/updates/guides";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import NavagamProjectClient from "./NavagamProjectClient";
+
+export const metadata = {
+  title: "Dholera SIR Collector NA Projects & Plotted Developments | Dholera Platform",
+  description:
+    "Explore Collector NA, Form F, and RERA-verified residential and commercial plots in Dholera SIR near Navagam Airport and Ahmedabad–Dholera Expressway.",
+  alternates: { canonical: "https://www.dholeraplatform.com/navagam_project" },
+  openGraph: {
+    title: "Dholera SIR Collector NA Projects & Plots | Dholera Platform",
+    description:
+      "Verified Collector NA residential and commercial plots in Dholera SIR with 7/12 title checks and site visits.",
+    url: "https://www.dholeraplatform.com/navagam_project",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dholera SIR Collector NA Projects & Plots | Dholera Platform",
+    description:
+      "Verified Collector NA residential and commercial plots in Dholera SIR with 7/12 title checks.",
+  },
+};
 
 function resolveLang(searchParamsValue, cookieStore) {
   const raw =
@@ -33,5 +54,15 @@ export default async function NavagamProjectPage({ searchParams }) {
   }
 
   const marketGuides = selectMarketPriceGuides(updates, 3, lang);
-  return <NavagamProjectClient marketGuides={marketGuides} lang={lang} />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/navagam_project" },
+        ]}
+      />
+      <NavagamProjectClient marketGuides={marketGuides} lang={lang} />
+    </>
+  );
 }

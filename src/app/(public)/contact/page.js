@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ContactForm } from "./ContactForm";
 import { Mail, Phone, MapPin, Globe, ShieldAlert } from "lucide-react";
 import { Translate } from "@/components/i18n/Translate";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata = {
   title: "Contact Dholera Land Advisory",
@@ -12,6 +13,12 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-white dark:bg-slate-950 pb-32 min-h-screen w-full overflow-x-hidden transition-colors">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
 
       {/* Header Block - Refactored for proper sizing */}
       <section className="relative bg-slate-950 pt-32 pb-16 md:pb-24 border-b border-slate-200 dark:border-slate-800 overflow-hidden mb-16">

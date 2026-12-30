@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getUpdates } from "@/features/updates/api";
 import { selectMarketPriceGuides } from "@/features/updates/guides";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import TpMapsClient from "./TpMapsClient";
 
 function resolveLang(searchParamsValue, cookieStore) {
@@ -33,5 +34,15 @@ export default async function TpMapsPage({ searchParams }) {
   }
 
   const marketGuides = selectMarketPriceGuides(updates, 3, lang);
-  return <TpMapsClient marketGuides={marketGuides} lang={lang} />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "TP Maps", path: "/tp-maps" },
+        ]}
+      />
+      <TpMapsClient marketGuides={marketGuides} lang={lang} />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getUpdates } from "@/features/updates/api";
 import { selectMarketPriceGuides } from "@/features/updates/guides";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import InfrastructureClient from "./InfrastructureClient";
 
 function resolveLang(searchParamsValue, cookieStore) {
@@ -33,5 +34,15 @@ export default async function InfrastructurePage({ searchParams }) {
   }
 
   const marketGuides = selectMarketPriceGuides(updates, 3, lang);
-  return <InfrastructureClient marketGuides={marketGuides} lang={lang} />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Infrastructure", path: "/infrastructure" },
+        ]}
+      />
+      <InfrastructureClient marketGuides={marketGuides} lang={lang} />
+    </>
+  );
 }
