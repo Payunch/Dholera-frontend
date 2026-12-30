@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Radio, CheckCircle2, Clock } from "lucide-react";
+import Link from "next/link";
+import { Radio, CheckCircle2, Clock, Smartphone } from "lucide-react";
 
 const DAILY_SLOTS = [
   { id: "web_06", label: "6 AM", min: 360, channel: "Web" },
@@ -86,6 +87,13 @@ export function DailyScheduleBanner({ compact = false }) {
               </span>
             );
           })}
+          <Link
+            href="/download"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-[#FF7A00] dark:hover:bg-[#FF7A00] dark:hover:text-white px-3 py-1 text-[10px] font-black uppercase tracking-wider transition-colors shadow-sm"
+          >
+            <Smartphone className="h-3 w-3" />
+            <span>Get App Alerts</span>
+          </Link>
         </div>
       </div>
     </div>
