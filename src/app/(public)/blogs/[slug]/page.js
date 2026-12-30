@@ -12,6 +12,7 @@ import { BlogPopupTrigger } from "@/components/leads/BlogPopupTrigger";
 import { siteConfig } from "@/config/site";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import { getBlogSlug, getBlogPath } from "@/lib/blogSlug";
+import { formatBlogTimestampIst } from "@/lib/dateFormat";
 import { CommentSection } from "@/features/updates/components/CommentSection";
 import { BlogQuickLinks } from "@/features/updates/components/BlogQuickLinks";
 import { BlogLeadMagnets } from "@/features/updates/components/BlogLeadMagnets";
@@ -296,7 +297,7 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
               </span>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <Calendar className="h-3.5 w-3.5" />
-                {format(new Date(update.publishedAt || update.createdAt), "MMM d, yyyy")}
+                {formatBlogTimestampIst(update.publishedAt || update.createdAt)}
               </div>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <Clock className="h-3.5 w-3.5" />

@@ -8,6 +8,7 @@ import { SITE_BASE_URL } from "@/lib/api";
 import { format } from "date-fns";
 import { useLanguage } from '@/providers/LanguageProvider';
 import { getBlogPath } from "@/lib/blogSlug";
+import { formatBlogTimestampIst } from "@/lib/dateFormat";
 import { trackSearchIntent } from "@/lib/webAnalytics";
 
 function sanitizeExcerpt(content) {
@@ -263,7 +264,7 @@ export default function BlogsClient({ initialUpdates, hasError, lang = 'en', aud
                         </div>
                         <div className="flex items-center gap-1.5 text-[9px] font-bold text-slate-400 uppercase tracking-widest">
                           <TrendingUp className="h-3 w-3" />
-                          {format(new Date(post.publishedAt || post.createdAt), "MMM d, yyyy")}
+                          {formatBlogTimestampIst(post.publishedAt || post.createdAt)}
                         </div>
                       </div>
 

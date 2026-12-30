@@ -9,6 +9,7 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { getBlogPath } from '@/lib/blogSlug';
+import { formatBlogTimestampIst } from '@/lib/dateFormat';
 
 function sanitizeExcerpt(content) {
   if (!content) return "";
@@ -98,7 +99,7 @@ export function HomeBlogsList({ updates = [] }) {
                     </div>
                     <div className="flex items-center gap-1.5 text-[8px] font-bold text-slate-400 uppercase tracking-widest">
                       <TrendingUp className="h-3 w-3" />
-                      {format(new Date(post.publishedAt || post.createdAt), "MMM d, yyyy")}
+                      {formatBlogTimestampIst(post.publishedAt || post.createdAt)}
                     </div>
                   </div>
 
