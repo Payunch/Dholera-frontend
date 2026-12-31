@@ -233,9 +233,9 @@ export default function NavagamProjectClient({ marketGuides = [], lang = "en" })
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/projects/navagam-aero-vista"
-                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#F4EFEA] hover:bg-white text-[#141A15] font-bold text-sm transition-colors text-center inline-flex items-center justify-center gap-2 shadow-lg"
+                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 !text-white border border-sky-400/40 font-bold text-sm transition-colors text-center inline-flex items-center justify-center gap-2 shadow-lg"
               >
-                <Sparkles className="w-4 h-4 text-[#EA580C]" />
+                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
                 3D Showcase &amp; Plot Map
               </Link>
               <button
