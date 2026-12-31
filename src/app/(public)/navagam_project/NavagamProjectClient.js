@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   X,
   MapPin,
@@ -9,6 +10,7 @@ import {
   ChevronDown,
   MessageCircle,
   Loader2,
+  Sparkles,
 } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import { siteConfig } from "@/config/site";
@@ -229,6 +231,13 @@ export default function NavagamProjectClient({ marketGuides = [], lang = "en" })
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/projects/navagam-aero-vista"
+                className="min-h-[44px] flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#F4EFEA] hover:bg-white text-[#141A15] font-bold text-sm transition-colors text-center inline-flex items-center justify-center gap-2 shadow-lg"
+              >
+                <Sparkles className="w-4 h-4 text-[#EA580C]" />
+                3D Showcase &amp; Plot Map
+              </Link>
               <button
                 type="button"
                 onClick={() => {
