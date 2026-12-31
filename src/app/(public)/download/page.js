@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Download,
   ExternalLink,
-  Globe,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -42,9 +41,9 @@ const androidBuilds = [
 ];
 
 export const metadata = {
-  title: "Download Dholera App | Android APK, iPhone & Web",
+  title: "Download Dholera App | Android, iOS & Windows",
   description:
-    "Download the latest Dholera Android split APKs (arm64-v8a, armeabi-v7a, x86_64), install on iPhone via Safari, or launch directly on Web.",
+    "Download the Dholera Android split APKs (arm64-v8a, armeabi-v7a, x86_64) or install the Dholera app icon on iPhone (iOS) and Windows.",
   alternates: {
     canonical: `${siteConfig.url}/download`,
   },
@@ -212,7 +211,9 @@ export default function DownloadPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">
-                      <Smartphone className="h-3.5 w-3.5" />
+                      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.523 15.341a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm-9.546 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM17.9 10.22l1.64-2.84a.375.375 0 1 0-.65-.375l-1.66 2.875A9.77 9.77 0 0 0 12 8.75c-1.89 0-3.65.53-5.23 1.13L5.11 7.005a.375.375 0 1 0-.65.375L6.1 10.22C3.48 11.67 1.75 14.37 1.5 17.5h21c-.25-3.13-1.98-5.83-4.6-7.28Z" />
+                      </svg>
                       For Android
                     </span>
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
@@ -262,7 +263,9 @@ export default function DownloadPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="inline-flex items-center gap-2 rounded-full bg-slate-900/10 dark:bg-white/10 border border-slate-300 dark:border-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-slate-800 dark:text-slate-200">
-                      <Smartphone className="h-3.5 w-3.5" />
+                      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+                      </svg>
                       For iPhone (iOS)
                     </span>
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
@@ -298,36 +301,38 @@ export default function DownloadPage() {
                 </Link>
               </div>
 
-              {/* 3. For Web */}
+              {/* 3. For Windows */}
               <div className="rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-slate-950 text-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.12)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-orange-300">
-                      <Globe className="h-3.5 w-3.5" />
-                      For Web
+                    <span className="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-sky-300">
+                      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.25L21 3v8.5h-9.5V4.25ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.35V12.5Z" />
+                      </svg>
+                      For Windows
                     </span>
                     <span className="text-[11px] font-bold text-slate-400">
-                      Instant Access
+                      Desktop App
                     </span>
                   </div>
                   <h2 className="text-2xl font-black uppercase tracking-tight text-white">
-                    Desktop &amp; Browser
+                    Install on Windows
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                    Access interactive 3D plot maps, TP planning layers, NA records, and live Dholera updates from any browser.
+                    Pin Dholera Platform to your Windows Desktop &amp; Start Menu as a standalone app using Edge or Chrome.
                   </p>
 
-                  <div className="mt-5 space-y-2.5 text-xs text-slate-200">
-                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
-                      Interactive 3D Navagam Aero Vista Plot Map
-                    </div>
-                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
-                      TP 1–6 Maps, Legal Vault &amp; Price Matrix
-                    </div>
-                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
-                      Works on Chrome, Edge, Safari &amp; Firefox
-                    </div>
-                  </div>
+                  <ol className="mt-5 space-y-2.5 text-xs text-slate-200">
+                    <li className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      <strong>1.</strong> Open <strong>dholeraplatform.com</strong> in Edge or Chrome.
+                    </li>
+                    <li className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      <strong>2.</strong> Click the <strong>Install App</strong> icon in the address bar.
+                    </li>
+                    <li className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      <strong>3.</strong> Launch anytime from your <strong>Windows Start Menu</strong>.
+                    </li>
+                  </ol>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2.5">
@@ -335,7 +340,7 @@ export default function DownloadPage() {
                     href="/projects/navagam-aero-vista"
                     className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF7A00] px-5 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-orange-600"
                   >
-                    Launch 3D Web Showcase
+                    Open &amp; Install on Windows
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
