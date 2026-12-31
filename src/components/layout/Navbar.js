@@ -92,7 +92,7 @@ export function Navbar() {
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
         </span>
         <span className="truncate max-w-full">
-          Free Guided Dholera Site Visit Cabs from Ahmedabad &bull; Collector NA Clear Plots
+          Free Guided Dholera Site Visit Cabs from Ahmedabad &bull; Conditional Title Clear
         </span>
         <span className="inline-flex items-center gap-2 shrink-0">
           <a
