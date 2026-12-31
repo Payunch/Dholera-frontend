@@ -11,6 +11,7 @@ import { useLanguage } from '@/providers/LanguageProvider';
 import { getBlogPath } from '@/lib/blogSlug';
 import { formatBlogTimestampIst } from '@/lib/dateFormat';
 import { DailyScheduleBanner } from '@/features/updates/components/DailyScheduleBanner';
+import { AppEarlyAccessBanner } from '@/features/updates/components/AppEarlyAccessBanner';
 
 function sanitizeExcerpt(content) {
   if (!content) return "";
@@ -54,7 +55,8 @@ export function HomeBlogsList({ updates = [] }) {
           </Link>
         </div>
 
-        <div className="mb-10">
+        <div className="mb-10 space-y-5">
+          <AppEarlyAccessBanner />
           <DailyScheduleBanner compact />
         </div>
 

@@ -16,11 +16,44 @@ import {
 import { API_BASE_URL } from '@/lib/api';
 import { fetchCsrfToken } from '@/utils/csrf';
 
+const APP_EARLY_ACCESS_TEMPLATE = `<h2>Get All 7 Daily Dholera Updates 30 Minutes Early Inside Our App</h2>
+<p>Hello,</p>
+<p>Want Dholera Airport, Semiconductor Fab, TP 1–6 Map &amp; NA Plot news <strong>30 minutes before it hits our website</strong>?</p>
+<p>Install the latest <strong>Dholera Platform App (v1.0.5+8)</strong> — now lighter &amp; faster (30.6–36.7 MB split Android APKs, plus instant iPhone Safari &amp; Windows Desktop App support):</p>
+<ul>
+  <li><strong>7 Daily Briefings (6 AM – 6 PM IST):</strong> Delivered inside the App 30 mins early.</li>
+  <li><strong>Interactive 3D Plot Maps &amp; TP Archives:</strong> Instant access to verified DSIRDA releases.</li>
+  <li><strong>Direct Site-Visit &amp; Rate Alerts:</strong> Zero clutter, real-time notifications.</li>
+</ul>
+<p style="margin: 24px 0;">
+  <a href="https://www.dholeraplatform.com/download" style="background-color:#FF7A00;color:#ffffff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;">Download Latest App (v1.0.5+8) →</a>
+</p>
+<p>Or visit <a href="https://www.dholeraplatform.com/download">https://www.dholeraplatform.com/download</a> for Android, iPhone &amp; Windows options.</p>`;
+
 const DEFAULT_TEMPLATE = `<h2>Dholera SIR Monthly Infrastructure &amp; TP Update</h2>
 <p>Hello,</p>
 <p>Here is the latest verified update on Dholera Special Investment Region — including Expressway, International Airport, and Town Planning (TP 1 to TP 6) progress.</p>
 <p><a href="https://www.dholeraplatform.com/tp-maps">Explore Verified TP1–TP6 Maps</a></p>
 <p>Need a direct site visit or plot verification? <a href="https://www.dholeraplatform.com/contact">Request Advisory Call</a>.</p>`;
+
+const CAMPAIGN_PRESETS = [
+  {
+    id: 'app_early_access',
+    label: '📲 App-First Early Access & Latest APK (v1.0.5+8)',
+    subject: 'Get All 7 Daily Dholera News 30 Mins Early — Download Latest App (v1.0.5+8)',
+    previewText: 'Read breaking Dholera Airport, TP Maps & NA Plot briefings 30 minutes before the website.',
+    utmCampaign: 'dholera_app_early_access_v105',
+    bodyHtml: APP_EARLY_ACCESS_TEMPLATE,
+  },
+  {
+    id: 'monthly_tp',
+    label: '🗺️ Monthly Infrastructure & TP Update',
+    subject: 'Dholera SIR Infrastructure & TP Map Update',
+    previewText: 'Latest verified Dholera SIR milestones and planning updates.',
+    utmCampaign: 'dholera_monthly_update',
+    bodyHtml: DEFAULT_TEMPLATE,
+  },
+];
 
 export const EmailMarketingPanel = () => {
   const [audience, setAudience] = useState({
@@ -231,6 +264,28 @@ export const EmailMarketingPanel = () => {
         )}
 
         <form onSubmit={handleSendCampaign} className="space-y-5">
+          {/* 1-Click Campaign Presets */}
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/70 dark:bg-orange-950/20 p-3">
+            <span className="text-[10px] font-black uppercase tracking-widest text-orange-700 dark:text-orange-300 px-2">
+              Quick Presets:
+            </span>
+            {CAMPAIGN_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => {
+                  setSubject(preset.subject);
+                  setPreviewText(preset.previewText);
+                  setUtmCampaign(preset.utmCampaign);
+                  setBodyHtml(preset.bodyHtml);
+                }}
+                className="rounded-xl border border-orange-300 dark:border-orange-500/40 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white hover:border-[#FF7A00] hover:text-[#FF7A00] transition-colors cursor-pointer"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1.5">

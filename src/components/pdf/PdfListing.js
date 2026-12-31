@@ -10,6 +10,7 @@ import { LeadPopup } from'@/components/leads/LeadPopup';
 import { useVisitorTracking } from'@/hooks/useVisitorTracking';
 import { Calendar, FileText, Lock, Search, ShieldCheck, X, Download, Eye, Loader2, CheckCircle2 } from 'lucide-react';
 import { cn } from'@/lib/utils';
+import { AppEarlyAccessBanner } from '@/features/updates/components/AppEarlyAccessBanner';
 
 
 
@@ -218,6 +219,10 @@ export function PdfListing() {
 
  </div>
  </div>
+
+        <div className="mb-10">
+          <AppEarlyAccessBanner />
+        </div>
  
  <div className="relative w-full md:w-96">
  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
@@ -230,6 +235,10 @@ export function PdfListing() {
  />
  </div>
  </div>
+
+        <div className="mb-10">
+          <AppEarlyAccessBanner />
+        </div>
 
  {loading ? (
  <div className="flex flex-col items-center py-20 gap-4">
@@ -300,6 +309,10 @@ export function PdfListing() {
  {formatUploadedAt(pdf)}
  </div>
  </div>
+
+        <div className="mb-10">
+          <AppEarlyAccessBanner />
+        </div>
  <h3 className="font-display text-xl font-black text-slate-900 dark:text-white leading-tight line-clamp-2">
  {pdf.title}
  </h3>
@@ -340,6 +353,10 @@ export function PdfListing() {
   )}
  </div>
  </div>
+
+        <div className="mb-10">
+          <AppEarlyAccessBanner />
+        </div>
  </div>
  );
  })}
