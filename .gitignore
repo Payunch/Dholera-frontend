@@ -57,4 +57,4 @@ public/images/dholera-solar-*.jpg
 public/images/dholera-semiconductor-*.jpg
 
 # Large Android binary releases (>100MB exceeds GitHub push limits)
-public/downloads/dholera-*.apk
+# Split APKs (~30-37 MB) are tracked below 100MB limit
