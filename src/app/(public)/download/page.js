@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Download,
   ExternalLink,
+  Globe,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -14,12 +15,36 @@ import {
 import { siteConfig } from "@/config/site";
 
 const apkVersion = process.env.NEXT_PUBLIC_APK_VERSION || "1.0.5+8";
-const apkVersionedUrl = "/downloads/dholera.apk";
+const apkVersionedUrl = "/downloads/dholera-arm64-v8a.apk";
+
+const androidBuilds = [
+  {
+    arch: "ARM64 (64-bit)",
+    badge: "Recommended",
+    size: "35.0 MB",
+    file: "/downloads/dholera-arm64-v8a.apk",
+    note: "Best for modern Android phones (2018+).",
+  },
+  {
+    arch: "ARMv7 (32-bit)",
+    badge: "Lightweight",
+    size: "30.6 MB",
+    file: "/downloads/dholera-armeabi-v7a.apk",
+    note: "For older or budget 32-bit Android devices.",
+  },
+  {
+    arch: "x86_64",
+    badge: "Emulator / Tablet",
+    size: "36.7 MB",
+    file: "/downloads/dholera-x86_64.apk",
+    note: "For x86_64 Android tablets & emulators.",
+  },
+];
 
 export const metadata = {
-  title: "Download Dholera App | APK Download",
+  title: "Download Dholera App | Android APK, iPhone & Web",
   description:
-    "Download the latest Dholera Android app APK from the website. View app highlights, install steps, and basic details on one clean page.",
+    "Download the latest Dholera Android split APKs (arm64-v8a, armeabi-v7a, x86_64), install on iPhone via Safari, or launch directly on Web.",
   alternates: {
     canonical: `${siteConfig.url}/download`,
   },
@@ -180,6 +205,149 @@ export default function DownloadPage() {
       <section className="bg-[#f8fafc] dark:bg-[#020617] pb-20 transition-colors">
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-6xl">
+            {/* Platform Selector: Android / iPhone / Web */}
+            <div className="mb-10 grid gap-6 lg:grid-cols-3">
+              {/* 1. For Android */}
+              <div className="rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-[0_12px_30px_rgba(15,23,42,0.06)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">
+                      <Smartphone className="h-3.5 w-3.5" />
+                      For Android
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      v{apkVersion}
+                    </span>
+                  </div>
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-slate-950 dark:text-white">
+                    Direct Split APKs
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    Optimized per CPU architecture (~30–37 MB) for fast downloads.
+                  </p>
+
+                  <div className="mt-5 space-y-2.5">
+                    {androidBuilds.map((build) => (
+                      <a
+                        key={build.arch}
+                        href={build.file}
+                        download
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 px-4 py-3 hover:border-[#FF7A00] transition-colors group"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-black text-slate-950 dark:text-white">
+                              {build.arch}
+                            </span>
+                            <span className="rounded-full bg-[#FF7A00]/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#FF7A00]">
+                              {build.badge}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {build.note}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 shrink-0 text-xs font-black text-[#FF7A00] group-hover:translate-x-0.5 transition-transform">
+                          {build.size}
+                          <Download className="h-3.5 w-3.5" />
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. For iPhone / iOS */}
+              <div className="rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-[0_12px_30px_rgba(15,23,42,0.06)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-900/10 dark:bg-white/10 border border-slate-300 dark:border-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-slate-800 dark:text-slate-200">
+                      <Smartphone className="h-3.5 w-3.5" />
+                      For iPhone (iOS)
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      Safari Web App
+                    </span>
+                  </div>
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-slate-950 dark:text-white">
+                    Install via Safari
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    No App Store download needed—pin Dholera Platform directly to your iPhone Home Screen.
+                  </p>
+
+                  <ol className="mt-5 space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
+                    <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 border border-slate-200/80 dark:border-slate-800">
+                      <strong>1.</strong> Open <strong>dholeraplatform.com</strong> in Safari.
+                    </li>
+                    <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 border border-slate-200/80 dark:border-slate-800">
+                      <strong>2.</strong> Tap the <strong>Share</strong> icon (square with arrow).
+                    </li>
+                    <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 border border-slate-200/80 dark:border-slate-800">
+                      <strong>3.</strong> Tap <strong>Add to Home Screen</strong>.
+                    </li>
+                  </ol>
+                </div>
+
+                <Link
+                  href="/projects/navagam-aero-vista"
+                  className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-white px-5 text-xs font-black uppercase tracking-[0.2em] text-white dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200"
+                >
+                  Open in Safari
+                  <ExternalLink className="h-4 w-4" />
+                </Link>
+              </div>
+
+              {/* 3. For Web */}
+              <div className="rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-slate-950 text-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.12)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-orange-300">
+                      <Globe className="h-3.5 w-3.5" />
+                      For Web
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-400">
+                      Instant Access
+                    </span>
+                  </div>
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-white">
+                    Desktop &amp; Browser
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    Access interactive 3D plot maps, TP planning layers, NA records, and live Dholera updates from any browser.
+                  </p>
+
+                  <div className="mt-5 space-y-2.5 text-xs text-slate-200">
+                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      Interactive 3D Navagam Aero Vista Plot Map
+                    </div>
+                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      TP 1–6 Maps, Legal Vault &amp; Price Matrix
+                    </div>
+                    <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+                      Works on Chrome, Edge, Safari &amp; Firefox
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-col gap-2.5">
+                  <Link
+                    href="/projects/navagam-aero-vista"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF7A00] px-5 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-orange-600"
+                  >
+                    Launch 3D Web Showcase
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/10"
+                  >
+                    Browse All Projects
+                  </Link>
+                </div>
+              </div>
+            </div>
+
             <div className="grid gap-6 md:grid-cols-3">
               {steps.map((step, index) => (
                 <div
