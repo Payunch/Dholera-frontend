@@ -32,13 +32,10 @@ export const LeadPopup = ({
   const [open, setOpen] = useState(true);
   const [name, setName] = useState('Verified Visitor');
   const [phone, setPhone] = useState('');
-  const [otpCode, setOtpCode] = useState('');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [step, setStep] = useState('details');
-  const [confirmationResult, setConfirmationResult] = useState(null);
-  const recaptchaVerifierRef = useRef(null);
   const [timeLeft, setTimeLeft] = useState(null);
 
   useEffect(() => {
@@ -86,23 +83,11 @@ export const LeadPopup = ({
     }
   }, [verifiedLead, onClose]);
 
-  const initRecaptcha = () => {
-    if (!auth || recaptchaVerifierRef.current) return;
-    try {
-      recaptchaVerifierRef.current = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        size: 'invisible',
-        callback: () => {}
-      });
-    } catch (err) {
-      console.error('Failed to initialize recaptcha:', err);
-    }
-  };
-
-  const handleSendOtp = async (e) => {
+  const handleDirectSubmit = async (e) => {
     e.preventDefault();
     const rawDigits = phone.replace(/\D/g, '');
     const cleanPhone = rawDigits.length > 10 ? rawDigits : sanitizeDigits(phone, 10);
-    
+
     if (!validatePhone(cleanPhone)) return setError(t('err_phone') || 'Please enter a valid 10-digit mobile number.');
     if (!agreedToTerms) return setError(t('err_terms') || 'You must agree to the terms and privacy policy.');
 
@@ -110,77 +95,15 @@ export const LeadPopup = ({
     setError('');
 
     try {
-      // MAGIC BYPASS Firebase for all numbers unconditionally for now
-      setConfirmationResult({ verificationId: "test_bypass" });
-      setStep('otp');
-      setOtpCode('123456');
-      setLoading(false);
-      return;
-
-      // if (!auth) {
-      //   throw new Error("Firebase Auth is not initialized.");
-      // }
-      // 
-      // initRecaptcha();
-      // const verifier = recaptchaVerifierRef.current;
-      // if (!verifier) {
-      //   throw new Error("Recaptcha verifier initialization failed.");
-      // }
-      // 
-      // const phoneNumber = `+91${cleanPhone}`;
-      // const confirmation = await signInWithPhoneNumber(auth, phoneNumber, verifier);
-      // setConfirmationResult(confirmation);
-      // setStep('otp');
-    } catch (err) {
-      console.error('Failed to send OTP:', err);
-      setError(err.message || 'Failed to send verification code. Please check your phone number.');
-      // if (recaptchaVerifierRef.current) {
-      //   try {
-      //     recaptchaVerifierRef.current.clear();
-      //   } catch (e) {}
-      //   recaptchaVerifierRef.current = null;
-      // }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    const code = sanitizeDigits(otpCode, 6);
-    
-    if (confirmationResult?.verificationId === "test_bypass" && code !== "123456") {
-      return setError('Just click "Establish Connection" directly! (No need to type)');
-    }
-
-    if (code.length !== 6) {
-      return setError('Please enter a valid 6-digit verification code.');
-    }
-
-    setLoading(true);
-    setError('');
-
-    try {
-      if (!confirmationResult) {
-        throw new Error("No pending verification request found.");
-      }
-
-      let idToken = "";
-      if (confirmationResult.verificationId !== "test_bypass") {
-        await confirmationResult.confirm(code);
-        // Get Firebase ID Token to securely verify in our backend database
-        idToken = await auth?.currentUser?.getIdToken() || "";
-      }
-      
-      const cleanPhone = sanitizeDigits(phone, 10);
-      const utmSource = typeof window !== 'undefined' 
-        ? new URLSearchParams(window.location.search).get('utm_source') || sessionStorage.getItem('dholera_utm_source') || 'organic' 
+      const normalizedPhone = sanitizeDigits(cleanPhone, 10);
+      const utmSource = typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('utm_source') || sessionStorage.getItem('dholera_utm_source') || 'organic'
         : 'organic';
-      
+
       const res = await apiClient.post('/leads/verify-otp', {
         name: name.trim(),
-        phone: cleanPhone,
-        firebaseToken: idToken,
+        phone: normalizedPhone,
+        firebaseToken: '',
         sessionId,
         browserFingerprint: fingerprint,
         preferred_language: lang,
@@ -190,11 +113,10 @@ export const LeadPopup = ({
       if (res.data.lead_token) {
         loginLead({ ...res.data, token: res.data.lead_token });
       }
-      
-      // Fire Google Ads Enhanced Conversions (Phase 6 Blueprint Implementation)
+
       if (typeof window !== "undefined" && (window).gtag) {
         (window).gtag('set', 'user_data', {
-          phone_number: '+91' + cleanPhone
+          phone_number: '+91' + normalizedPhone
         });
         (window).gtag('event', 'conversion', {
           'send_to': (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-123456789') + '/' + (process.env.NEXT_PUBLIC_GOOGLE_CONVERSION_LABEL || 'YOUR_LABEL')
@@ -202,15 +124,11 @@ export const LeadPopup = ({
       }
 
       setStep('success');
+      setOpen(false);
       if (onSuccess) onSuccess(res.data);
-      
-      setTimeout(() => {
-        setOpen(false);
-        // Do not call onClose() here. Success means we completed the flow, not canceled it.
-      }, 1500);
     } catch (err) {
-      console.error('Failed to verify OTP:', err);
-      setError(err.response?.data?.error || err.message || 'Invalid verification code. Please try again.');
+      console.error('Failed to save mobile number:', err);
+      setError(err.response?.data?.error || err.message || 'Unable to verify number. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -288,7 +206,7 @@ export const LeadPopup = ({
             )}
 
           {effectiveStep === 'details' && (
-            <form onSubmit={handleSendOtp} className="space-y-4">
+            <form onSubmit={handleDirectSubmit} className="space-y-4">
               <div className="relative">
                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
                 <input
@@ -324,63 +242,10 @@ export const LeadPopup = ({
                   <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
                   <>
-                    Send OTP <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    Enter <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
-            </form>
-          )}
-
-          {effectiveStep === 'otp' && (
-            <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="text-center mb-4">
-                <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
-                  Sent to +91 {phone}
-                </p>
-                <p className="text-xs text-[#FF7A00] mt-2 uppercase tracking-widest">
-                  <strong>123456 is your otp</strong>
-                </p>
-              </div>
-              <div className="relative">
-                <input
-                  type="text" 
-                  placeholder="ENTER 6-DIGIT OTP" 
-                  required
-                  maxLength={6}
-                  autoFocus
-                  autoComplete="one-time-code"
-                  readOnly
-                  className="w-full rounded-2xl border-2 border-white/10 dark:border-slate-800 bg-white/5 dark:bg-slate-950/40 py-5 text-center font-black uppercase tracking-widest text-[10px] outline-none focus:border-orange-500 focus:bg-white/10 dark:focus:bg-slate-900/40 transition-all text-white dark:text-white placeholder:text-slate-400 cursor-not-allowed"
-                  value={otpCode} 
-                  onChange={(e) => setOtpCode(sanitizeDigits(e.target.value, 6))}
-                />
-              </div>
-              
-              <button 
-                disabled={loading} 
-                className="mt-2 w-full h-14 rounded-2xl bg-[#FF7A00] hover:bg-orange-600 disabled:bg-slate-700 text-white font-black uppercase tracking-widest text-[10px] transition-all shadow-xl shadow-orange-600/10 flex items-center justify-center gap-3 active:scale-95 group"
-              >
-                {loading ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <>
-                    Establish Connection <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </>
-                )}
-              </button>
-              
-              <div className="text-center pt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStep('details');
-                    setError('');
-                  }}
-                  className="text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-[#FF7A00] transition-colors"
-                >
-                  Change Phone Number
-                </button>
-              </div>
             </form>
           )}
 
