@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -26,14 +25,6 @@ import { apiClient } from "@/lib/api";
 import { siteConfig } from "@/config/site";
 import PLOT_SCHEDULE_SOURCE from "@/app/(public)/navagam_project/plotSchedule.json";
 import InteractivePlotMap3D from "./InteractivePlotMap3D";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
 
 const PLOT_ROWS = PLOT_SCHEDULE_SOURCE?.rows || [];
 const PRINTED_TOTALS = PLOT_SCHEDULE_SOURCE?.printedTotals || {
@@ -431,7 +422,7 @@ export default function NavagamAeroVistaClient() {
   return (
     <div
       ref={rootRef}
-      className={`${cormorant.variable} bg-[#F4EFEA] text-[#141A15] selection:bg-[#141A15] selection:text-[#F4EFEA] overflow-x-clip`}
+      className="bg-[#F4EFEA] text-[#141A15] selection:bg-[#141A15] selection:text-[#F4EFEA] overflow-x-clip"
     >
       {/* Editorial Sub-Navigation Bar (sits cleanly below global Navbar) */}
       <div className="relative z-30 pt-6 px-4 sm:px-8">

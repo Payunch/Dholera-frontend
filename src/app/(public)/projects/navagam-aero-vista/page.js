@@ -1,4 +1,13 @@
+import { Cormorant_Garamond } from "next/font/google";
 import NavagamAeroVistaClient from "./NavagamAeroVistaClient";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Navagam Aero Vista | Luxury NA Plots Near Dholera International Airport",
@@ -38,7 +47,9 @@ export default function NavagamAeroVistaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }}
       />
-      <NavagamAeroVistaClient />
+      <div className={cormorant.variable}>
+        <NavagamAeroVistaClient />
+      </div>
     </>
   );
 }
