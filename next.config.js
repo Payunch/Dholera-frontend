@@ -119,11 +119,6 @@ const nextConfig = {
         permanent: false,
       },
       {
-        source: "/downloads/:path*",
-        destination: "https://api.dholeraplatform.com/downloads/:path*",
-        permanent: false,
-      },
-      {
         source: "/thank-you-home",
         destination: "/thank-you/home",
         permanent: true,
