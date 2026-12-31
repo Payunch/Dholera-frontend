@@ -55,14 +55,14 @@ export function DailyScheduleBanner({ compact = false }) {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF7A00]" />
             </span>
             <Radio className="h-3.5 w-3.5" />
-            <span>7 Daily Dholera Briefings • Every 2 Hours (6 AM – 6 PM IST)</span>
+            <span>7 Daily Dholera Briefings • 30 Mins Early in App (6 AM – 6 PM IST)</span>
           </div>
           <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
             {istMin === null
-              ? "Verified ground, TP scheme, airport & semiconductor updates published 7 times daily on Web & App."
+              ? "Verified ground, TP scheme, airport & semiconductor updates published 7 times daily — get every briefing 30 mins early in the App."
               : nextSlot
-                ? `${publishedCount}/7 editions live today • Next briefing drops at ${nextSlot.label} IST.`
-                : "All 7/7 daily editions live today • Next cycle starts tomorrow at 6:00 AM IST."}
+                ? `${publishedCount}/7 editions live on Web • Next briefing drops in App 30 mins before ${nextSlot.label} IST.`
+                : "All 7/7 daily editions live today • Next cycle starts tomorrow at 5:30 AM IST in the App."}
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export function DailyScheduleBanner({ compact = false }) {
             className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-[#FF7A00] dark:hover:bg-[#FF7A00] dark:hover:text-white px-3 py-1 text-[10px] font-black uppercase tracking-wider transition-colors shadow-sm"
           >
             <Smartphone className="h-3 w-3" />
-            <span>Get App Alerts</span>
+            <span>Get It First in App</span>
           </Link>
         </div>
       </div>

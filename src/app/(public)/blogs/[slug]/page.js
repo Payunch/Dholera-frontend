@@ -396,12 +396,10 @@ export default async function UpdateDetailPage({ params, searchParams, explicitL
                   Download for Android
                 </a>
                 <a 
-                  href="https://apple.com/app-store" 
-                  target="_blank" 
-                  rel="noreferrer"
+                  href="/download" 
                   className="px-8 py-3.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-black uppercase tracking-widest border border-slate-700 transition-all"
                 >
-                  Download for iOS
+                  iPhone &amp; Windows App
                 </a>
               </div>
             </div>

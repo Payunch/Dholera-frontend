@@ -111,6 +111,13 @@ export function Navbar() {
           >
             WhatsApp +91 92654 96846
           </a>
+          <span>&bull;</span>
+          <Link
+            href="/download"
+            className="underline font-black hover:text-slate-900 inline-flex items-center gap-1"
+          >
+            7 Daily News (App First)
+          </Link>
         </span>
       </div>
 
