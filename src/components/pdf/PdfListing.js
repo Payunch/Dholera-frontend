@@ -207,8 +207,8 @@ export function PdfListing() {
  className={cn(
 "px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border",
  activeTab === tab.id 
- ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 border-slate-900 dark:border-white shadow-md font-black"
- : "bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-transparent dark:border-slate-700/60"
+ ? "bg-slate-900 !text-white dark:bg-[#FF7A00] dark:!text-white border-slate-900 dark:border-[#FF7A00] shadow-md font-black"
+ : "bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
  )}
  >
  {tab.label}
