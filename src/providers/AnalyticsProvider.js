@@ -14,6 +14,7 @@ import {
   shouldTrackAnalytics,
   isInternalTrackingExcluded
 } from "@/lib/webAnalytics";
+import { API_BASE_URL } from "@/lib/api";
 
 const AnalyticsContext = createContext(null);
 
@@ -51,6 +52,49 @@ export function AnalyticsProvider({ children }) {
       window.addEventListener("load", handleLoad);
       return () => window.removeEventListener("load", handleLoad);
     }
+  }, []);
+
+  // Global WhatsApp CTA click tracker (records every wa.me / whatsapp.com link click)
+  useEffect(() => {
+    if (!shouldTrackAnalytics()) return;
+
+    const handleDocClick = (event) => {
+      const anchor = event.target?.closest?.('a[href*="wa.me"], a[href*="whatsapp.com"]');
+      if (!anchor) return;
+
+      const label = (anchor.textContent || "").trim().slice(0, 120) || "WhatsApp";
+      const explicitSource = anchor.getAttribute("data-wa-source");
+      const inHeader = Boolean(anchor.closest("header"));
+      const inFooter = Boolean(anchor.closest("footer"));
+      const source = explicitSource || (inHeader ? "navbar_ticker" : inFooter ? "footer" : "page_cta");
+
+      const payload = JSON.stringify({
+        source,
+        page_path: window.location.pathname || "/",
+        label,
+        href: (anchor.getAttribute("href") || "").slice(0, 280),
+      });
+
+      const endpoint = `${API_BASE_URL}/analytics/whatsapp-click`;
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: "application/json" });
+          navigator.sendBeacon(endpoint, blob);
+        } else {
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch {
+        // Non-blocking telemetry
+      }
+    };
+
+    document.addEventListener("click", handleDocClick, { capture: true });
+    return () => document.removeEventListener("click", handleDocClick, { capture: true });
   }, []);
 
   // Track active dwell time & scroll depth per page view (Exp 1)

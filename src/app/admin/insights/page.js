@@ -3,6 +3,7 @@ import React from "react";
 import { PlatformInsights } from "@/features/admin/components/PlatformInsights";
 import { CampaignAnalytics } from "@/features/admin/components/CampaignAnalytics";
 import { AbTestingInsights } from "@/features/admin/components/AbTestingInsights";
+import { WhatsAppClickInsights } from "@/features/admin/components/WhatsAppClickInsights";
 
 export default function AdminInsightsPage() {
   return (
@@ -11,6 +12,7 @@ export default function AdminInsightsPage() {
         <h1 className="text-3xl font-black text-slate-800 dark:text-white uppercase tracking-tight">Insights</h1>
       </div>
       <PlatformInsights />
+      <WhatsAppClickInsights />
       <CampaignAnalytics />
       <AbTestingInsights />
     </div>
