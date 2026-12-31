@@ -220,10 +220,6 @@ export function PdfListing() {
  </div>
  </div>
 
-        <div className="mb-10">
-          <AppEarlyAccessBanner />
-        </div>
- 
  <div className="relative w-full md:w-96">
  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
  <input
