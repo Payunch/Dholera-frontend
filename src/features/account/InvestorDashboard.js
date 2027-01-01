@@ -17,8 +17,12 @@ import {
   Loader2,
   Save,
   Lock,
+  Camera,
+  UserPen,
+  BellRing,
 } from "lucide-react";
-import { apiClient } from "@/lib/api";
+import { apiClient, API_BASE_URL } from "@/lib/api";
+import { enableChromeWebPush, getNotificationPermission } from "@/lib/webPush";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { DeleteAccountModal } from "@/features/account/DeleteAccountModal";
 import { cn } from "@/lib/utils";
@@ -91,6 +95,79 @@ export function InvestorDashboard({
   const [savingConsent, setSavingConsent] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [profileName, setProfileName] = useState(user?.name || "");
+  const [profileEmail, setProfileEmail] = useState(user?.email || "");
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [enablingPush, setEnablingPush] = useState(false);
+  const [pushPerm, setPushPerm] = useState(() => getNotificationPermission());
+
+  const resolvedAvatarUrl = (() => {
+    const raw = user?.avatar_url;
+    if (!raw) return null;
+    if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+    if (raw.startsWith("/")) return `${API_BASE_URL.replace(/\/api\/?$/, "")}${raw}`;
+    return raw;
+  })();
+
+  async function handleAvatarChange(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    onError("");
+    onNotice("");
+    setUploadingAvatar(true);
+    try {
+      const formData = new FormData();
+      formData.append("avatar", file);
+      const res = await apiClient.post("/user-auth/avatar", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      if (res.data?.user) {
+        onUserUpdated(res.data.user);
+      }
+      onNotice("Profile picture updated.");
+    } catch (err) {
+      onError(err?.response?.data?.error || "Unable to upload profile picture.");
+    } finally {
+      setUploadingAvatar(false);
+      e.target.value = "";
+    }
+  }
+
+  async function handleSaveProfile(e) {
+    e.preventDefault();
+    onError("");
+    onNotice("");
+    setSavingProfile(true);
+    try {
+      const res = await apiClient.put("/user-auth/profile", {
+        name: profileName.trim(),
+        email: profileEmail.trim(),
+      });
+      if (res.data?.user) {
+        onUserUpdated({ ...user, ...res.data.user });
+      }
+      onNotice("Profile name & email updated.");
+    } catch (err) {
+      onError(err?.response?.data?.error || "Unable to update profile.");
+    } finally {
+      setSavingProfile(false);
+    }
+  }
+
+  async function handleEnableChromePush() {
+    onError("");
+    onNotice("");
+    setEnablingPush(true);
+    const res = await enableChromeWebPush();
+    setEnablingPush(false);
+    setPushPerm(getNotificationPermission());
+    if (res.ok) {
+      onNotice("Chrome push notifications enabled for 8:00 AM Dholera briefings.");
+    } else {
+      onError(res.message || "Could not enable Chrome notifications.");
+    }
+  }
 
   const dataConsent = user?.data_improvement_consent !== false;
 
@@ -233,9 +310,33 @@ export function InvestorDashboard({
         <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FF7A00]/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-2xl bg-[#FF7A00] text-white text-xl sm:text-2xl font-black shadow-lg shadow-orange-600/30">
-              {getInitials(user?.name)}
-            </div>
+            <label className="relative group cursor-pointer shrink-0" title="Change profile picture">
+              <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-[#FF7A00] text-white text-xl sm:text-2xl font-black shadow-lg shadow-orange-600/30 overflow-hidden">
+                {resolvedAvatarUrl ? (
+                  <img
+                    src={resolvedAvatarUrl}
+                    alt={user?.name || "Investor"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  getInitials(user?.name)
+                )}
+              </div>
+              <span className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#FF7A00] border-2 border-[#FF7A00] shadow">
+                {uploadingAvatar ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Camera className="h-3.5 w-3.5" />
+                )}
+              </span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                disabled={uploadingAvatar}
+                onChange={handleAvatarChange}
+              />
+            </label>
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
@@ -277,8 +378,67 @@ export function InvestorDashboard({
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left: Onboarding & Investment Preferences */}
+        {/* Left: Profile & Onboarding Preferences */}
         <section className="lg:col-span-7 rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xl space-y-6">
+          {/* Edit Name, Email & Chrome Push */}
+          <form onSubmit={handleSaveProfile} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <UserPen className="h-4 w-4 text-[#FF7A00]" />
+                <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                  Profile Details &amp; Chrome Alerts
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={handleEnableChromePush}
+                disabled={enablingPush}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-black uppercase tracking-wider transition",
+                  pushPerm === "granted"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                    : "bg-[#FF7A00] text-white hover:bg-orange-600"
+                )}
+              >
+                <BellRing className="h-3.5 w-3.5" />
+                {enablingPush
+                  ? "Enabling..."
+                  : pushPerm === "granted"
+                    ? "Chrome Alerts Active"
+                    : "Enable Chrome Alerts"}
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                value={profileName}
+                onChange={(e) => setProfileName(e.target.value)}
+                placeholder="Full Name"
+                required
+                minLength={2}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#FF7A00]"
+              />
+              <input
+                type="email"
+                value={profileEmail}
+                onChange={(e) => setProfileEmail(e.target.value)}
+                placeholder="Email Address"
+                required
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#FF7A00]"
+              />
+            </div>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={savingProfile}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 text-xs font-black uppercase tracking-wider hover:opacity-90 disabled:opacity-60 transition"
+              >
+                {savingProfile ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
+                Save Name &amp; Email
+              </button>
+            </div>
+          </form>
+
           <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#FF7A00]">
