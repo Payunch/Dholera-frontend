@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-const apkVersion = process.env.NEXT_PUBLIC_APK_VERSION || "1.0.5+8";
-const apkVersionedUrl = "/downloads/dholera-arm64-v8a.apk";
+const apkVersion = process.env.NEXT_PUBLIC_APK_VERSION || "1.0.6+9";
+const apkVersionedUrl = "https://api.dholeraplatform.com/downloads/dholera.apk";
 
 const androidBuilds = [
   {
