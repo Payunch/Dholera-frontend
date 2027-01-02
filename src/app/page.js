@@ -6,11 +6,11 @@ import { getUpdates } from "@/features/updates/api";
 import { cookies } from "next/headers";
 
 export const metadata = {
-  title: "Dholera Smart City Plots for Sale: TP Rates 2026",
-  description: "Buy verified residential and commercial plots in Dholera SIR. Check 2026 price per sq yard, TP1 & TP2 town planning maps, Collector NA titles, and site visits.",
+  title: "Dholera Smart City Plots for Sale: TP Rates 2027",
+  description: "Buy verified residential and commercial plots in Dholera SIR. Check 2027 price per sq yard, TP1 & TP2 town planning maps, Collector NA titles, and site visits.",
   keywords: [
     "Dholera Smart City plots for sale",
-    "Dholera SIR plot price 2026",
+    "Dholera SIR plot price 2027",
     "Dholera residential plots per sq yard",
     "Dholera TP1 TP2 land rates",
     "Tata semiconductor Dholera plots",
@@ -22,8 +22,8 @@ export const metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Dholera Smart City Plots for Sale: TP Rates 2026",
-    description: "Buy verified residential and commercial plots in Dholera SIR. Check 2026 price per sq yard, TP1 & TP2 town planning maps, Collector NA titles, and site visits.",
+    title: "Dholera Smart City Plots for Sale: TP Rates 2027",
+    description: "Buy verified residential and commercial plots in Dholera SIR. Check 2027 price per sq yard, TP1 & TP2 town planning maps, Collector NA titles, and site visits.",
     url: siteConfig.url,
     type: "website",
   }
@@ -37,7 +37,12 @@ export default async function HomePage({ searchParams }) {
   let recentUpdates = [];
   try {
     const allUpdates = await getUpdates(undefined, lang);
-    recentUpdates = allUpdates.slice(0, 6); // fetch up to 6 for the homepage
+    recentUpdates = allUpdates.slice(0, 6).map((post) => ({
+      ...post,
+      content: typeof post.content === 'string' ? post.content.slice(0, 600) : '',
+      content_gu: typeof post.content_gu === 'string' ? post.content_gu.slice(0, 600) : '',
+      content_hi: typeof post.content_hi === 'string' ? post.content_hi.slice(0, 600) : '',
+    })); // slim excerpts for homepage SSR payload
   } catch (err) {
     console.error("Failed to fetch recent updates for homepage:", err);
   }
